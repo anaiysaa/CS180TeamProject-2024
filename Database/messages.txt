@@ -1,0 +1,2 @@
+id;senderID;recieverID;timeStamp
+ex: 15(Message id);1(User id);2(User id);05/6/2024
