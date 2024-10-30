@@ -25,18 +25,19 @@ public class DatabaseReader implements DatabaseReaderInterface {
         ArrayList<User> users = new ArrayList<>();
 
         try (BufferedReader bf = new BufferedReader(new FileReader(this.usersDatabasePath))) {
-            String line = bf.readLine();
+            String line;
+            while ((line = bf.readLine()) != null) {
 
-            int id = Integer.parseInt(line.split(";")[0]);
-            String image = line.split(";")[1];
+                String image = line.split(";")[1];
 
-            String userName = line.split(";")[2];
-            String password = line.split(";")[3];
-            String friendsData = line.split(";")[4];
-            String blockedData = line.split(";")[5];
+                String userName = line.split(";")[2];
+                String password = line.split(";")[3];
+                String friendsData = line.split(";")[4];
+                String blockedData = line.split(";")[5];
 
-            User user = new User(id, userName, image, password, stringToIntArray(friendsData), stringToIntArray(blockedData));
-            users.add(user);
+                User user = new User(userName, image, password, toStringArray(friendsData), toStringArray(blockedData));
+                users.add(user);
+            }
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -49,15 +50,8 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return null;
     }
 
-    private int[] stringToIntArray(String data) {
-        String[] trimmedData = data.replace("[", "").replace("]", "").split(", ");
-        int[] integerData = new int[trimmedData.length];
-
-        for (int i = 0; i < trimmedData.length; i++) {
-            integerData[i] = Integer.parseInt(trimmedData[i]);
-        }
-
-        return integerData;
+    private String[] toStringArray(String data) {
+        return data.replace("[", "").replace("]", "").split(", ");
     }
 
 }
