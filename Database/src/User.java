@@ -16,7 +16,8 @@ public class User {
         this.blocked = new int[0];
     }
 
-    public User(String username, String image, String password, int[] friends, int[] blocked) {
+    public User(int id, String username, String password, String image,  int[] friends, int[] blocked) {
+        this.id = id;
         this.username = username;
         this.image = image;
         this.password = password;

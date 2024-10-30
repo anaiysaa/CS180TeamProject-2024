@@ -1,2 +1,2 @@
 ID;name;image;username;password;blockedUsers;friends
-ex: 1;/Images/image_1.png;Joe Smith;JSmith123;123456;[11, 13, 18] (User IDs);[2, 5, 8] (User IDs)
+ex: 1;/Images/image_1.png;JSmith123;123456;[11, 13, 18] (User IDs);[2, 5, 8] (User IDs)
