@@ -84,4 +84,13 @@ public class User {
     public void setUsername(String username) {
         this.username = username;
     }
+
+    public boolean equals(Object o) {
+        if (!(o instanceof User)) {
+            return false;
+        }
+
+        User user = (User) o;
+        return user.getUsername().equals(this.getUsername()) && user.getPassword().equals(this.getPassword());
+    }
 }
