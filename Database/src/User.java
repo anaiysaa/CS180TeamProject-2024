@@ -1,23 +1,20 @@
 import java.util.Arrays;
 
 public class User {
-    private int id;
     private String image;
     private String username;
     private String password;
-    private int[] friends;
-    private int[] blocked;
+    private String[] friends;
+    private String[] blocked;
 
     public User(String username, String password) {
         this.username = username;
         this.password = password;
-        this.id = getId(); //TODO: implement this
-        this.friends = new int[0];
-        this.blocked = new int[0];
+        this.friends = new String[0];
+        this.blocked = new String[0];
     }
 
-    public User(int id, String username, String password, String image,  int[] friends, int[] blocked) {
-        this.id = id;
+    public User(String username, String password, String image,  String[] friends, String[] blocked) {
         this.username = username;
         this.image = image;
         this.password = password;
@@ -29,7 +26,6 @@ public class User {
     public String toString() {
         return "User{" +
                 "blocked=" + Arrays.toString(blocked) +
-                ", id=" + id +
                 ", image='" + image + '\'' +
                 ", username='" + username + '\'' +
                 ", password='" + password + '\'' +
@@ -37,28 +33,20 @@ public class User {
                 '}';
     }
 
-    public int[] getBlocked() {
+    public String[] getBlocked() {
         return blocked;
     }
 
-    public void setBlocked(int[] blocked) {
+    public void setBlocked(String[] blocked) {
         this.blocked = blocked;
     }
 
-    public int[] getFriends() {
+    public String[] getFriends() {
         return friends;
     }
 
-    public void setFriends(int[] friends) {
+    public void setFriends(String[] friends) {
         this.friends = friends;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public String getImage() {
