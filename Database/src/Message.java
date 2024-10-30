@@ -2,18 +2,18 @@ import java.util.Objects;
 
 public class Message {
     private int id;
-    private int sender; // UserID of sender
-    private int receiver; // UserID of receiver
+    private String sender; // UserID of sender
+    private String receiver; // UserID of receiver
     private String message;
 
-    public Message(int id, int sender, int reciever, String message) {
+    public Message(int id, String sender, String reciever, String message) {
         this.id = id;
         this.sender = sender;
         this.receiver = reciever;
         this.message = message;
     }
 
-    public Message(int sender, int reciever, String message) {
+    public Message(String sender, String reciever, String message) {
         // TODO: Get last ID and add 1
         this.receiver = reciever;
         this.message = message;
@@ -53,19 +53,19 @@ public class Message {
         this.message = message;
     }
 
-    public int getReceiver() {
+    public String getReceiver() {
         return receiver;
     }
 
-    public void setReceiver(int receiver) {
+    public void setReceiver(String receiver) {
         this.receiver = receiver;
     }
 
-    public int getSender() {
+    public String getSender() {
         return sender;
     }
 
-    public void setSender(int sender) {
+    public void setSender(String sender) {
         this.sender = sender;
     }
 }
