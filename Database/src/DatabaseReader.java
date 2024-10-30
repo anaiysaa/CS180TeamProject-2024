@@ -4,6 +4,8 @@ import java.io.*;
 public class DatabaseReader implements DatabaseReaderInterface {
     private String usersDatabasePath;
     private String messageDatabasePath;
+    private ArrayList<Message> messages;
+    private ArrayList<User> users;
 
 
     public DatabaseReader(String usersDatabasePath, String messageDatabasePath) {
@@ -22,7 +24,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
     }
 
     public ArrayList<User> readUsers() {
-        ArrayList<User> users = new ArrayList<>();
+        users = new ArrayList<>();
 
         try (BufferedReader bf = new BufferedReader(new FileReader(this.usersDatabasePath))) {
             String line = bf.readLine();
@@ -37,6 +39,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
             User user = new User(id, userName, image, password, stringToIntArray(friendsData), stringToIntArray(blockedData));
             users.add(user);
+
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -46,7 +49,26 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
     @Override
     public ArrayList<Message> readMessages() {
-        return null;
+        messages = new ArrayList<>();
+
+        try(BufferedReader bf = new BufferedReader(new FileReader(this.messageDatabasePath))){
+            String line;
+
+            while ((line = bf.readLine()) != null) {
+                //int id, int sender, int reciever, String message
+                String[] messageData = line.split(";");
+                int id = Integer.parseInt(messageData[0]);
+                String sender = messageData[1];
+                String receiver = messageData[2];
+                String message = messageData[3];
+                messages.add(new Message(id, sender, receiver, message));
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+        return messages;
     }
 
     private int[] stringToIntArray(String data) {
