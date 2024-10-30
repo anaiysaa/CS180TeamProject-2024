@@ -1,7 +1,7 @@
 import java.io.*;
 import java.net.Socket;
 
-public class Client extends Thread {
+public class Client extends Thread implements ClientInterface {
     private Socket socket;
     private DataInputStream dis;
     private DataOutputStream dos;
