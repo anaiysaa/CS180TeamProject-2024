@@ -25,6 +25,7 @@ public class Client extends Thread implements ClientInterface {
     public void run() {
         System.out.println("Thread taking over client");
         boolean running = true;
+
         while (running) {
             User user = null;
             try {
@@ -69,12 +70,24 @@ public class Client extends Thread implements ClientInterface {
 
                 } else if (command.equals("deleteMessage")) {
 
+
                 } else if (command.equals("getBlockedUsers")) {
+
 
                 } else if (command.equals("setBlockedUser")) {
 
-                } else if (command.equals("")) {
 
+                } else if (command.equals("removeBlockedUser")) {
+
+
+                } else if (command.equals("searchUser")) {
+
+
+                } else if (command.equals("getUserProfile")) {
+
+
+                } else {
+                    dos.writeUTF("Invalid command");
                 }
 
             } catch (IOException | ClassNotFoundException e) {
