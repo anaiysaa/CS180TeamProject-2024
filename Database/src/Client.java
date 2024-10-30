@@ -50,10 +50,9 @@ public class Client extends Thread {
                     String password = dis.readUTF();
                     String name = dis.readUTF();
                     Object photo = ois.readObject();
-                    boolean valid = false;
-                    // TODO Check if account exists -> If it does, valid = false, otherwise valid = true
+                    boolean userRegistered = false;
 
-                    if (valid) {
+                    if (!userRegistered) {
                         // TODO Create new entry in file
                         dos.writeBoolean(true);
                     } else {
@@ -66,8 +65,7 @@ public class Client extends Thread {
                 }
 
             } catch (IOException | ClassNotFoundException e) {
-                System.out.println("Could not read input, communicating with client");
-                dos.writeUTF("Invalid Input");
+                System.out.println("Could not read input");
             }
         }
 
