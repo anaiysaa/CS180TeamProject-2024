@@ -21,6 +21,7 @@ public class Client extends Thread {
             System.out.println("Could not establish IO streams");
         }
     }
+
     public void run() {
         System.out.println("Thread taking over client");
         boolean running = true;
@@ -62,6 +63,18 @@ public class Client extends Thread {
                 } else if (command.equals("getMessages")) {
                     // TODO Get messages array
                     oos.writeObject(messages);
+
+                } else if (command.equals("sendMessage")) {
+                    String message = dis.readUTF();
+
+                } else if (command.equals("deleteMessage")) {
+
+                } else if (command.equals("getBlockedUsers")) {
+
+                } else if (command.equals("setBlockedUser")) {
+
+                } else if (command.equals("")) {
+
                 }
 
             } catch (IOException | ClassNotFoundException e) {
