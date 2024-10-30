@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.io.*;
+import java.util.Arrays;
 
 public class DatabaseReader implements DatabaseReaderInterface {
     private String usersDatabasePath;
@@ -45,6 +46,19 @@ public class DatabaseReader implements DatabaseReaderInterface {
             return null;
         }
         return users;
+    }
+    public void writeUsers(){
+        try(PrintWriter pw = new PrintWriter(new FileOutputStream("messages.txt"))){
+            for(int i = 0; i < users.size(); i++ ){
+                User myUser = users.get(i);
+                String userString = myUser.getImage() + ";" + myUser.getUsername() + ";" + myUser.getPassword() +
+                        ";" + Arrays.toString(myUser.getBlocked()) + ";" + Arrays.toString(myUser.getFriends());
+                pw.println(userString);
+            }
+
+        } catch (IOException e){
+            e.printStackTrace();
+        }
     }
 
     @Override
