@@ -1,5 +1,6 @@
 import java.io.*;
 import java.net.Socket;
+import java.util.ArrayList;
 
 public class Client extends Thread implements ClientInterface {
     private Socket socket;
@@ -7,6 +8,11 @@ public class Client extends Thread implements ClientInterface {
     private DataOutputStream dos;
     private ObjectOutputStream oos;
     private ObjectInputStream ois;
+    private static final String USERS_DATABASE_PATH = "users.txt";
+    private static final String MESSAGES_DATABASE_PATH = "messages.txt";
+    private DatabaseReader dbReader = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
+    private User user;
+
 
     public Client(Socket socket) {
         this.socket = socket;
@@ -25,8 +31,8 @@ public class Client extends Thread implements ClientInterface {
     public void run() {
         System.out.println("Thread taking over client");
         boolean running = true;
+
         while (running) {
-            User user = null;
             try {
                 String command = dis.readUTF();
 
@@ -36,16 +42,22 @@ public class Client extends Thread implements ClientInterface {
                     String username = dis.readUTF();
                     String password = dis.readUTF();
                     boolean valid = false;
-                    // TODO Validate username/password and set valid accordingly
+
+                    User unconfirmedUser = new User(username, password);
+
+                    ArrayList<User> users = dbReader.readUsers();
+
+                    valid = users.contains(unconfirmedUser);
+
                     if (valid) {
-                        user = new User(username, password);
+                        user = unconfirmedUser;
                         dos.writeBoolean(true);
                     } else {
                         dos.writeBoolean(false);
                     }
 
 
-                } else if (command.equals("register")) {
+                } else if (command.equals("register")) { // TODO
                     // Collect all information needed to make a new user
                     String username = dis.readUTF();
                     String password = dis.readUTF();
@@ -61,8 +73,53 @@ public class Client extends Thread implements ClientInterface {
                     }
 
                 } else if (command.equals("getMessages")) {
-                    // TODO Get messages array
-                    oos.writeObject(messages);
+                    if (user != null) { // Only get messages if user validated
+                        ArrayList<Message> allMessages = dbReader.readMessages();
+                        ArrayList<Message> sentMessages = new ArrayList<>();
+                        ArrayList<Message> receivedMessages = new ArrayList<>();
+
+                        for (Message message : allMessages) {
+                            if (message.getSender().equals(user.getUsername())) {
+                                sentMessages.add(message);
+                            } else if (message.getReceiver().equals(user.getUsername())) {
+                                receivedMessages.add(message);
+                            }
+                        }
+
+                        oos.writeObject(sentMessages); // First send user's sent messages to client
+                        oos.writeObject(receivedMessages); // Second send user's received messages to client
+                    } else {
+                        oos.writeBoolean(false); // If user not validated, send false to client
+                    }
+
+                } else if (command.equals("sendMessage")) { // TODO
+                    String message = dis.readUTF();
+
+                } else if (command.equals("deleteMessage")) { // TODO
+
+
+                } else if (command.equals("getBlockedUsers")) { // TODO
+
+
+                } else if (command.equals("setBlockedUser")) { // TODO
+
+
+                } else if (command.equals("removeBlockedUser")) { // TODO
+
+
+                } else if (command.equals("searchUser")) { // TODO
+
+
+                } else if (command.equals("getUserProfile")) {
+                    if (user != null) {
+                        oos.writeObject(user);
+                    } else {
+                        dos.writeBoolean(false);
+                    }
+
+
+                } else {
+                    dos.writeUTF("Invalid command");
                 }
 
             } catch (IOException | ClassNotFoundException e) {

@@ -1,9 +1,12 @@
 import java.util.ArrayList;
 import java.io.*;
+import java.util.Arrays;
 
 public class DatabaseReader implements DatabaseReaderInterface {
     private String usersDatabasePath;
     private String messageDatabasePath;
+    private ArrayList<Message> messages;
+    private ArrayList<User> users;
 
 
     public DatabaseReader(String usersDatabasePath, String messageDatabasePath) {
@@ -22,7 +25,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
     }
 
     public ArrayList<User> readUsers() {
-        ArrayList<User> users = new ArrayList<>();
+        users = new ArrayList<>();
 
         try (BufferedReader bf = new BufferedReader(new FileReader(this.usersDatabasePath))) {
             String line;
@@ -38,16 +41,61 @@ public class DatabaseReader implements DatabaseReaderInterface {
                 User user = new User(userName, image, password, toStringArray(friendsData), toStringArray(blockedData));
                 users.add(user);
             }
+
         } catch (Exception e) {
             e.printStackTrace();
             return null;
         }
         return users;
     }
+    public void writeUsers(){
+        try(PrintWriter pw = new PrintWriter(new FileOutputStream("messages.txt"))){
+            for(int i = 0; i < users.size(); i++ ){
+                User myUser = users.get(i);
+                String userString = myUser.getImage() + ";" + myUser.getUsername() + ";" + myUser.getPassword() +
+                        ";" + Arrays.toString(myUser.getBlocked()) + ";" + Arrays.toString(myUser.getFriends());
+                pw.println(userString);
+            }
+
+        } catch (IOException e){
+            e.printStackTrace();
+        }
+    }
 
     @Override
     public ArrayList<Message> readMessages() {
-        return null;
+        messages = new ArrayList<>();
+
+        try(BufferedReader bf = new BufferedReader(new FileReader(this.messageDatabasePath))){
+            String line;
+
+            while ((line = bf.readLine()) != null) {
+                //int id, int sender, int reciever, String message
+                String[] messageData = line.split(";");
+                int id = Integer.parseInt(messageData[0]);
+                String sender = messageData[1];
+                String receiver = messageData[2];
+                String message = messageData[3];
+                messages.add(new Message(id, sender, receiver, message));
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+        return messages;
+    }
+    
+    public void writeMessages() {
+        try (PrintWriter pw = new PrintWriter(new FileOutputStream(this.messageDatabasePath))) {
+            for (Message message : messages) {
+                String messageString = message.getId() + ";" + message.getSender() + ";" 
+                                       + message.getReceiver() + ";" + message.getMessage();
+                pw.println(messageString);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     private String[] toStringArray(String data) {
