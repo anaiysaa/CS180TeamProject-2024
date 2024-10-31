@@ -1,7 +1,7 @@
 import java.util.Objects;
 
 public class Message {
-    private int id;
+    private int id; // TODO: Implement message ID
     private String sender; // UserID of sender
     private String receiver; // UserID of receiver
     private String message;
@@ -15,6 +15,7 @@ public class Message {
 
     public Message(String sender, String reciever, String message) {
         // TODO: Get last ID and add 1
+        this.sender = sender;
         this.receiver = reciever;
         this.message = message;
     }

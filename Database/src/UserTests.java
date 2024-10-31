@@ -7,7 +7,7 @@ class UserTests {
     private User user;
 
     @BeforeEach
-    void createUsers() {
+    void createUser() {
         user = new User("JSmith123", "123456", "/Images/image_1.png",
                 new String[]{"AliceJ", "CWhite99", "DGreen456"}, new String[]{"BBrown321", "FBlack22"});
     }
