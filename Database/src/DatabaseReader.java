@@ -85,6 +85,18 @@ public class DatabaseReader implements DatabaseReaderInterface {
         }
         return messages;
     }
+    
+    public void writeMessages() {
+        try (PrintWriter pw = new PrintWriter(new FileOutputStream(this.messageDatabasePath))) {
+            for (Message message : messages) {
+                String messageString = message.getId() + ";" + message.getSender() + ";" 
+                                       + message.getReceiver() + ";" + message.getMessage();
+                pw.println(messageString);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
     private String[] toStringArray(String data) {
         return data.replace("[", "").replace("]", "").split(", ");
