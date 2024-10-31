@@ -25,11 +25,11 @@ public class User {
     @Override
     public String toString() {
         return "User{" +
-                "blocked=" + Arrays.toString(blocked) +
-                ", image='" + image + '\'' +
-                ", username='" + username + '\'' +
+                "username='" + username + '\'' +
                 ", password='" + password + '\'' +
+                ", image='" + image + '\'' +
                 ", friends=" + Arrays.toString(friends) +
+                ", blocked=" + Arrays.toString(blocked) +
                 '}';
     }
 
