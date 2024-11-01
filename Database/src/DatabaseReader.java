@@ -1,15 +1,7 @@
 import java.util.ArrayList;
 import java.io.*;
 import java.util.Arrays;
-/**
- * The database for our project that holds methods for reading and writing files
- * as well as interface. We also included a to string method for organization purpose.
- *
- * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
- *
- * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 3 2024
- */
+
 public class DatabaseReader implements DatabaseReaderInterface {
     private String usersDatabasePath;
     private String messageDatabasePath;
@@ -34,19 +26,27 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
     public ArrayList<User> readUsers() {
         users = new ArrayList<>();
-
+        //String username;String password;String image;String[] friends;String[] blocked
         try (BufferedReader bf = new BufferedReader(new FileReader(this.usersDatabasePath))) {
             String line;
             while ((line = bf.readLine()) != null) {
+                String [] data = line.split(",");
 
-                String image = line.split(";")[1];
+                String userName = line.split(";")[1];
+                String password = line.split(";")[2];
 
-                String userName = line.split(";")[2];
-                String password = line.split(";")[3];
-                String friendsData = line.split(";")[4];
-                String blockedData = line.split(";")[5];
+                User user;
+                if (data.length <= 2){
+                    //in case user doesn't have any friends, blocked, or profile picture yet
+                    user = new User(userName, password);
+                } else {
+                    String image = line.split(";")[3];
+                    String friendsData = line.split(";")[4];
+                    String blockedData = line.split(";")[5];
 
-                User user = new User(userName, image, password, toStringArray(friendsData), toStringArray(blockedData));
+                    user = new User(userName, password, image, toStringArray(friendsData), toStringArray(blockedData));
+                }
+
                 users.add(user);
             }
 
@@ -60,8 +60,8 @@ public class DatabaseReader implements DatabaseReaderInterface {
         try(PrintWriter pw = new PrintWriter(new FileOutputStream("messages.txt"))){
             for(int i = 0; i < users.size(); i++ ){
                 User myUser = users.get(i);
-                String userString = myUser.getUsername() + ";" + myUser.getImage() + ";" + myUser.getPassword() +
-                        ";" + Arrays.toString(myUser.getBlocked()) + ";" + Arrays.toString(myUser.getFriends());
+                String userString = myUser.getUsername() + ";" + myUser.getPassword() + ";" + myUser.getImage() +
+                ";" + Arrays.toString(myUser.getBlocked()) + ";" + Arrays.toString(myUser.getFriends());
                 pw.println(userString);
             }
 
@@ -78,7 +78,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
             String line;
 
             while ((line = bf.readLine()) != null) {
-                //int id, int sender, int reciever, String message
+                //int id;int sender;int reciever;String message
                 String[] messageData = line.split(";");
                 int id = Integer.parseInt(messageData[0]);
                 String sender = messageData[1];
