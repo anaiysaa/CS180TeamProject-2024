@@ -12,9 +12,10 @@ public class User {
         this.password = password;
         this.friends = new String[0];
         this.blocked = new String[0];
+        this.image = "";
     }
 
-    public User(String username, String password, String image,  String[] friends, String[] blocked) {
+    public User(String username, String password, String image, String[] friends, String[] blocked) {
         this.username = username;
         this.image = image;
         this.password = password;
