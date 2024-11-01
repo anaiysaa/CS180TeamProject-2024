@@ -1,7 +1,15 @@
 import java.util.ArrayList;
 import java.io.*;
 import java.util.Arrays;
-
+/**
+ * The database for our project that holds methods for reading and writing files
+ * as well as interface. We also included a to string method for organization purpose.
+ *
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version November 3 2024
+ */
 public class DatabaseReader implements DatabaseReaderInterface {
     private String usersDatabasePath;
     private String messageDatabasePath;
