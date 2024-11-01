@@ -1,7 +1,15 @@
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
-
+/**
+ *
+ * The main method of our project. It contains a server and implementation for problems with connections
+ *
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version November 3 2024
+ */
 public class Main {
     public static void main(String[] args) {
         boolean running = true;

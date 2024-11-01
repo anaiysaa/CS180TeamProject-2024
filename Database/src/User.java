@@ -1,5 +1,14 @@
 import java.util.Arrays;
-
+/**
+ *
+ * This is our user class this makes our User object contain the necessary data that can be derived from data files
+ * Getter and setter methods have also been implemented.
+ *
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version November 3 2024
+ */
 public class User {
     private int id;
     private String image;
