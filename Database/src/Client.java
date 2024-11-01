@@ -2,6 +2,17 @@ import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
 
+/**
+ *
+ *  This is our Client object this runs on multiple threads and tries to connect to the server. It
+ *  contains edge cases in case a problem arises.
+ *
+ *
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version November 3 2024
+ */
 public class Client extends Thread implements ClientInterface {
     private Socket socket;
     private DataInputStream dis;

@@ -1,5 +1,14 @@
 import java.util.Objects;
 
+/**
+ * A class for our message object in contains all the info of what our user wants to write and then is attributed to the
+ * user
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version November 3 2024
+ */
 public class Message {
     private int id; // TODO: Implement message ID
     private String sender; // UserID of sender
