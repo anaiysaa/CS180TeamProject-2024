@@ -65,7 +65,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return users;
     }
     public void writeUsers(){
-        try(PrintWriter pw = new PrintWriter(new FileOutputStream("messages.txt"))){
+        try(PrintWriter pw = new PrintWriter(new FileOutputStream(this.usersDatabasePath))){
             for(int i = 0; i < users.size(); i++ ){
                 User myUser = users.get(i);
                 String userString = myUser.getUsername() + ";" + myUser.getPassword() + ";" + myUser.getImage() +
