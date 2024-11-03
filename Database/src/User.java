@@ -6,7 +6,7 @@ import java.util.Arrays;
  *
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
  * @version November 3 2024
  */
 public class User {
@@ -16,12 +16,12 @@ public class User {
     private String[] friends;
     private String[] blocked;
 
-    public User(String username, String password) {
+    public User(String username, String password, String imageFile) {
         this.username = username;
         this.password = password;
         this.friends = new String[0];
         this.blocked = new String[0];
-        this.image = "";
+        this.image = imageFile;
     }
 
     public User(String username, String password, String image, String[] friends, String[] blocked) {
@@ -30,6 +30,14 @@ public class User {
         this.password = password;
         this.friends = friends;
         this.blocked = blocked;
+    }
+
+    public User(String username, String password) {
+        this.username = username;
+        this.password = password;
+        this.friends = new String[0];
+        this.blocked = new String[0];
+        this.image = null;
     }
 
     @Override
