@@ -71,7 +71,7 @@ public class DatabaseReaderTests {
             String line = reader.readLine();
             assertEquals("JSmith123;123456;/Images/image1.png;[AliceJ,CWhite99,DGreen456];[BBrown321,FBlack22]", line, "Written user data should match the expected format");
             line = reader.readLine();
-            assertEquals("JDoe456;password;;[];[]", line, "Written user data should match the expected format");
+            assertEquals("JDoe456;password;null;[];[]", line, "Written user data should match the expected format");
             //output when only username and password is made^
 
         }

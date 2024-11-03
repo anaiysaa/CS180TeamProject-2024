@@ -41,12 +41,11 @@ public class DatabaseReader implements DatabaseReaderInterface {
                 String [] data = line.split(";");
                 String username = data[0];
                 String password = data[1];
-                String imageFile = data[2];
 
                 User user;
                 if (data.length == 2) {
                     //in case user doesn't have any friends, blocked, or profile picture yet
-                    user = new User(username, password, imageFile);
+                    user = new User(username, password);
                 } else {
                     String image = data[2];
                     String friends = data[3];

@@ -15,7 +15,7 @@ class MessageTests {
 
     @BeforeEach
     void createMessage() {
-        message = new Message(1,"JSmith123", "AliceJ", "Hey! How are you doing?");
+        message = new Message(0,"JSmith123", "AliceJ", "Hey! How are you doing?");
     }
 
     @Test
@@ -27,7 +27,7 @@ class MessageTests {
 
     @Test
     void testFullConstructor() {
-        Message newMessage = new Message(2,"JDoe456", "DGreen456", "This is a test message");
+        Message newMessage = new Message(1,"JDoe456", "DGreen456", "This is a test message");
         assertEquals("JDoe456", newMessage.getSender(), "Sender should be 'JDoe456'");
         assertEquals("DGreen456", newMessage.getReceiver(), "Receiver should be JDoe456");
         assertEquals("This is a test message", newMessage.getMessage(), "Message should be This is a test message");

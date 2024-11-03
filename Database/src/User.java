@@ -37,7 +37,7 @@ public class User {
         this.password = password;
         this.friends = new String[0];
         this.blocked = new String[0];
-        this.image = "";
+        this.image = null;
     }
 
     @Override
