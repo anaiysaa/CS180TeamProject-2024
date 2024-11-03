@@ -97,9 +97,14 @@ public class Client extends Thread implements ClientInterface {
 
                 } else if (command.equals("sendMessage")) {
                     String message = dis.readUTF();
-                    if (user != null) {
-                        dbReader.writeMessages();
-                    }
+                    //int id, String sender, String receiver, String message
+                    String[] dataSplit = message.split(";");
+                    int id = Integer.parseInt(dataSplit[0]);
+                    String sender = dataSplit[1];
+                    String receiver = dataSplit[2];
+                    String messageText = dataSplit[3];
+
+                    boolean messageAdded = dbReader.addMessage(id, sender, receiver, messageText);
 
                 } else if (command.equals("deleteMessage")) {
                     String messageID = dis.readUTF();
