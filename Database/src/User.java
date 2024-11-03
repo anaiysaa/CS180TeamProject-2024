@@ -32,6 +32,14 @@ public class User {
         this.blocked = blocked;
     }
 
+    public User(String username, String password) {
+        this.username = username;
+        this.password = password;
+        this.friends = new String[0];
+        this.blocked = new String[0];
+        this.image = "";
+    }
+
     @Override
     public String toString() {
         return "User{" +
