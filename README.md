@@ -4,8 +4,6 @@
 _javac_ all existing files and then run Main.java to start the server if you want to run any txt files, otherwise
 our tests run as is.
 
-To compile this
-
 ## Submission
 
 Shay Manor - Submitted Vocareum workspace
