@@ -3,7 +3,15 @@ import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
-
+/**
+ * Client tests to ensure that Client.java works and includes login, register and sending messages
+ * <p>
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version November 3 2024
+ */
 class ClientTests {
 
     private static Thread serverThread;

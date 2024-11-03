@@ -47,7 +47,7 @@ class MessageTests {
     @Test
     void testToString() {
         System.out.println(message.toString());
-        String expected = "Message{id=0, sender=JSmith123, receiver=AliceJ, message='Hey! How are you doing?'}";
+        String expected = "0;JSmith123;AliceJ";
         assertEquals(expected, message.toString(), "toString should match the expected format");
     }
 }
