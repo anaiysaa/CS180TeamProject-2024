@@ -15,10 +15,8 @@ public class Client extends Thread implements ClientInterface {
     private Socket socket;
     private DataInputStream dis;
     private DataOutputStream dos;
-    private ObjectOutputStream oos;
-    private ObjectInputStream ois;
-    private static final String USERS_DATABASE_PATH = "users.txt";
-    private static final String MESSAGES_DATABASE_PATH = "messages.txt";
+    private static final String USERS_DATABASE_PATH = "Database/Files/users.txt";
+    private static final String MESSAGES_DATABASE_PATH = "Database/Files/messages.txt";
     private DatabaseReader dbReader = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
     private User user;
 
@@ -29,9 +27,6 @@ public class Client extends Thread implements ClientInterface {
             // Set DOS and DIS to send/receive text
             this.dis = new DataInputStream(socket.getInputStream());
             this.dos = new DataOutputStream(socket.getOutputStream());
-            // Set OOS/OIS to send/receive objects (like User or Photo), if necessary later
-            this.ois = new ObjectInputStream(dis);
-            this.oos = new ObjectOutputStream(dos);
         } catch (IOException e) {
             System.out.println("Could not establish IO streams");
         }
@@ -50,7 +45,7 @@ public class Client extends Thread implements ClientInterface {
                 } else if (command.equals("login")) {
                     String username = dis.readUTF();
                     String password = dis.readUTF();
-                    boolean valid = false;
+                    boolean valid;
 
                     User unconfirmedUser = new User(username, password);
 
@@ -70,8 +65,7 @@ public class Client extends Thread implements ClientInterface {
                     // Collect all information needed to make a new user
                     String username = dis.readUTF();
                     String password = dis.readUTF();
-                    String photoFile = dis.readUTF();
-                    boolean userRegistered = dbReader.addUser(username, password, photoFile);
+                    boolean userRegistered = dbReader.createUser(username, password);
 
                     dos.writeBoolean(userRegistered);
 
@@ -89,10 +83,10 @@ public class Client extends Thread implements ClientInterface {
                             }
                         }
 
-                        oos.writeObject(sentMessages); // First send user's sent messages to client
-                        oos.writeObject(receivedMessages); // Second send user's received messages to client
+                        dos.writeUTF(sentMessages.toString()); // First send user's sent messages to client
+                        dos.writeUTF(receivedMessages.toString()); // Second send user's received messages to client
                     } else {
-                        oos.writeBoolean(false); // If user not validated, send false to client
+                        dos.writeBoolean(false); // If user not validated, send false to client
                     }
 
                 } else if (command.equals("sendMessage")) {
@@ -118,12 +112,12 @@ public class Client extends Thread implements ClientInterface {
                             matches.add(user);
                         }
                     }
-                    oos.writeObject(matches);
+                    dos.writeUTF(matches.toString());
 
 
                 } else if (command.equals("getUser")) {
                     if (user != null) {
-                        oos.writeObject(user);
+                        dos.writeUTF(user.toString());
                     } else {
                         dos.writeBoolean(false);
                     }
@@ -132,15 +126,15 @@ public class Client extends Thread implements ClientInterface {
                 } else {
                     dos.writeUTF("Invalid command");
                 }
-
+            } catch (EOFException e2) {
+                running = false;
+                System.out.println("End of client");
             } catch (IOException e) {
                 System.out.println("Could not read input");
             }
         }
 
         try {
-            ois.close();
-            oos.close();
             dis.close();
             dos.close();
         } catch (IOException e) {
