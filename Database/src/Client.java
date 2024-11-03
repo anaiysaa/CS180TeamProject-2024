@@ -133,7 +133,7 @@ public class Client extends Thread implements ClientInterface {
                     dos.writeUTF("Invalid command");
                 }
 
-            } catch (IOException | ClassNotFoundException e) {
+            } catch (IOException e) {
                 System.out.println("Could not read input");
             }
         }
