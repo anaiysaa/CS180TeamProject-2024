@@ -7,14 +7,14 @@ import java.util.Arrays;
  *
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
  * @version November 3 2024
  */
 public class DatabaseReader implements DatabaseReaderInterface {
     private String usersDatabasePath;
     private String messageDatabasePath;
     private ArrayList<Message> messages;
-    private static ArrayList<User> users;
+    private ArrayList<User> users;
 
 
     public DatabaseReader(String usersDatabasePath, String messageDatabasePath) {
@@ -28,7 +28,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         if (messageDatabasePath == null) {
             this.messageDatabasePath = "Database/Files/messages.txt";
         } else {
-            this.messageDatabasePath = usersDatabasePath;
+            this.messageDatabasePath = messageDatabasePath;
         }
     }
 
@@ -41,12 +41,11 @@ public class DatabaseReader implements DatabaseReaderInterface {
                 String [] data = line.split(";");
                 String username = data[0];
                 String password = data[1];
-                String imageFile = data[2];
 
                 User user;
                 if (data.length == 2) {
                     //in case user doesn't have any friends, blocked, or profile picture yet
-                    user = new User(username, password, imageFile);
+                    user = new User(username, password);
                 } else {
                     String image = data[2];
                     String friends = data[3];
@@ -65,11 +64,11 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return users;
     }
     public void writeUsers(){
-        try(PrintWriter pw = new PrintWriter(new FileOutputStream(this.usersDatabasePath))){
+        try(PrintWriter pw = new PrintWriter(new FileOutputStream(usersDatabasePath))){
             for(int i = 0; i < users.size(); i++ ){
                 User myUser = users.get(i);
                 String userString = myUser.getUsername() + ";" + myUser.getPassword() + ";" + myUser.getImage() +
-                ";" + Arrays.toString(myUser.getBlocked()) + ";" + Arrays.toString(myUser.getFriends());
+                ";" + Arrays.toString(myUser.getFriends()).replace(" ", "") + ";" + Arrays.toString(myUser.getBlocked()).replace(" ", "");
                 pw.println(userString);
             }
 
@@ -114,34 +113,19 @@ public class DatabaseReader implements DatabaseReaderInterface {
         }
     }
 
-    public boolean addUser(String username, String password, String image, String[] friends, String[] blocked) {
-        User newUser = new User (username, password, image, friends, blocked);
-        users.add(newUser);
-        writeUsers();
-        return true;
-    }
+    public boolean createUser(String username, String password, String name, String image) {
+        try (PrintWriter pw = new PrintWriter(new FileOutputStream(new File(usersDatabasePath), true))) {
+            for (User user : readUsers()) {
+                if (user.getUsername().equals(username)) {
+                    return false;
+                }
+            }
 
-    public boolean addUser(String username, String password, String image) {
-        User newUser = new User (username, password, image);
-        users.add(newUser);
-        writeUsers();
-        return true;
-    }
-
-    public boolean addMessage(int id, String sender, String receiver, String message){
-        Message newMessage = new Message(id, sender, receiver, message);
-        messages.add(newMessage);
-        writeMessages();
-        return true;
-    }
-
-    public boolean addMessage(String sender, String receiver, String message){
-        Message lastMessage = messages.get(messages.size() - 1); //gets last ID
-        int id = lastMessage.getId() + 1;
-        Message newMessage = new Message(id, sender, receiver, message);
-        messages.add(newMessage);
-        writeMessages();
-        return true;
+            pw.println(username + ";" + name + ";" + image + ";" + password + ";" + "[];[]");
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
     }
 
     private String[] toStringArray(String data) {
