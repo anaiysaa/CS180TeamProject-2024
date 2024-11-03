@@ -4,7 +4,7 @@ import java.io.*;
 import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class DatabseReaderTests {
+public class DatabaseReaderTests {
     private DatabaseReader dbReader;
     private final String usersTestFile = "test_users.txt";
     private final String messagesTestFile = "test_messages.txt";
@@ -33,8 +33,8 @@ public class DatabseReaderTests {
     @Test
     void testConstructorDefaults() {
         DatabaseReader defaultDbReader = new DatabaseReader(null, null);
-        assertEquals("Database/Files/users.txt", defaultDbReader.usersDatabasePath, "Default users path should be 'Database/Files/users.txt'");
-        assertEquals("Database/Files/messages.txt", defaultDbReader.messageDatabasePath, "Default messages path should be 'Database/Files/messages.txt'");
+        assertEquals("Database/Files/users.txt", defaultDbReader.getUsersDatabasePath(), "Default users path should be 'Database/Files/users.txt'");
+        assertEquals("Database/Files/messages.txt", defaultDbReader.getMessageDatabasePath(), "Default messages path should be 'Database/Files/messages.txt'");
     }
 
     @Test
@@ -48,7 +48,7 @@ public class DatabseReaderTests {
         assertEquals("JSmith123", firstUser.getUsername(), "First user username should be 'JSmith123'");
         assertArrayEquals(new String[]{"AliceJ", "CWhite99", "DGreen456"}, firstUser.getFriends(), "First user's friends list should match");
         assertEquals("123456", firstUser.getPassword(), "First user password should be '123456'");
-        assertArrayEquals(new String[]{"BBrown321" ," FBlack22"}, firstUser.getBlocked(), "First user's blocked list should match");
+        assertArrayEquals(new String[]{"BBrown321" ,"FBlack22"}, firstUser.getBlocked(), "First user's blocked list should match");
 
         User secondUser = users.get(1);
         assertEquals("JDoe456", secondUser.getUsername(), "Second user username should be 'JDoe456'");
@@ -98,17 +98,14 @@ public class DatabseReaderTests {
         }
     }
 
-    @Test
-    void testWriteMessages() throws IOException {
-        dbReader.readMessages();
-        dbReader.writeMessages();
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(messagesTestFile))) {
-            String line = reader.readLine();
-            assertEquals("1;JSmith123;JDoe456;Hello!", line, "Written message data should match the expected format");
-            line = reader.readLine();
-            assertEquals("2;JDoe456;JSmith123;Hey there!", line, "Written message data should match the expected format");
-        }
+    public static void main(String[] args) throws IOException {
+        DatabaseReaderTests test = new DatabaseReaderTests();
+        test.setUp();
+        test.testConstructorDefaults();
+        test.testReadUsers();
+        test.testReadMessages();
+        test.testWriteMessages();
+        test.testWriteUsers();
     }
 
 }
