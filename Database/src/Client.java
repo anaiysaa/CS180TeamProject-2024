@@ -1,16 +1,14 @@
 import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
-
 /**
- *
- *  Client object handles any new connections to server after Main.java establishes socket. It
- *  contains edge cases in case a problem arises.
- *
- *
+ * Client object handles any new connections to server after Main.java establishes socket. It
+ * contains edge cases in case a problem arises.
+ * <p>
+ * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
  * @version November 3 2024
  */
 public class Client extends Thread implements ClientInterface {
