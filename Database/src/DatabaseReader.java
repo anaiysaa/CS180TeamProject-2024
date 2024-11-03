@@ -14,7 +14,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
     private String usersDatabasePath;
     private String messageDatabasePath;
     private ArrayList<Message> messages;
-    private ArrayList<User> users;
+    private static ArrayList<User> users;
 
 
     public DatabaseReader(String usersDatabasePath, String messageDatabasePath) {
@@ -113,19 +113,30 @@ public class DatabaseReader implements DatabaseReaderInterface {
         }
     }
 
-    public boolean createUser(String username, String password, String name, String image) {
-        try (PrintWriter pw = new PrintWriter(new FileOutputStream(new File(usersDatabasePath), true))) {
-            for (User user : readUsers()) {
-                if (user.getUsername().equals(username)) {
-                    return false;
-                }
-            }
+    public void addUser(String username, String password, String image, String[] friends, String[] blocked) {
+        User newUser = new User (username, password, image, friends, blocked);
+        users.add(newUser);
+        writeUsers();
+    }
 
-            pw.println(username + ";" + name + ";" + image + ";" + password + ";" + "[];[]");
-            return true;
-        } catch (IOException e) {
-            return false;
-        }
+    public void addUser(String username, String password){
+        User newUser = new User (username, password);
+        users.add(newUser);
+        writeUsers();
+    }
+
+    public void addMessage(int id, String sender, String receiver, String message){
+        Message newMessage = new Message(id, sender, receiver, message);
+        messages.add(newMessage);
+        writeMessages();
+    }
+
+    public void addMessage(String sender, String receiver, String message){
+        Message lastMessage = messages.get(messages.size() - 1); //gets last ID
+        int id = lastMessage.getId() + 1;
+        Message newMessage = new Message(id, sender, receiver, message);
+        messages.add(newMessage);
+        writeMessages();
     }
 
     private String[] toStringArray(String data) {
