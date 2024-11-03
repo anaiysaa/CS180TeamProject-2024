@@ -106,6 +106,75 @@ public class DatabaseReaderTests {
         }
     }
 
+    @Test
+    void testAddUser() throws IOException {
+        dbReader.readUsers();
+        dbReader.writeUsers();
+        dbReader.addUser("AnaJones", "32918");
+        dbReader.addUser("Christina", "randomPassword", "testerImageFile");
+        dbReader.addUser("Gojo", "1800Test", "ImageFilePath", new String[]{"Christina", "AnaJones"}, new String[]{"Geto"});
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(usersTestFile))) {
+            String line = reader.readLine();
+            assertEquals("JSmith123;123456;/Images/image1.png;[AliceJ,CWhite99,DGreen456];[BBrown321,FBlack22]", line, "Written user data should match the expected format");
+            line = reader.readLine();
+            assertEquals("JDoe456;password;null;[];[]", line, "Written user data should match the expected format");
+            line = reader.readLine();
+            assertEquals("AnaJones;32918;null;[];[]", line, "Written user data should match the expected format");
+            line = reader.readLine();
+            assertEquals("Christina;randomPassword;testerImageFile;[];[]", line, "Written user data should match the expected format");
+            line = reader.readLine();
+            assertEquals("Gojo;1800Test;ImageFilePath;[Christina,AnaJones];[Geto]", line, "Written user data should match the expected format");
+
+        }
+
+    }
+
+    @Test
+    void testAddMessage() throws IOException {
+        dbReader.readMessages();
+        dbReader.writeMessages();
+        dbReader.addMessage("JDoe456","JSmith123","wyd?");
+        dbReader.addMessage("JSmith123","JDoe456","working on my cs180 homework rn :/");
+        dbReader.addMessage("JDoe456","JSmith123","its due in like 30 min...");
+        dbReader.addMessage("JSmith123","JDoe456","I know...");
+        try (BufferedReader reader = new BufferedReader(new FileReader(messagesTestFile))) {
+            String line = reader.readLine();
+            assertEquals("1;JSmith123;JDoe456;Hello!", line, "Written message data should match the expected format");
+            line = reader.readLine();
+            assertEquals("2;JDoe456;JSmith123;Hey there!", line, "Written message data should match the expected format");
+            line = reader.readLine();
+            assertEquals("3;JDoe456;JSmith123;wyd?", line, "Written message data should match the expected format");
+            line = reader.readLine();
+            assertEquals("4;JSmith123;JDoe456;working on my cs180 homework rn :/", line, "Written message data should match the expected format");
+            line = reader.readLine();
+            assertEquals("5;JDoe456;JSmith123;its due in like 30 min...", line, "Written message data should match the expected format");
+            line = reader.readLine();
+            assertEquals("6;JSmith123;JDoe456;I know...", line, "Written message data should match the expected format");
+        }
+    }
+
+    @Test
+    void testDeleteMessages() throws IOException {
+        dbReader.readMessages();
+        dbReader.writeMessages();
+        dbReader.deleteMessage(1);
+        boolean deleted = true;
+        try (BufferedReader reader = new BufferedReader(new FileReader(messagesTestFile))) {
+            String line;
+            while ((line = reader.readLine()) != null){
+                String split[] = line.split(";");
+                if(split[0] == "1"){
+                    deleted = false;
+                }
+            }
+
+            assertTrue(deleted, "Message with id 1 should not exist after deletion");
+        }
+    }
+
+
+
     public static void main(String[] args) throws IOException {
         DatabaseReaderTests test = new DatabaseReaderTests();
         test.setUp();
@@ -114,6 +183,9 @@ public class DatabaseReaderTests {
         test.testReadMessages();
         test.testWriteMessages();
         test.testWriteUsers();
+        test.testAddMessage();
+        test.testAddUser();
+        test.testDeleteMessages();
     }
 
 }

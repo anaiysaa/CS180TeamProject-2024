@@ -1,6 +1,8 @@
 import java.util.ArrayList;
 import java.io.*;
 import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicInteger;
+
 /**
  * The database for our project that holds methods for reading and writing files
  * as well as interface. We also included a to string method for organization purpose.
@@ -15,6 +17,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
     private String messageDatabasePath;
     private ArrayList<Message> messages;
     private ArrayList<User> users;
+    private AtomicInteger messageId;
 
 
     public DatabaseReader(String usersDatabasePath, String messageDatabasePath) {
@@ -29,6 +32,10 @@ public class DatabaseReader implements DatabaseReaderInterface {
             this.messageDatabasePath = "Database/Files/messages.txt";
         } else {
             this.messageDatabasePath = messageDatabasePath;
+        }
+
+        if (messageId == null) {
+            this.messageId = new AtomicInteger(0);
         }
     }
 
@@ -54,9 +61,11 @@ public class DatabaseReader implements DatabaseReaderInterface {
                 }
 
                 users.add(user);
+                line = bf.readLine();
             }
 
         } catch (Exception e) {
+            e.printStackTrace();
             return null;
         }
         return users;
@@ -106,7 +115,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
             while ((line = bf.readLine()) != null) {
                 //int id;int sender;int reciever;String message
                 String[] messageData = line.split(";");
-                int id = Integer.parseInt(messageData[0]);
+                int id = messageId.incrementAndGet();
                 String sender = messageData[1];
                 String receiver = messageData[2];
                 String message = messageData[3];
@@ -133,14 +142,6 @@ public class DatabaseReader implements DatabaseReaderInterface {
         }
     }
 
-    public boolean createUser(String username, String password) {
-        User newUser = new User(username, password);
-        if (this.users == null)
-            this.users = new ArrayList<>();
-        this.users.add(newUser);
-        writeUsers();
-        return readUsers().contains(newUser);
-    }
     public boolean addUser(String username, String password, String image, String[] friends, String[] blocked) {
         User newUser = new User (username, password, image, friends, blocked);
         users.add(newUser);
@@ -155,7 +156,15 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return true;
     }
 
-    public boolean addMessage(int id, String sender, String receiver, String message){
+    public boolean addUser(String username, String password) {
+        User newUser = new User (username, password);
+        users.add(newUser);
+        writeUsers();
+        return true;
+    }
+
+    public boolean addMessage(String sender, String receiver, String message){
+        int id = messageId.incrementAndGet();
         Message newMessage = new Message(id, sender, receiver, message);
         messages.add(newMessage);
         writeMessages();
@@ -170,24 +179,6 @@ public class DatabaseReader implements DatabaseReaderInterface {
         }
         writeMessages();
         return true;
-    }
-
-    public boolean addMessage(String sender, String receiver, String message) {
-        Message lastMessage = messages.get(messages.size() - 1); //gets last ID
-        int id = lastMessage.getId() + 1;
-        Message newMessage = new Message(id, sender, receiver, message);
-        messages.add(newMessage);
-        writeMessages();
-        return true;
-    }
-
-    public boolean createMessage(String sender, String receiver, String message) {
-        Message newMessage = new Message(sender, receiver, message);
-        if (this.messages == null)
-            this.messages = new ArrayList<>();
-        this.messages.add(newMessage);
-        writeMessages();
-        return readMessages().contains(newMessage);
     }
 
     private String[] toStringArray(String data) {
