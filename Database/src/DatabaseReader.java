@@ -113,30 +113,34 @@ public class DatabaseReader implements DatabaseReaderInterface {
         }
     }
 
-    public void addUser(String username, String password, String image, String[] friends, String[] blocked) {
+    public boolean addUser(String username, String password, String image, String[] friends, String[] blocked) {
         User newUser = new User (username, password, image, friends, blocked);
         users.add(newUser);
         writeUsers();
+        return true;
     }
 
-    public void addUser(String username, String password){
+    public boolean addUser(String username, String password){
         User newUser = new User (username, password);
         users.add(newUser);
         writeUsers();
+        return true;
     }
 
-    public void addMessage(int id, String sender, String receiver, String message){
+    public boolean addMessage(int id, String sender, String receiver, String message){
         Message newMessage = new Message(id, sender, receiver, message);
         messages.add(newMessage);
         writeMessages();
+        return true;
     }
 
-    public void addMessage(String sender, String receiver, String message){
+    public boolean addMessage(String sender, String receiver, String message){
         Message lastMessage = messages.get(messages.size() - 1); //gets last ID
         int id = lastMessage.getId() + 1;
         Message newMessage = new Message(id, sender, receiver, message);
         messages.add(newMessage);
         writeMessages();
+        return true;
     }
 
     private String[] toStringArray(String data) {

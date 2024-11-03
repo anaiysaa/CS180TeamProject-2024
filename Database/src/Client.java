@@ -71,8 +71,7 @@ public class Client extends Thread implements ClientInterface {
                     String username = dis.readUTF();
                     String password = dis.readUTF();
                     String name = dis.readUTF();
-                    Object photo = ois.readObject();
-                    boolean userRegistered = dbReader.createUser(username, password, name, password);
+                    boolean userRegistered = dbReader.addUser(username, password);
 
                     dos.writeBoolean(userRegistered);
 

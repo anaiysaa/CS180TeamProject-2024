@@ -15,7 +15,7 @@ class MessageTests {
 
     @BeforeEach
     void createMessage() {
-        message = new Message("JSmith123", "AliceJ", "Hey! How are you doing?");
+        message = new Message(1,"JSmith123", "AliceJ", "Hey! How are you doing?");
     }
 
     @Test
