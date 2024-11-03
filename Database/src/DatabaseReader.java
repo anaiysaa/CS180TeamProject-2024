@@ -135,6 +135,16 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return true;
     }
 
+    public boolean deleteMessage(int messageId){
+        for (Message message : messages) {
+            if (message.getId() == messageId) {
+                messages.remove(message);
+            }
+        }
+        writeMessages();
+        return true;
+    }
+
     public boolean addMessage(String sender, String receiver, String message){
         Message lastMessage = messages.get(messages.size() - 1); //gets last ID
         int id = lastMessage.getId() + 1;
