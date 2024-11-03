@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 /**
  *
- *  This is our Client object this runs on multiple threads and tries to connect to the server. It
+ *  Client object handles any new connections to server after Main.java establishes socket. It
  *  contains edge cases in case a problem arises.
  *
  *
@@ -68,20 +68,15 @@ public class Client extends Thread implements ClientInterface {
                     }
 
 
-                } else if (command.equals("register")) { // TODO
+                } else if (command.equals("register")) {
                     // Collect all information needed to make a new user
                     String username = dis.readUTF();
                     String password = dis.readUTF();
                     String name = dis.readUTF();
                     Object photo = ois.readObject();
-                    boolean userRegistered = false;
+                    boolean userRegistered = dbReader.createUser(username, password, name, password);
 
-                    if (!userRegistered) {
-                        // TODO Create new entry in file
-                        dos.writeBoolean(true);
-                    } else {
-                        dos.writeBoolean(false);
-                    }
+                    dos.writeBoolean(userRegistered);
 
                 } else if (command.equals("getMessages")) {
                     if (user != null) { // Only get messages if user validated
@@ -103,25 +98,28 @@ public class Client extends Thread implements ClientInterface {
                         oos.writeBoolean(false); // If user not validated, send false to client
                     }
 
-                } else if (command.equals("sendMessage")) { // TODO
+                } else if (command.equals("sendMessage")) {
                     String message = dis.readUTF();
+                    if (user != null) {
+                        dbReader.writeMessages();
+                    }
 
-                } else if (command.equals("deleteMessage")) { // TODO
+                } else if (command.equals("deleteMessage")) {
+                    String messageID = dis.readUTF();
+
+                } else if (command.equals("searchUser")) {
+                    String query = dis.readUTF();
+                    ArrayList<User> users = dbReader.readUsers();
+                    ArrayList<User> matches = new ArrayList<>();
+                    for (User user : users) {
+                        if (user.getUsername().contains(query)) {
+                            matches.add(user);
+                        }
+                    }
+                    oos.writeObject(matches);
 
 
-                } else if (command.equals("getBlockedUsers")) { // TODO
-
-
-                } else if (command.equals("setBlockedUser")) { // TODO
-
-
-                } else if (command.equals("removeBlockedUser")) { // TODO
-
-
-                } else if (command.equals("searchUser")) { // TODO
-
-
-                } else if (command.equals("getUserProfile")) {
+                } else if (command.equals("getUser")) {
                     if (user != null) {
                         oos.writeObject(user);
                     } else {

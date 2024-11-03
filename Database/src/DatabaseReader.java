@@ -34,28 +34,27 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
     public ArrayList<User> readUsers() {
         users = new ArrayList<>();
-        //String username;String password;String image;String[] friends;String[] blocked
+        // username;name;image;password;blockedUsers;friends
         try (BufferedReader bf = new BufferedReader(new FileReader(this.usersDatabasePath))) {
-            String line;
-            while ((line = bf.readLine()) != null) {
-                String [] data = line.split(",");
-
-                String userName = line.split(";")[1];
-                String password = line.split(";")[2];
+            String line = bf.readLine();
+            while (line != null) {
+                String [] data = line.split(";");
+                String username = data[0];
+                String password = data[1];
 
                 User user;
-                if (data.length <= 2){
+                if (data.length == 2) {
                     //in case user doesn't have any friends, blocked, or profile picture yet
-                    user = new User(userName, password);
+                    user = new User(username, password);
                 } else {
-                    String image = line.split(";")[3];
-                    String friendsData = line.split(";")[4];
-                    String blockedData = line.split(";")[5];
-
-                    user = new User(userName, password, image, toStringArray(friendsData), toStringArray(blockedData));
+                    String image = data[2];
+                    String friends = data[3];
+                    String blockedUsers = data[4];
+                    user = new User(username, password, image, toStringArray(friends), toStringArray(blockedUsers));
                 }
 
                 users.add(user);
+                line = bf.readLine();
             }
 
         } catch (Exception e) {
@@ -114,8 +113,31 @@ public class DatabaseReader implements DatabaseReaderInterface {
         }
     }
 
+    public boolean createUser(String username, String password, String name, String image) {
+        try (PrintWriter pw = new PrintWriter(new FileOutputStream(new File(usersDatabasePath), true))) {
+            for (User user : readUsers()) {
+                if (user.getUsername().equals(username)) {
+                    return false;
+                }
+            }
+
+            pw.println(username + ";" + name + ";" + image + ";" + password + ";" + "[];[]");
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
     private String[] toStringArray(String data) {
-        return data.replace("[", "").replace("]", "").split(", ");
+        return data.replace("[", "").replace("]", "").split(",");
+    }
+
+    public String getUsersDatabasePath() {
+        return usersDatabasePath;
+    }
+
+    public String getMessageDatabasePath() {
+        return messageDatabasePath;
     }
 
 }
