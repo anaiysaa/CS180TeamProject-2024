@@ -85,7 +85,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
             String line;
 
             while ((line = bf.readLine()) != null) {
-                //int id;int sender;int reciever;String message
+                //int id;int sender;int receiver;String message
                 String[] messageData = line.split(";");
                 int id = Integer.parseInt(messageData[0]);
                 String sender = messageData[1];
@@ -113,7 +113,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         }
     }
 
-    public boolean createUser(String username, String password, String name, String image) {
+    public boolean addUser(String username, String password, String image) {
         try (PrintWriter pw = new PrintWriter(new FileOutputStream(new File(usersDatabasePath), true))) {
             for (User user : readUsers()) {
                 if (user.getUsername().equals(username)) {
@@ -121,7 +121,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
                 }
             }
 
-            pw.println(username + ";" + name + ";" + image + ";" + password + ";" + "[];[]");
+            pw.println(username + ";" + password + ";" + image + ";" + ";" + "[];[]");
             return true;
         } catch (IOException e) {
             return false;
