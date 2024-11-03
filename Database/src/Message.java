@@ -6,7 +6,7 @@ import java.util.Objects;
  * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
  * @version November 3 2024
  */
 public class Message {
@@ -15,19 +15,13 @@ public class Message {
     private String receiver; // UserID of receiver
     private String message;
 
-    public Message(int id, String sender, String reciever, String message) {
+    public Message(int id, String sender, String receiver, String message) {
         this.id = id;
         this.sender = sender;
-        this.receiver = reciever;
+        this.receiver = receiver;
         this.message = message;
     }
 
-    public Message(String sender, String reciever, String message) {
-        // TODO: Get last ID and add 1
-        this.sender = sender;
-        this.receiver = reciever;
-        this.message = message;
-    }
 
     @Override
     public boolean equals(Object o) {

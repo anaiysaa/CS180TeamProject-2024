@@ -1,14 +1,21 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-
+/**
+ * Message class test cases
+ *
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version November 3 2024
+ */
 class MessageTests {
 
     private Message message;
 
     @BeforeEach
     void createMessage() {
-        message = new Message("JSmith123", "AliceJ", "Hey! How are you doing?");
+        message = new Message(1,"JSmith123", "AliceJ", "Hey! How are you doing?");
     }
 
     @Test
@@ -20,7 +27,7 @@ class MessageTests {
 
     @Test
     void testFullConstructor() {
-        Message newMessage = new Message("JDoe456", "DGreen456", "This is a test message");
+        Message newMessage = new Message(2,"JDoe456", "DGreen456", "This is a test message");
         assertEquals("JDoe456", newMessage.getSender(), "Sender should be 'JDoe456'");
         assertEquals("DGreen456", newMessage.getReceiver(), "Receiver should be JDoe456");
         assertEquals("This is a test message", newMessage.getMessage(), "Message should be This is a test message");

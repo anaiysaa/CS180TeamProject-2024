@@ -1,16 +1,14 @@
 import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
-
 /**
- *
- *  Client object handles any new connections to server after Main.java establishes socket. It
- *  contains edge cases in case a problem arises.
- *
- *
+ * Client object handles any new connections to server after Main.java establishes socket. It
+ * contains edge cases in case a problem arises.
+ * <p>
+ * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
  * @version November 3 2024
  */
 public class Client extends Thread implements ClientInterface {
@@ -72,9 +70,8 @@ public class Client extends Thread implements ClientInterface {
                     // Collect all information needed to make a new user
                     String username = dis.readUTF();
                     String password = dis.readUTF();
-                    String name = dis.readUTF();
-                    Object photo = ois.readObject();
-                    boolean userRegistered = dbReader.createUser(username, password, name, password);
+                    String photoFile = dis.readUTF();
+                    boolean userRegistered = dbReader.addUser(username, password, photoFile);
 
                     dos.writeBoolean(userRegistered);
 
@@ -100,9 +97,14 @@ public class Client extends Thread implements ClientInterface {
 
                 } else if (command.equals("sendMessage")) {
                     String message = dis.readUTF();
-                    if (user != null) {
-                        dbReader.writeMessages();
-                    }
+                    //int id, String sender, String receiver, String message
+                    String[] dataSplit = message.split(";");
+                    int id = Integer.parseInt(dataSplit[0]);
+                    String sender = dataSplit[1];
+                    String receiver = dataSplit[2];
+                    String messageText = dataSplit[3];
+
+                    boolean messageAdded = dbReader.addMessage(id, sender, receiver, messageText);
 
                 } else if (command.equals("deleteMessage")) {
                     String messageID = dis.readUTF();
@@ -131,7 +133,7 @@ public class Client extends Thread implements ClientInterface {
                     dos.writeUTF("Invalid command");
                 }
 
-            } catch (IOException | ClassNotFoundException e) {
+            } catch (IOException e) {
                 System.out.println("Could not read input");
             }
         }
