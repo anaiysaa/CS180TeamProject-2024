@@ -61,7 +61,7 @@ public class DatabaseReaderTests {
 
         try (BufferedReader reader = new BufferedReader(new FileReader(usersTestFile))) {
             String line = reader.readLine();
-            assertEquals("JSmith123;/Images/image1.png;123456;[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22]", line, "Written user data should match the expected format");
+            assertEquals("JSmith123;123456;/Images/image1.png;[AliceJ,CWhite99,DGreen456];[BBrown321,FBlack22]", line, "Written user data should match the expected format");
             line = reader.readLine();
             assertEquals("JDoe456;password;;[];[]", line, "Written user data should match the expected format");
             //output when only username and password is made^
@@ -78,11 +78,11 @@ public class DatabaseReaderTests {
 
         Message firstMessage = messages.get(0);
         assertEquals("JSmith123", firstMessage.getSender(), "First message sender should be 'JSmith123'");
-        assertEquals("JSmith123", firstMessage.getReceiver(), "First message receiver should be 'JDoe456'");
+        assertEquals("JDoe456", firstMessage.getReceiver(), "First message receiver should be 'JDoe456'");
         assertEquals("Hello!", firstMessage.getMessage(), "First message content should be 'Hello!'");
 
         Message secondMessage = messages.get(1);
-        assertEquals("2", secondMessage.getId(), "Second message ID should be 2");
+        assertEquals(2, secondMessage.getId(), "Second message ID should be 2");
     }
 
     @Test

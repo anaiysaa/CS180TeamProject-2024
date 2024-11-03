@@ -28,7 +28,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         if (messageDatabasePath == null) {
             this.messageDatabasePath = "Database/Files/messages.txt";
         } else {
-            this.messageDatabasePath = usersDatabasePath;
+            this.messageDatabasePath = messageDatabasePath;
         }
     }
 
@@ -64,11 +64,11 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return users;
     }
     public void writeUsers(){
-        try(PrintWriter pw = new PrintWriter(new FileOutputStream("messages.txt"))){
+        try(PrintWriter pw = new PrintWriter(new FileOutputStream(usersDatabasePath))){
             for(int i = 0; i < users.size(); i++ ){
                 User myUser = users.get(i);
                 String userString = myUser.getUsername() + ";" + myUser.getPassword() + ";" + myUser.getImage() +
-                ";" + Arrays.toString(myUser.getBlocked()) + ";" + Arrays.toString(myUser.getFriends());
+                ";" + Arrays.toString(myUser.getFriends()).replace(" ", "") + ";" + Arrays.toString(myUser.getBlocked()).replace(" ", "");
                 pw.println(userString);
             }
 
