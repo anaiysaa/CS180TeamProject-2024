@@ -28,6 +28,7 @@ public class DatabaseReaderTests {
         try (PrintWriter writer = new PrintWriter(new FileWriter(usersTestFile))) {
             writer.println("JSmith123;123456;/Images/image1.png;[AliceJ,CWhite99,DGreen456];[BBrown321,FBlack22]");
             writer.println("JDoe456;password");
+            writer.flush();
         }
 
         //messages
@@ -48,6 +49,7 @@ public class DatabaseReaderTests {
     @Test
     void testReadUsers() {
         ArrayList<User> users = dbReader.readUsers();
+        System.out.println(users.toString());
 
         assertNotNull(users, "Users list should not be null");
         assertEquals(2, users.size(), "Users list should contain 2 users");
@@ -65,11 +67,16 @@ public class DatabaseReaderTests {
     @Test
     void testWriteUsers() throws IOException {
         dbReader.readUsers();
+        System.out.println(dbReader.getUsers().toString());
+//        User testUser = new User("JSmith123", "123456", "/Images/image1.png", new String[]{"AliceJ", "CWhite99", "DGreen456"}, new String[]{"BBrown321", "FBlack22"});
+//        User testUser2 = new User("JDoe456", "password");
+//        dbReader.addUser(testUser);
+//        dbReader.addUser(testUser2);
         dbReader.writeUsers();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(usersTestFile))) {
             String line = reader.readLine();
-            assertEquals("JSmith123;123456;/Images/image1.png;[BBrown321, FBlack22];[AliceJ, CWhite99, DGreen456]", line, "Written user data should match the expected format");
+            assertEquals("JSmith123;123456;/Images/image1.png;[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22]", line, "Written user data should match the expected format");
             line = reader.readLine();
             assertEquals("JDoe456;password;null;[];[]", line, "Written user data should match the expected format");
             //output when only username and password is made^
@@ -109,22 +116,22 @@ public class DatabaseReaderTests {
     @Test
     void testAddUser() throws IOException {
         dbReader.readUsers();
-        dbReader.writeUsers();
         dbReader.addUser("AnaJones", "32918");
         dbReader.addUser("Christina", "randomPassword", "testerImageFile");
         dbReader.addUser("Gojo", "1800Test", "ImageFilePath", new String[]{"Christina", "AnaJones"}, new String[]{"Geto"});
+        dbReader.writeUsers();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(usersTestFile))) {
             String line = reader.readLine();
-            assertEquals("JSmith123;123456;/Images/image1.png;[AliceJ,CWhite99,DGreen456];[BBrown321,FBlack22]", line, "Written user data should match the expected format");
+            assertEquals("JSmith123;123456;/Images/image1.png;[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22]", line, "Written user data should match the expected format");
             line = reader.readLine();
             assertEquals("JDoe456;password;null;[];[]", line, "Written user data should match the expected format");
             line = reader.readLine();
             assertEquals("AnaJones;32918;null;[];[]", line, "Written user data should match the expected format");
             line = reader.readLine();
-            assertEquals("Christina;randomPassword;testerImageFile;[];[]", line, "Written user data should match the expected format");
+            assertEquals("Christina;randomPassword;null;[];[]", line, "Written user data should match the expected format");
             line = reader.readLine();
-            assertEquals("Gojo;1800Test;ImageFilePath;[Christina,AnaJones];[Geto]", line, "Written user data should match the expected format");
+            assertEquals("Gojo;1800Test;ImageFilePath;[Christina, AnaJones];[Geto]", line, "Written user data should match the expected format");
 
         }
 

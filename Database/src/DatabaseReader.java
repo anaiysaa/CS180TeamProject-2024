@@ -61,7 +61,6 @@ public class DatabaseReader implements DatabaseReaderInterface {
                 }
 
                 users.add(user);
-                line = bf.readLine();
             }
 
         } catch (Exception e) {
@@ -75,7 +74,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
             for (int i = 0; i < users.size(); i++ ){
                 User myUser = users.get(i);
                 String userString = myUser.getUsername() + ";" + myUser.getPassword() + ";" + myUser.getImage() +
-                ";" + Arrays.toString(myUser.getBlocked()) + ";" + Arrays.toString(myUser.getFriends());
+                ";" + Arrays.toString(myUser.getFriends()) + ";"+ Arrays.toString(myUser.getBlocked());
                 pw.println(userString);
                 pw.flush();
             }
@@ -92,7 +91,6 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
     public void writeUsers(User newUser){
         this.users.add(newUser);
-        writeUsers();
     }
 
     public void writeMessages(ArrayList<Message> newMessages){
@@ -140,6 +138,18 @@ public class DatabaseReader implements DatabaseReaderInterface {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public boolean addUser(User user) {
+        users.add(user);
+        writeUsers();
+        return true;
+    }
+
+    public boolean addUser(ArrayList<User> users) {
+        this.users.addAll(users);
+        writeUsers();
+        return true;
     }
 
     public boolean addUser(String username, String password, String image, String[] friends, String[] blocked) {
@@ -191,6 +201,11 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
     public String getMessageDatabasePath() {
         return messageDatabasePath;
+    }
+
+
+    public ArrayList<User> getUsers() {
+        return this.users;
     }
 
 }
