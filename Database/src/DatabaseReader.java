@@ -141,12 +141,18 @@ public class DatabaseReader implements DatabaseReaderInterface {
     }
 
     public boolean addUser(User user) {
+        if (this.users == null) {
+            this.users = new ArrayList<>();
+        }
         users.add(user);
         writeUsers();
         return true;
     }
 
     public boolean addUser(ArrayList<User> users) {
+        if (this.users == null) {
+            this.users = new ArrayList<>();
+        }
         this.users.addAll(users);
         writeUsers();
         return true;
@@ -161,6 +167,9 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
     public boolean addUser(String username, String password, String image) {
         User newUser = new User(username, password);
+        if (this.users == null) {
+            this.users = new ArrayList<>();
+        }
         users.add(newUser);
         writeUsers();
         return true;
