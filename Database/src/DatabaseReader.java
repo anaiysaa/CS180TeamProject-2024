@@ -61,11 +61,9 @@ public class DatabaseReader implements DatabaseReaderInterface {
                 }
 
                 users.add(user);
-                line = bf.readLine();
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
             return null;
         }
         return users;
@@ -115,7 +113,8 @@ public class DatabaseReader implements DatabaseReaderInterface {
             while ((line = bf.readLine()) != null) {
                 //int id;int sender;int reciever;String message
                 String[] messageData = line.split(";");
-                int id = messageId.incrementAndGet();
+                System.out.println(messageData[0]);
+                int id = Integer.parseInt(messageData[0]);
                 String sender = messageData[1];
                 String receiver = messageData[2];
                 String message = messageData[3];
@@ -142,6 +141,15 @@ public class DatabaseReader implements DatabaseReaderInterface {
         }
     }
 
+    public boolean createUser(String username, String password) {
+        User newUser = new User(username, password);
+        if (this.users == null)
+            this.users = new ArrayList<>();
+        this.users.add(newUser);
+        writeUsers();
+        return readUsers().contains(newUser);
+    }
+
     public boolean addUser(String username, String password, String image, String[] friends, String[] blocked) {
         User newUser = new User (username, password, image, friends, blocked);
         users.add(newUser);
@@ -151,21 +159,24 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
     public boolean addUser(String username, String password, String image) {
         User newUser = new User(username, password);
+        newUser.setImage(image);
         users.add(newUser);
+
         writeUsers();
         return true;
     }
 
     public boolean addUser(String username, String password) {
-        User newUser = new User (username, password);
+        User newUser = new User(username, password);
         users.add(newUser);
         writeUsers();
         return true;
     }
 
-    public boolean addMessage(String sender, String receiver, String message){
-        int id = messageId.incrementAndGet();
+    public boolean addMessage(int id, String sender, String receiver, String message){
         Message newMessage = new Message(id, sender, receiver, message);
+        if (this.messages == null)
+            this.messages = new ArrayList<>();
         messages.add(newMessage);
         writeMessages();
         return true;
@@ -179,6 +190,26 @@ public class DatabaseReader implements DatabaseReaderInterface {
         }
         writeMessages();
         return true;
+    }
+
+    public boolean addMessage(String sender, String receiver, String message) {
+        if (this.messages == null)
+            this.messages = new ArrayList<>();
+        Message lastMessage = messages.getLast(); //gets last ID
+        int id = lastMessage.getId() + 1;
+        Message newMessage = new Message(id, sender, receiver, message);
+        messages.add(newMessage);
+        writeMessages();
+        return true;
+    }
+
+    public boolean createMessage(String sender, String receiver, String message) {
+        Message newMessage = new Message(sender, receiver, message);
+        if (this.messages == null)
+            this.messages = new ArrayList<>();
+        this.messages.add(newMessage);
+        writeMessages();
+        return readMessages().contains(newMessage);
     }
 
     private String[] toStringArray(String data) {

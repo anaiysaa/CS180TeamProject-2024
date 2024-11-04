@@ -81,9 +81,7 @@ class ClientTests {
         assertTrue(loginSuccess, "User login should succeed");
 
         dos.writeUTF("sendMessage");
-        dos.writeUTF("sender");
-        dos.writeUTF("receiver");
-        dos.writeUTF("Hello, this is a test message.");
+        dos.writeUTF("1;sender;receiver;Hello, this is a test message.");
 
         DatabaseReader dbReader = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
         ArrayList<Message> messages = dbReader.readMessages();
