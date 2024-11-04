@@ -102,9 +102,6 @@ public class Client extends Thread implements ClientInterface {
 
                 } else if (command.equals("deleteMessage")) {
                     String messageID = dis.readUTF();
-                    boolean messegeDeleted = dbReader.deleteMessage(Integer.parseInt(messageID));
-
-                    dos.writeBoolean(messegeDeleted);
 
                 } else if (command.equals("searchUser")) {
                     String query = dis.readUTF();
