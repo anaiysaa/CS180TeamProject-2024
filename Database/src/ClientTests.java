@@ -85,7 +85,7 @@ class ClientTests {
 
         DatabaseReader dbReader = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
         ArrayList<Message> messages = dbReader.readMessages();
-        Message expectedMessage = new Message("sender", "receiver", "Hello, this is a test message.");
+        Message expectedMessage = new Message("sender", "receiver", "Hello, this is a test message.", false);
         assertTrue(messages.contains(expectedMessage), "Message should exist in the database");
 
         socket.close();
