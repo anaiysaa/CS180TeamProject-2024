@@ -116,7 +116,7 @@ public class DatabaseReaderTests {
 
         try (BufferedReader reader = new BufferedReader(new FileReader(usersTestFile))) {
             String line = reader.readLine();
-            assertEquals("JSmith123;123456;/Images/image1.png;[BBrown321, FBlack22];[AliceJ, CWhite99, DGreen456]", line, "Written user data should match the expected format");
+            assertEquals("JSmith123;123456;/Images/image1.png;[AliceJ,CWhite99,DGreen456];[BBrown321,FBlack22]", line, "Written user data should match the expected format");
             line = reader.readLine();
             assertEquals("JDoe456;password;null;[];[]", line, "Written user data should match the expected format");
             line = reader.readLine();
@@ -124,7 +124,7 @@ public class DatabaseReaderTests {
             line = reader.readLine();
             assertEquals("Christina;randomPassword;testerImageFile;[];[]", line, "Written user data should match the expected format");
             line = reader.readLine();
-            assertEquals("Gojo;1800Test;ImageFilePath;[Geto];[Christina, AnaJones]", line, "Written user data should match the expected format");
+            assertEquals("Gojo;1800Test;ImageFilePath;[Christina,AnaJones];[Geto]", line, "Written user data should match the expected format");
 
         }
 
