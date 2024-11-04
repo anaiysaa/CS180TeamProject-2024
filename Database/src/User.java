@@ -1,10 +1,12 @@
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+
+
 /**
- *
  * This is our user class this makes our User object contain the necessary data that can be derived from data files
  * Getter and setter methods have also been implemented.
- *
+ * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
@@ -91,25 +93,42 @@ public class User {
     public void setUsername(String username) {
         this.username = username;
     }
-    public void blockUser (String username){
-        String[] blocked = this.getBlocked();
-        ArrayList<String> blockedList = (ArrayList<String>) Arrays.asList(blocked);
-        blockedList.add(username);
-        this.blocked = (String[]) blockedList.toArray();
-    }
-    public void addFriend(String Username){
-        String[] friends = this.getFriends();
-        ArrayList<String> friendsList = (ArrayList<String>) Arrays.asList(friends);
-        friendsList.add(username);
-        this.friends = (String[]) friendsList.toArray();
-    }
 
-    public boolean equals(Object o) {
-        if (!(o instanceof User)) {
-            return false;
+    public void blockUser(String username) {
+        if (username == null || username.isEmpty()) {
+            return;
         }
-
-        User user = (User) o;
-        return user.getUsername().equals(this.getUsername()) && user.getPassword().equals(this.getPassword());
+        int n = this.getBlocked().length + 1;
+        String[] newBlocked = new String[n];
+        String[] blocked = getBlocked();
+        for (int i = 0; i < blocked.length; i++) {
+            newBlocked[i] = " " + blocked[i];
+        }
+        newBlocked[n - 1] = " " + username;
+        this.blocked = newBlocked;
     }
+
+    public void addFriend(String username) {
+        if (username == null || username.isEmpty()) {
+            return;
+        }
+        int n = this.getFriends().length + 1;
+        String[] newFriend = new String[n];
+        String[] friend = getFriends();
+        for (int i = 0; i < friends.length; i++) {
+            newFriend[i] =  " " + friends[i];
+        }
+        newFriend[n - 1] = " " + username;
+        friends = newFriend;
+    }
+
+
+public boolean equals(Object o) {
+    if (!(o instanceof User)) {
+        return false;
+    }
+
+    User user = (User) o;
+    return user.getUsername().equals(this.getUsername()) && user.getPassword().equals(this.getPassword());
+}
 }

@@ -51,6 +51,16 @@ public class UserTests {
         String expected = "User{username='JSmith123', password='123456', image='/Images/image_1.png', friends=[AliceJ, CWhite99, DGreen456], blocked=[BBrown321, FBlack22]}";
         assertEquals(expected, user.toString(), "toString should match the expected format");
     }
+    @Test
+    void testsAddFriends(){
+        user.addFriend("BillyBob444");
+        assertEquals(new String[] {"AliceJ", "CWhite99", "DGreen456", "BillyBob444"}, user.getFriends(), "Name not added to friend list");
+    }
+    @Test
+    void testsBlock(){
+        user.addFriend("Beetroot555");
+        assertEquals(new String[] {"Beetroot555"}, user.getBlocked(), "Name not added to block list");
+    }
 
     @Test
     void testEmptyFriendsAndBlockedLists() {
