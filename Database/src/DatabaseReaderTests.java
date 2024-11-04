@@ -134,10 +134,10 @@ public class DatabaseReaderTests {
     void testAddMessage() throws IOException {
         dbReader.readMessages();
         dbReader.writeMessages();
-        dbReader.addMessage("JDoe456","JSmith123","wyd?", false);
-        dbReader.addMessage("JSmith123","JDoe456","working on my cs180 homework rn :/", false);
-        dbReader.addMessage("JDoe456","JSmith123","its due in like 30 min...", false);
-        dbReader.addMessage("JSmith123","JDoe456","I know...", false);
+        dbReader.addMessage("JDoe456","JSmith123","wyd?");
+        dbReader.addMessage("JSmith123","JDoe456","working on my cs180 homework rn :/");
+        dbReader.addMessage("JDoe456","JSmith123","its due in like 30 min...");
+        dbReader.addMessage("JSmith123","JDoe456","I know...");
         try (BufferedReader reader = new BufferedReader(new FileReader(messagesTestFile))) {
             String line = reader.readLine();
             assertEquals("1;JSmith123;JDoe456;Hello!", line, "Written message data should match the expected format");
