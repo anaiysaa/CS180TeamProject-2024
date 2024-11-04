@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
  * @version November 3 2024
  */
-class ClientTests {
+public class ClientTests {
 
     private static Thread serverThread;
     private static final int SERVER_PORT = 8888;
@@ -65,8 +65,6 @@ class ClientTests {
     void testMessageCreation() throws IOException {
         createTestUser("sender", "password");
         createTestUser("receiver", "password");
-
-
 
         Socket socket = new Socket("localhost", SERVER_PORT);
 
