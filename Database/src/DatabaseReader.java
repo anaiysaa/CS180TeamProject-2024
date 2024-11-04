@@ -179,6 +179,8 @@ public class DatabaseReader implements DatabaseReaderInterface {
     public boolean addMessage(String sender, String receiver, String message){
         int id = messageId.incrementAndGet();
         Message newMessage = new Message(id, sender, receiver, message);
+        if (this.messages == null)
+            this.messages = new ArrayList<>();
         messages.add(newMessage);
         writeMessages();
         return true;

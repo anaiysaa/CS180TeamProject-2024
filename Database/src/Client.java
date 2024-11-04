@@ -98,8 +98,10 @@ public class Client extends Thread implements ClientInterface {
                     String receiver = dataSplit[2];
                     String messageText = dataSplit[3];
 
-                    //boolean messageAdded = dbReader.addMessage(sender, receiver, messageText);
 
+                    boolean messageAdded = dbReader.addMessage(sender, receiver, messageText);
+                    dos.writeBoolean(messageAdded);
+                    dos.flush();
                 } else if (command.equals("deleteMessage")) {
                     String messageID = dis.readUTF();
 

@@ -17,8 +17,7 @@ public class ClientTests {
     private static Thread serverThread;
     private static final int SERVER_PORT = 8888;
 
-    private static final String USERS_DATABASE_PATH = "Database/Files/users.txt";
-    private static final String MESSAGES_DATABASE_PATH = "Database/Files/messages.txt";
+    private static final DatabaseReader dbReader = new DatabaseReader(null, null);
 
     @BeforeAll
     static void startServer() {
@@ -53,7 +52,6 @@ public class ClientTests {
         boolean registrationSuccess = dis.readBoolean();
         assertTrue(registrationSuccess, "User registration should succeed");
 
-        DatabaseReader dbReader = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
         ArrayList<User> users = dbReader.readUsers();
         User expectedUser = new User("testuser", "password123");
         assertTrue(users.contains(expectedUser), "User should exist in the database");
@@ -79,12 +77,11 @@ public class ClientTests {
         assertTrue(loginSuccess, "User login should succeed");
 
         dos.writeUTF("sendMessage");
-        dos.writeUTF("sender");
-        dos.writeUTF("receiver");
-        dos.writeUTF("Hello, this is a test message.");
+        dos.writeUTF("1;sender;receiver;Hello, this is a test message.");
+        dos.flush();
 
-        DatabaseReader dbReader = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
         ArrayList<Message> messages = dbReader.readMessages();
+        System.out.println(messages.toString());
         Message expectedMessage = new Message("sender", "receiver", "Hello, this is a test message.");
         assertTrue(messages.contains(expectedMessage), "Message should exist in the database");
 
@@ -92,7 +89,6 @@ public class ClientTests {
     }
 
     private void createTestUser(String username, String password) {
-        DatabaseReader dbReader = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
         ArrayList<User> users = dbReader.readUsers();
         if (users == null) {
             users = new ArrayList<>();
