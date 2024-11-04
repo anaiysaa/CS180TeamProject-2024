@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Arrays;
 /**
  *
@@ -89,6 +90,18 @@ public class User {
 
     public void setUsername(String username) {
         this.username = username;
+    }
+    public void blockUser (String username){
+        String[] blocked = this.getBlocked();
+        ArrayList<String> blockedList = (ArrayList<String>) Arrays.asList(blocked);
+        blockedList.add(username);
+        this.blocked = (String[]) blockedList.toArray();
+    }
+    public void addFriend(String Username){
+        String[] friends = this.getFriends();
+        ArrayList<String> friendsList = (ArrayList<String>) Arrays.asList(friends);
+        friendsList.add(username);
+        this.friends = (String[]) friendsList.toArray();
     }
 
     public boolean equals(Object o) {
