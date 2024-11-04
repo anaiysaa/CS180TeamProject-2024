@@ -169,9 +169,9 @@ public class DatabaseReaderTests {
         boolean deleted = true;
         try (BufferedReader reader = new BufferedReader(new FileReader(messagesTestFile))) {
             String line;
-            while ((line = reader.readLine()) != null){
+            while ((line = reader.readLine()) != null) {
                 String split[] = line.split(";");
-                if(split[0] == "1"){
+                if(split[0].equals("1")) {
                     deleted = false;
                 }
             }

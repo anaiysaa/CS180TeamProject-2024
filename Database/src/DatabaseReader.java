@@ -70,8 +70,8 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return users;
     }
     public void writeUsers() {
-        try(PrintWriter pw = new PrintWriter(new FileOutputStream(this.usersDatabasePath))){
-            for (int i = 0; i < users.size(); i++ ){
+        try(PrintWriter pw = new PrintWriter(new FileOutputStream(this.usersDatabasePath))) {
+            for (int i = 0; i < users.size(); i++ ) {
                 User myUser = users.get(i);
                 String userString = myUser.getUsername() + ";" + myUser.getPassword() + ";" + myUser.getImage() +
                 ";" + Arrays.toString(myUser.getFriends()) + ";"+ Arrays.toString(myUser.getBlocked());
@@ -79,26 +79,26 @@ public class DatabaseReader implements DatabaseReaderInterface {
                 pw.flush();
             }
 
-        } catch (IOException e){
+        } catch (IOException e) {
             System.out.println("Error writing users");
         }
     }
 
-    public void writeUsers(ArrayList<User> newUsers){
+    public void writeUsers(ArrayList<User> newUsers) {
         this.users.addAll(newUsers);
         writeUsers();
     }
 
-    public void writeUsers(User newUser){
+    public void writeUsers(User newUser) {
         this.users.add(newUser);
     }
 
-    public void writeMessages(ArrayList<Message> newMessages){
+    public void writeMessages(ArrayList<Message> newMessages) {
         this.messages.addAll(newMessages);
         writeMessages();
     }
 
-    public void writeMessages(Message newMessage){
+    public void writeMessages(Message newMessage) {
         this.messages.add(newMessage);
         writeMessages();
     }
@@ -107,7 +107,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
     public ArrayList<Message> readMessages() {
         messages = new ArrayList<>();
 
-        try(BufferedReader bf = new BufferedReader(new FileReader(this.messageDatabasePath))){
+        try(BufferedReader bf = new BufferedReader(new FileReader(this.messageDatabasePath))) {
             String line;
 
             while ((line = bf.readLine()) != null) {
@@ -176,7 +176,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return true;
     }
 
-    public boolean addMessage(String sender, String receiver, String message){
+    public boolean addMessage(String sender, String receiver, String message) {
         int id = messageId.incrementAndGet();
         Message newMessage = new Message(id, sender, receiver, message);
         if (this.messages == null)
@@ -186,7 +186,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return true;
     }
 
-    public boolean deleteMessage(int messageId){
+    public boolean deleteMessage(int messageId) {
         for (Message message : messages) {
             if (message.getId() == messageId) {
                 messages.remove(message);
