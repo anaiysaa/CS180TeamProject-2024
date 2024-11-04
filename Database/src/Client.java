@@ -65,9 +65,9 @@ public class Client extends Thread implements ClientInterface {
                     // Collect all information needed to make a new user
                     String username = dis.readUTF();
                     String password = dis.readUTF();
-                    //boolean userRegistered = dbReader.createUser(username, password);
+                    boolean userRegistered = dbReader.createUser(username, password);
 
-                    //dos.writeBoolean(userRegistered);
+                    dos.writeBoolean(userRegistered);
 
                 } else if (command.equals("getMessages")) {
                     if (user != null) { // Only get messages if user validated
@@ -97,9 +97,8 @@ public class Client extends Thread implements ClientInterface {
                     String sender = dataSplit[1];
                     String receiver = dataSplit[2];
                     String messageText = dataSplit[3];
-                    boolean isPic = Boolean.parseBoolean(dataSplit[4]);
 
-                    boolean messageAdded = dbReader.addMessage(sender, receiver, messageText, isPic);
+                    boolean messageAdded = dbReader.addMessage(sender, receiver, messageText);
 
                 } else if (command.equals("deleteMessage")) {
                     String messageID = dis.readUTF();

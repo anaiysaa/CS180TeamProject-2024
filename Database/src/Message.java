@@ -13,22 +13,20 @@ public class Message {
     private String sender; // UserID of sender
     private String receiver; // UserID of receiver
     private String message;
-    private boolean messageIsPic;
 
-    public Message(int id, String sender, String receiver, String message, boolean isPic) {
+    public Message(int id, String sender, String receiver, String message) {
         this.id = id;
         this.sender = sender;
         this.receiver = receiver;
         this.message = message;
-        this.messageIsPic = isPic;
     }
 
-    public Message(String sender, String reciever, String message, boolean isPic) {
+    public Message(String sender, String reciever, String message) {
         this.sender = sender;
         this.receiver = reciever;
         this.message = message;
-        this.messageIsPic = isPic;
     }
+
 
     @Override
     public boolean equals(Object o) {
@@ -40,8 +38,8 @@ public class Message {
 
     @Override
     public String toString() {
-        String s = "%d;%s;%s;%s;%b";
-        return String.format(s, id, sender, receiver, message, messageIsPic);
+        String s = "%d;%s;%s";
+        return String.format(s, id, sender, receiver);
     }
 
     public int getId() {
@@ -75,8 +73,4 @@ public class Message {
     public void setSender(String sender) {
         this.sender = sender;
     }
-
-    public boolean getMessageIsPic() {return messageIsPic;}
-
-    public void setMessageIsPic(boolean messageIsPic) {this.messageIsPic = messageIsPic;}
 }

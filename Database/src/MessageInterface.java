@@ -25,7 +25,4 @@ public interface MessageInterface {
 
     public int getSender();
     public void setSender(int sender);
-
-    public boolean getMessageIsPic();
-    public void setMessageIsPic(boolean messageIsPic);
 }
