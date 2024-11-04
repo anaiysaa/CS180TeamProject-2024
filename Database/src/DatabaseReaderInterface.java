@@ -1,3 +1,4 @@
+import javax.swing.*;
 import java.util.ArrayList;
 
 /**
@@ -9,7 +10,17 @@ import java.util.ArrayList;
  * @version November 3 2024
  */
 public interface DatabaseReaderInterface {
-    public ArrayList<User> readUsers();
-
-    public ArrayList<Message> readMessages(); // TODO: Implement Message readMessages;
+    ArrayList<User> readUsers();
+    ArrayList<Message> readMessages();
+    void writeUsers();
+    void writeMessages();
+    boolean addUser(User user);
+    boolean addUser(ArrayList<User> users);
+    boolean addUser(String username, String password);
+    boolean addUser(String username, String password, String image, String[] friends, String[] blocked);
+    boolean addMessage(String sender, String receiver, String message);
+    boolean deleteMessage(int messageID);
+    String getUsersDatabasePath();
+    String getMessageDatabasePath();
+    ArrayList<User> getUsers();
 }

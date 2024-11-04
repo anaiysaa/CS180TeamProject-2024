@@ -12,21 +12,20 @@ public interface UserInterface {
     @Override
     public String toString();
 
-    public int[] getBlocked();
-    public void setBlocked(int[] blocked);
+    String[] getBlocked();
+    void setBlocked(String[] blocked);
+    String[] getFriends();
+    void setFriends(String[] friends);
+    String getImage();
+    void setImage(String image);
+    String getPassword();
+    void setPassword(String password);
+    String getUsername();
+    void setUsername(String username);
+    void blockUser(String username);
+    void addFriend(String Username);
+    void addBlocked(String Username);
+    boolean equals(Object o);
 
-    public int[] getFriends();
-    public void setFriends(int[] friends);
 
-    public int getId();
-    public void setId(int id);
-
-    public String getImage();
-    public void setImage(String image);
-
-    public String getPassword();
-    public void setPassword(String password);
-
-    public String getUsername();
-    public void setUsername(String username);
 }
