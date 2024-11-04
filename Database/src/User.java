@@ -109,17 +109,21 @@ public class User {
     }
 
     public void addFriend(String username) {
-        if (username == null || username.isEmpty()) {
-            return;
+        String[] newFriends = new String[this.friends.length + 1];
+        for (int i = 0; i < this.friends.length; i++) {
+            newFriends[i] = this.friends[i];
         }
-        int n = this.getFriends().length + 1;
-        String[] newFriend = new String[n];
-        String[] friend = getFriends();
-        for (int i = 0; i < friends.length; i++) {
-            newFriend[i] =  " " + friends[i];
+        newFriends[this.friends.length] = username;
+        this.friends = newFriends;
+    }
+
+    public void addBlocked(String username) {
+        String[] newBlocked = new String[this.blocked.length + 1];
+        for (int i = 0; i < this.blocked.length; i++) {
+            newBlocked[i] = this.blocked[i];
         }
-        newFriend[n - 1] = " " + username;
-        friends = newFriend;
+        newBlocked[this.blocked.length] = username;
+        this.blocked = newBlocked;
     }
 
 

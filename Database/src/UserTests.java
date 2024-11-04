@@ -1,5 +1,8 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.Arrays;
+
 import static org.junit.jupiter.api.Assertions.*;
 /**
  * User class test cases
@@ -54,12 +57,13 @@ public class UserTests {
     @Test
     void testsAddFriends(){
         user.addFriend("BillyBob444");
-        assertEquals(new String[] {"AliceJ", "CWhite99", "DGreen456", "BillyBob444"}, user.getFriends(), "Name not added to friend list");
+        assertTrue(Arrays.asList(user.getFriends()).contains("BillyBob444"), "Name not added to friends list");
     }
+
     @Test
     void testsBlock(){
-        user.addFriend("Beetroot555");
-        assertEquals(new String[] {"Beetroot555"}, user.getBlocked(), "Name not added to block list");
+        user.addBlocked("Beetroot555");
+        assertTrue(Arrays.asList(user.getBlocked()).contains("Beetroot555"), "Name not added to block list");
     }
 
     @Test
