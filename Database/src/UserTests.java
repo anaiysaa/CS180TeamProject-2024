@@ -55,13 +55,13 @@ public class UserTests {
         assertEquals(expected, user.toString(), "toString should match the expected format");
     }
     @Test
-    void testsAddFriends(){
+    void testsAddFriends() {
         user.addFriend("BillyBob444");
         assertTrue(Arrays.asList(user.getFriends()).contains("BillyBob444"), "Name not added to friends list");
     }
 
     @Test
-    void testsBlock(){
+    void testsBlock() {
         user.addBlocked("Beetroot555");
         assertTrue(Arrays.asList(user.getBlocked()).contains("Beetroot555"), "Name not added to block list");
     }

@@ -68,10 +68,6 @@ public class DatabaseReaderTests {
     void testWriteUsers() throws IOException {
         dbReader.readUsers();
         System.out.println(dbReader.getUsers().toString());
-//        User testUser = new User("JSmith123", "123456", "/Images/image1.png", new String[]{"AliceJ", "CWhite99", "DGreen456"}, new String[]{"BBrown321", "FBlack22"});
-//        User testUser2 = new User("JDoe456", "password");
-//        dbReader.addUser(testUser);
-//        dbReader.addUser(testUser2);
         dbReader.writeUsers();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(usersTestFile))) {

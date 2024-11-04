@@ -168,10 +168,10 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
     public boolean addUser(String username, String password) {
         User newUser = new User (username, password);
-        if (users == null) {
-            users = new ArrayList<>();
+        if (this.users == null) {
+            this.users = new ArrayList<>();
         }
-        users.add(newUser);
+        this.users.add(newUser);
         writeUsers();
         return true;
     }
