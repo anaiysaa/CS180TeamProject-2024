@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
  * @version November 3 2024
  */
-class UserTests {
+public class UserTests {
 
     private User user;
 
