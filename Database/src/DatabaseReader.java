@@ -70,7 +70,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         }
         return users;
     }
-    public void writeUsers(){
+    public void writeUsers() {
         try(PrintWriter pw = new PrintWriter(new FileOutputStream(this.usersDatabasePath))){
             for (int i = 0; i < users.size(); i++ ){
                 User myUser = users.get(i);
@@ -113,7 +113,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
             String line;
 
             while ((line = bf.readLine()) != null) {
-                //int id;int sender;int reciever;String message
+                //int id;int sender;int receiver;String message
                 String[] messageData = line.split(";");
                 int id = messageId.incrementAndGet();
                 String sender = messageData[1];

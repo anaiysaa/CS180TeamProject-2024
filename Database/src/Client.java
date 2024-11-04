@@ -65,7 +65,7 @@ public class Client extends Thread implements ClientInterface {
                     // Collect all information needed to make a new user
                     String username = dis.readUTF();
                     String password = dis.readUTF();
-                    boolean userRegistered = dbReader.createUser(username, password);
+                    boolean userRegistered = dbReader.addUser(username, password);
 
                     dos.writeBoolean(userRegistered);
 
