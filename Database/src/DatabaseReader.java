@@ -1,13 +1,15 @@
 import java.util.ArrayList;
 import java.io.*;
 import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicInteger;
+
 /**
  * The database for our project that holds methods for reading and writing files
  * as well as interface. We also included a to string method for organization purpose.
  *
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
  * @version November 3 2024
  */
 public class DatabaseReader implements DatabaseReaderInterface {
@@ -15,6 +17,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
     private String messageDatabasePath;
     private ArrayList<Message> messages;
     private ArrayList<User> users;
+    private AtomicInteger messageId;
 
 
     public DatabaseReader(String usersDatabasePath, String messageDatabasePath) {
@@ -30,14 +33,18 @@ public class DatabaseReader implements DatabaseReaderInterface {
         } else {
             this.messageDatabasePath = messageDatabasePath;
         }
+
+        if (messageId == null) {
+            this.messageId = new AtomicInteger(0);
+        }
     }
 
     public ArrayList<User> readUsers() {
         users = new ArrayList<>();
         // username;name;image;password;blockedUsers;friends
         try (BufferedReader bf = new BufferedReader(new FileReader(this.usersDatabasePath))) {
-            String line = bf.readLine();
-            while (line != null) {
+            String line;
+            while ((line = bf.readLine()) != null) {
                 String [] data = line.split(";");
                 String username = data[0];
                 String password = data[1];
@@ -64,17 +71,38 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return users;
     }
     public void writeUsers(){
-        try(PrintWriter pw = new PrintWriter(new FileOutputStream(usersDatabasePath))){
-            for(int i = 0; i < users.size(); i++ ){
+        try(PrintWriter pw = new PrintWriter(new FileOutputStream(this.usersDatabasePath))){
+            for (int i = 0; i < users.size(); i++ ){
                 User myUser = users.get(i);
                 String userString = myUser.getUsername() + ";" + myUser.getPassword() + ";" + myUser.getImage() +
-                ";" + Arrays.toString(myUser.getFriends()).replace(" ", "") + ";" + Arrays.toString(myUser.getBlocked()).replace(" ", "");
+                ";" + Arrays.toString(myUser.getBlocked()) + ";" + Arrays.toString(myUser.getFriends());
                 pw.println(userString);
+                pw.flush();
             }
 
         } catch (IOException e){
-            e.printStackTrace();
+            System.out.println("Error writing users");
         }
+    }
+
+    public void writeUsers(ArrayList<User> newUsers){
+        this.users.addAll(newUsers);
+        writeUsers();
+    }
+
+    public void writeUsers(User newUser){
+        this.users.add(newUser);
+        writeUsers();
+    }
+
+    public void writeMessages(ArrayList<Message> newMessages){
+        this.messages.addAll(newMessages);
+        writeMessages();
+    }
+
+    public void writeMessages(Message newMessage){
+        this.messages.add(newMessage);
+        writeMessages();
     }
 
     @Override
@@ -85,9 +113,9 @@ public class DatabaseReader implements DatabaseReaderInterface {
             String line;
 
             while ((line = bf.readLine()) != null) {
-                //int id;int sender;int receiver;String message
+                //int id;int sender;int reciever;String message
                 String[] messageData = line.split(";");
-                int id = Integer.parseInt(messageData[0]);
+                int id = messageId.incrementAndGet();
                 String sender = messageData[1];
                 String receiver = messageData[2];
                 String message = messageData[3];
@@ -107,25 +135,50 @@ public class DatabaseReader implements DatabaseReaderInterface {
                 String messageString = message.getId() + ";" + message.getSender() + ";" 
                                        + message.getReceiver() + ";" + message.getMessage();
                 pw.println(messageString);
+                pw.flush();
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    public boolean addUser(String username, String password, String image) {
-        try (PrintWriter pw = new PrintWriter(new FileOutputStream(new File(usersDatabasePath), true))) {
-            for (User user : readUsers()) {
-                if (user.getUsername().equals(username)) {
-                    return false;
-                }
-            }
+    public boolean addUser(String username, String password, String image, String[] friends, String[] blocked) {
+        User newUser = new User (username, password, image, friends, blocked);
+        users.add(newUser);
+        writeUsers();
+        return true;
+    }
 
-            pw.println(username + ";" + password + ";" + image + ";" + ";" + "[];[]");
-            return true;
-        } catch (IOException e) {
-            return false;
+    public boolean addUser(String username, String password, String image) {
+        User newUser = new User(username, password);
+        users.add(newUser);
+        writeUsers();
+        return true;
+    }
+
+    public boolean addUser(String username, String password) {
+        User newUser = new User (username, password);
+        users.add(newUser);
+        writeUsers();
+        return true;
+    }
+
+    public boolean addMessage(String sender, String receiver, String message){
+        int id = messageId.incrementAndGet();
+        Message newMessage = new Message(id, sender, receiver, message);
+        messages.add(newMessage);
+        writeMessages();
+        return true;
+    }
+
+    public boolean deleteMessage(int messageId){
+        for (Message message : messages) {
+            if (message.getId() == messageId) {
+                messages.remove(message);
+            }
         }
+        writeMessages();
+        return true;
     }
 
     private String[] toStringArray(String data) {

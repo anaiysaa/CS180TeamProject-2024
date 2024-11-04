@@ -1,4 +1,3 @@
-import java.util.Objects;
 
 /**
  * A class for our message object in contains all the info of what our user wants to write and then is attributed to the
@@ -10,7 +9,7 @@ import java.util.Objects;
  * @version November 3 2024
  */
 public class Message {
-    private int id; // TODO: Implement message ID
+    private int id;
     private String sender; // UserID of sender
     private String receiver; // UserID of receiver
     private String message;
@@ -22,23 +21,25 @@ public class Message {
         this.message = message;
     }
 
+    public Message(String sender, String reciever, String message) {
+        this.sender = sender;
+        this.receiver = reciever;
+        this.message = message;
+    }
+
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Message message1 = (Message) o;
-        return id == message1.id && sender == message1.sender && receiver == message1.receiver && Objects.equals(message, message1.message);
+        return sender.equals(message1.sender) && receiver.equals(message1.receiver) && message.equals(message1.message);
     }
 
     @Override
     public String toString() {
-        return "Message{" +
-                "id=" + id +
-                ", sender=" + sender +
-                ", receiver=" + receiver +
-                ", message='" + message + '\'' +
-                '}';
+        String s = "%d;%s;%s";
+        return String.format(s, id, sender, receiver);
     }
 
     public int getId() {
