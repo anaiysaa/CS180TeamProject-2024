@@ -2,6 +2,8 @@ import org.junit.jupiter.api.*;
 import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
+
+import static java.lang.Thread.sleep;
 import static org.junit.jupiter.api.Assertions.*;
 /**
  * Client tests to ensure that Client.java works and includes login, register and sending messages
@@ -27,7 +29,7 @@ public class ClientTests {
         serverThread.start();
 
         try {
-            Thread.sleep(1000);
+            sleep(1000);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
@@ -40,6 +42,9 @@ public class ClientTests {
 
     @Test
     void testUserRegistration() throws IOException {
+        try {
+            sleep(1000);
+        } catch(Exception _) {  }
         Socket socket = new Socket("localhost", SERVER_PORT);
 
         DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
