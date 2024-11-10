@@ -21,9 +21,9 @@ public class Message {
         this.message = message;
     }
 
-    public Message(String sender, String reciever, String message) {
+    public Message(String sender, String receiver, String message) {
         this.sender = sender;
-        this.receiver = reciever;
+        this.receiver = receiver;
         this.message = message;
     }
 
