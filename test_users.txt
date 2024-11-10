@@ -1,5 +1,2 @@
-JSmith123;123456;/Images/image1.png;[AliceJ,  CWhite99,  DGreen456];[BBrown321,  FBlack22]
-JDoe456;password;null;[];[]
-AnaJones;32918;null;[];[]
-Christina;randomPassword;testerImageFile;[];[]
-Gojo;1800Test;ImageFilePath;[Geto];[Christina, AnaJones]
+JSmith123;123456;/Images/image1.png;[AliceJ,CWhite99,DGreen456];[BBrown321,FBlack22]
+JDoe456;password

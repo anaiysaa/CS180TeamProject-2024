@@ -1,6 +1,2 @@
-1;JSmith123;JDoe456;Hello!
-2;JDoe456;JSmith123;Hey there!
-3;JDoe456;JSmith123;wyd?
-4;JSmith123;JDoe456;working on my cs180 homework rn :/
-5;JDoe456;JSmith123;its due in like 30 min...
-6;JSmith123;JDoe456;I know...
+3;JSmith123;JDoe456;Hello!
+4;JDoe456;JSmith123;Hey there!

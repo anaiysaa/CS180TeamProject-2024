@@ -1,6 +1,7 @@
 import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
+
 /**
  * Client object handles any new connections to server after Main.java establishes socket. It
  * contains edge cases in case a problem arises.
@@ -37,113 +38,112 @@ public class Client extends Thread implements ClientInterface {
         System.out.println("Thread taking over client");
         boolean running = true;
 
-        synchronized (gatekeep) {
-            while (running) {
-                try {
-                    String command = dis.readUTF();
-
-                    if (command.equals("exit")) {
-                        running = false;
-                    } else if (command.equals("login")) {
-                        String username = dis.readUTF();
-                        String password = dis.readUTF();
-                        boolean valid;
-
-                        User unconfirmedUser = new User(username, password);
-
-                        ArrayList<User> users = dbReader.readUsers();
-
-                        valid = users.contains(unconfirmedUser);
-
-                        if (valid) {
-                            user = unconfirmedUser;
-                            dos.writeBoolean(true);
-                        } else {
-                            dos.writeBoolean(false);
-                        }
-
-
-                    } else if (command.equals("register")) {
-                        // Collect all information needed to make a new user
-                        String username = dis.readUTF();
-                        String password = dis.readUTF();
-                        boolean userRegistered = dbReader.addUser(username, password);
-
-                        dos.writeBoolean(userRegistered);
-
-                    } else if (command.equals("getMessages")) {
-                        if (user != null) { // Only get messages if user validated
-                            ArrayList<Message> allMessages = dbReader.readMessages();
-                            ArrayList<Message> sentMessages = new ArrayList<>();
-                            ArrayList<Message> receivedMessages = new ArrayList<>();
-
-                            for (Message message : allMessages) {
-                                if (message.getSender().equals(user.getUsername())) {
-                                    sentMessages.add(message);
-                                } else if (message.getReceiver().equals(user.getUsername())) {
-                                    receivedMessages.add(message);
-                                }
-                            }
-
-                            dos.writeUTF(sentMessages.toString()); // First send user's sent messages to client
-                            dos.writeUTF(receivedMessages.toString()); // Second send user's received messages to client
-                        } else {
-                            dos.writeBoolean(false); // If user not validated, send false to client
-                        }
-
-                    } else if (command.equals("sendMessage")) {
-                        String message = dis.readUTF();
-                        //int id, String sender, String receiver, String message
-                        String[] dataSplit = message.split(";");
-                        int id = Integer.parseInt(dataSplit[0]);
-                        String sender = dataSplit[1];
-                        String receiver = dataSplit[2];
-                        String messageText = dataSplit[3];
-
-
-                        boolean messageAdded = dbReader.addMessage(sender, receiver, messageText);
-                        dos.writeBoolean(messageAdded);
-                        dos.flush();
-                    } else if (command.equals("deleteMessage")) {
-                        String messageID = dis.readUTF();
-
-                    } else if (command.equals("searchUser")) {
-                        String query = dis.readUTF();
-                        ArrayList<User> users = dbReader.readUsers();
-                        ArrayList<User> matches = new ArrayList<>();
-                        for (User user : users) {
-                            if (user.getUsername().contains(query)) {
-                                matches.add(user);
-                            }
-                        }
-                        dos.writeUTF(matches.toString());
-
-
-                    } else if (command.equals("getUser")) {
-                        if (user != null) {
-                            dos.writeUTF(user.toString());
-                        } else {
-                            dos.writeBoolean(false);
-                        }
-
-
-                    } else {
-                        dos.writeUTF("Invalid command");
-                    }
-                } catch (EOFException e2) {
-                    running = false;
-                    System.out.println("End of client");
-                } catch (IOException e) {
-                    System.out.println("Could not read input");
-                }
-            }
-
+        while (running) {
             try {
-                dis.close();
-                dos.close();
+                String command = dis.readUTF();
+
+                if (command.equals("exit")) {
+                    running = false;
+                } else if (command.equals("login")) {
+                    String username = dis.readUTF();
+                    String password = dis.readUTF();
+                    boolean valid;
+
+                    User unconfirmedUser = new User(username, password);
+
+                    ArrayList<User> users = dbReader.readUsers();
+
+                    valid = users.contains(unconfirmedUser);
+
+                    if (valid) {
+                        user = unconfirmedUser;
+                        dos.writeBoolean(true);
+                    } else {
+                        dos.writeBoolean(false);
+                    }
+
+
+                } else if (command.equals("register")) {
+                    // Collect all information needed to make a new user
+                    String username = dis.readUTF();
+                    String password = dis.readUTF();
+                    boolean userRegistered = dbReader.addUser(username, password);
+
+                    dos.writeBoolean(userRegistered);
+
+                } else if (command.equals("getMessages")) {
+                    if (user != null) { // Only get messages if user validated
+                        ArrayList<Message> allMessages = dbReader.readMessages();
+                        ArrayList<Message> sentMessages = new ArrayList<>();
+                        ArrayList<Message> receivedMessages = new ArrayList<>();
+
+                        for (Message message : allMessages) {
+                            if (message.getSender().equals(user.getUsername())) {
+                                sentMessages.add(message);
+                            } else if (message.getReceiver().equals(user.getUsername())) {
+                                receivedMessages.add(message);
+                            }
+                        }
+
+                        dos.writeUTF(sentMessages.toString()); // First send user's sent messages to client
+                        dos.writeUTF(receivedMessages.toString()); // Second send user's received messages to client
+                    } else {
+                        dos.writeBoolean(false); // If user not validated, send false to client
+                    }
+
+                } else if (command.equals("sendMessage")) {
+                    String message = dis.readUTF();
+                    //int id, String sender, String receiver, String message
+                    String[] dataSplit = message.split(";");
+                    int id = Integer.parseInt(dataSplit[0]);
+                    String sender = dataSplit[1];
+                    String receiver = dataSplit[2];
+                    String messageText = dataSplit[3];
+
+
+                    boolean messageAdded = dbReader.addMessage(sender, receiver, messageText);
+                    dos.writeBoolean(messageAdded);
+                    dos.flush();
+                } else if (command.equals("deleteMessage")) {
+                    String messageID = dis.readUTF();
+
+                } else if (command.equals("searchUser")) {
+                    String query = dis.readUTF();
+                    ArrayList<User> users = dbReader.readUsers();
+                    ArrayList<User> matches = new ArrayList<>();
+                    for (User user : users) {
+                        if (user.getUsername().contains(query)) {
+                            matches.add(user);
+                        }
+                    }
+                    dos.writeUTF(matches.toString());
+
+
+                } else if (command.equals("getUser")) {
+                    if (user != null) {
+                        dos.writeUTF(user.toString());
+                    } else {
+                        dos.writeBoolean(false);
+                    }
+
+
+                } else {
+                    dos.writeUTF("Invalid command");
+                }
+            } catch (EOFException e2) {
+                running = false;
+                System.out.println("End of client");
             } catch (IOException e) {
-                System.out.println("Could not close streams");
+                System.out.println("Could not read input");
             }
+        }
+
+        try {
+            dis.close();
+            dos.close();
+        } catch (IOException e) {
+            System.out.println("Could not close streams");
         }
     }
 }
+

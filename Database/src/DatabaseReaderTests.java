@@ -1,11 +1,14 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import java.io.*;
 import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
+
 /**
  * Database reader test cases
- *
+ * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
@@ -58,7 +61,7 @@ public class DatabaseReaderTests {
         assertEquals("JSmith123", firstUser.getUsername(), "First user username should be 'JSmith123'");
         assertArrayEquals(new String[]{"AliceJ", "CWhite99", "DGreen456"}, firstUser.getFriends(), "First user's friends list should match");
         assertEquals("123456", firstUser.getPassword(), "First user password should be '123456'");
-        assertArrayEquals(new String[]{"BBrown321" ,"FBlack22"}, firstUser.getBlocked(), "First user's blocked list should match");
+        assertArrayEquals(new String[]{"BBrown321", "FBlack22"}, firstUser.getBlocked(), "First user's blocked list should match");
 
         User secondUser = users.get(1);
         assertEquals("JDoe456", secondUser.getUsername(), "Second user username should be 'JDoe456'");
@@ -137,10 +140,10 @@ public class DatabaseReaderTests {
     void testAddMessage() throws IOException {
         dbReader.readMessages();
         dbReader.writeMessages();
-        dbReader.addMessage("JDoe456","JSmith123","wyd?");
-        dbReader.addMessage("JSmith123","JDoe456","working on my cs180 homework rn :/");
-        dbReader.addMessage("JDoe456","JSmith123","its due in like 30 min...");
-        dbReader.addMessage("JSmith123","JDoe456","I know...");
+        dbReader.addMessage("JDoe456", "JSmith123", "wyd?");
+        dbReader.addMessage("JSmith123", "JDoe456", "working on my cs180 homework rn :/");
+        dbReader.addMessage("JDoe456", "JSmith123", "its due in like 30 min...");
+        dbReader.addMessage("JSmith123", "JDoe456", "I know...");
         try (BufferedReader reader = new BufferedReader(new FileReader(messagesTestFile))) {
             String line = reader.readLine();
             assertEquals("1;JSmith123;JDoe456;Hello!", line, "Written message data should match the expected format");
@@ -167,7 +170,7 @@ public class DatabaseReaderTests {
             String line;
             while ((line = reader.readLine()) != null) {
                 String split[] = line.split(";");
-                if(split[0].equals("1")) {
+                if (split[0].equals("1")) {
                     deleted = false;
                 }
             }
@@ -175,7 +178,6 @@ public class DatabaseReaderTests {
             assertTrue(deleted, "Message with id 1 should not exist after deletion");
         }
     }
-
 
 
     public static void main(String[] args) throws IOException {

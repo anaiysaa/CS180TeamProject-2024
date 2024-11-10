@@ -125,12 +125,12 @@ public class User {
     }
 
 
-public boolean equals(Object o) {
-    if (!(o instanceof User)) {
-        return false;
-    }
+    public boolean equals(Object o) {
+        if (!(o instanceof User)) {
+            return false;
+        }
 
-    User user = (User) o;
-    return user.getUsername().equals(this.getUsername()) && user.getPassword().equals(this.getPassword());
-}
+        User user = (User) o;
+        return user.getUsername().equals(this.getUsername()) && user.getPassword().equals(this.getPassword());
+    }
 }

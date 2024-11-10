@@ -11,16 +11,28 @@ import java.util.ArrayList;
  */
 public interface DatabaseReaderInterface {
     ArrayList<User> readUsers();
+
     ArrayList<Message> readMessages();
+
     void writeUsers();
+
     void writeMessages();
+
     boolean addUser(User user);
+
     boolean addUser(ArrayList<User> users);
+
     boolean addUser(String username, String password);
+
     boolean addUser(String username, String password, String image, String[] friends, String[] blocked);
+
     boolean addMessage(String sender, String receiver, String message);
+
     boolean deleteMessage(int messageID);
+
     String getUsersDatabasePath();
+
     String getMessageDatabasePath();
+
     ArrayList<User> getUsers();
 }
