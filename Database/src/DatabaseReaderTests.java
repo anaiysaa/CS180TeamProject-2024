@@ -29,8 +29,8 @@ public class DatabaseReaderTests {
         //String username;String password;String image;String[] friends;String[] blocked
         //String username;String password
         try (PrintWriter writer = new PrintWriter(new FileWriter(usersTestFile))) {
-            writer.println("JSmith123;123456;/Images/image1.png;[AliceJ,CWhite99,DGreen456];[BBrown321,FBlack22]");
-            writer.println("JDoe456;password");
+            writer.println("JSmith123;123456;/Images/image1.png;[AliceJ,CWhite99,DGreen456];[BBrown321,FBlack22];false");
+            writer.println("JDoe456;password;true");
             writer.flush();
         }
 
@@ -62,9 +62,10 @@ public class DatabaseReaderTests {
         assertArrayEquals(new String[]{"AliceJ", "CWhite99", "DGreen456"}, firstUser.getFriends(), "First user's friends list should match");
         assertEquals("123456", firstUser.getPassword(), "First user password should be '123456'");
         assertArrayEquals(new String[]{"BBrown321", "FBlack22"}, firstUser.getBlocked(), "First user's blocked list should match");
-
+        assertFalse(firstUser.isPublic(), "User should be private");
         User secondUser = users.get(1);
         assertEquals("JDoe456", secondUser.getUsername(), "Second user username should be 'JDoe456'");
+        assertTrue(secondUser.isPublic(), "Second user should be public");
     }
 
     @Test
@@ -75,9 +76,9 @@ public class DatabaseReaderTests {
 
         try (BufferedReader reader = new BufferedReader(new FileReader(usersTestFile))) {
             String line = reader.readLine();
-            assertEquals("JSmith123;123456;/Images/image1.png;[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22]", line, "Written user data should match the expected format");
+            assertEquals("JSmith123;123456;/Images/image1.png;[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22];false", line, "Written user data should match the expected format");
             line = reader.readLine();
-            assertEquals("JDoe456;password;null;[];[]", line, "Written user data should match the expected format");
+            assertEquals("JDoe456;password;null;[];[];true", line, "Written user data should match the expected format");
             //output when only username and password is made^
 
         }
@@ -117,20 +118,20 @@ public class DatabaseReaderTests {
         dbReader.readUsers();
         dbReader.addUser("AnaJones", "32918");
         dbReader.addUser("Christina", "randomPassword", "testerImageFile");
-        dbReader.addUser("Gojo", "1800Test", "ImageFilePath", new String[]{"Christina", "AnaJones"}, new String[]{"Geto"});
+        dbReader.addUser("Gojo", "1800Test", "ImageFilePath", new String[]{"Christina", "AnaJones"}, new String[]{"Geto"}, false);
         dbReader.writeUsers();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(usersTestFile))) {
             String line = reader.readLine();
-            assertEquals("JSmith123;123456;/Images/image1.png;[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22]", line, "Written user data should match the expected format");
+            assertEquals("JSmith123;123456;/Images/image1.png;[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22];false", line, "Written user data should match the expected format");
             line = reader.readLine();
-            assertEquals("JDoe456;password;null;[];[]", line, "Written user data should match the expected format");
+            assertEquals("JDoe456;password;null;[];[];true", line, "Written user data should match the expected format");
             line = reader.readLine();
-            assertEquals("AnaJones;32918;null;[];[]", line, "Written user data should match the expected format");
+            assertEquals("AnaJones;32918;null;[];[];true", line, "Written user data should match the expected format");
             line = reader.readLine();
-            assertEquals("Christina;randomPassword;null;[];[]", line, "Written user data should match the expected format");
+            assertEquals("Christina;randomPassword;null;[];[];true", line, "Written user data should match the expected format");
             line = reader.readLine();
-            assertEquals("Gojo;1800Test;ImageFilePath;[Christina, AnaJones];[Geto]", line, "Written user data should match the expected format");
+            assertEquals("Gojo;1800Test;ImageFilePath;[Christina, AnaJones];[Geto];false", line, "Written user data should match the expected format");
 
         }
 

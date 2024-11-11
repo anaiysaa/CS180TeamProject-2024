@@ -1,7 +1,4 @@
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
-
 
 /**
  * This is our user class this makes our User object contain the necessary data that can be derived from data files
@@ -18,6 +15,7 @@ public class User {
     private String password;
     private String[] friends;
     private String[] blocked;
+    private boolean isPublic = true;
 
     public User(String username, String password, String imageFile) {
         this.username = username;
@@ -25,6 +23,15 @@ public class User {
         this.friends = new String[0];
         this.blocked = new String[0];
         this.image = imageFile;
+    }
+
+    public User(String username, String password, String imageFile, boolean isPublic) {
+        this.username = username;
+        this.password = password;
+        this.friends = new String[0];
+        this.blocked = new String[0];
+        this.image = imageFile;
+        this.isPublic = isPublic;
     }
 
     public User(String username, String password, String image, String[] friends, String[] blocked) {
@@ -35,12 +42,30 @@ public class User {
         this.blocked = blocked;
     }
 
+    public User(String username, String password, String image, String[] friends, String[] blocked, boolean isPublic) {
+        this.username = username;
+        this.image = image;
+        this.password = password;
+        this.friends = friends;
+        this.blocked = blocked;
+        this.isPublic = isPublic;
+    }
+
     public User(String username, String password) {
         this.username = username;
         this.password = password;
         this.friends = new String[0];
         this.blocked = new String[0];
         this.image = null;
+    }
+
+    public User(String username, String password, boolean isPublic) {
+        this.username = username;
+        this.password = password;
+        this.friends = new String[0];
+        this.blocked = new String[0];
+        this.image = null;
+        this.isPublic = isPublic;
     }
 
     @Override
@@ -51,6 +76,7 @@ public class User {
                 ", image='" + image + '\'' +
                 ", friends=" + Arrays.toString(friends) +
                 ", blocked=" + Arrays.toString(blocked) +
+                ", isPublic=" + isPublic +
                 '}';
     }
 
@@ -117,9 +143,7 @@ public class User {
 
     public void addBlocked(String username) {
         String[] newBlocked = new String[this.blocked.length + 1];
-        for (int i = 0; i < this.blocked.length; i++) {
-            newBlocked[i] = this.blocked[i];
-        }
+        System.arraycopy(this.blocked, 0, newBlocked, 0, this.blocked.length);
         newBlocked[this.blocked.length] = username;
         this.blocked = newBlocked;
     }
@@ -131,6 +155,14 @@ public class User {
         }
 
         User user = (User) o;
-        return user.getUsername().equals(this.getUsername()) && user.getPassword().equals(this.getPassword());
+        return user.isPublic == this.isPublic && user.getUsername().equals(this.getUsername()) && user.getPassword().equals(this.getPassword());
+    }
+
+    public boolean isPublic() {
+        return isPublic;
+    }
+
+    public void setPublic(boolean aPublic) {
+        isPublic = aPublic;
     }
 }
