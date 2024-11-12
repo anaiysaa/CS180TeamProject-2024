@@ -50,19 +50,20 @@ public class DatabaseReader implements DatabaseReaderInterface {
                 String password = data[1];
 
                 User user;
-                if (data.length == 2) {
+                if (data.length == 3) {
                     //in case user doesn't have any friends, blocked, or profile picture yet
                     user = new User(username, password);
                 } else {
                     String image = data[2];
                     String friends = data[3];
                     String blockedUsers = data[4];
-                    user = new User(username, password, image, toStringArray(friends), toStringArray(blockedUsers));
+                    boolean isPublic = Boolean.parseBoolean(data[5]);
+                    user = new User(username, password, image, toStringArray(friends), toStringArray(blockedUsers),
+                            isPublic);
                 }
 
                 users.add(user);
             }
-
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -72,10 +73,10 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
     public synchronized void writeUsers() {
         try (PrintWriter pw = new PrintWriter(new FileOutputStream(this.usersDatabasePath))) {
-            for (int i = 0; i < users.size(); i++) {
-                User myUser = users.get(i);
+            for (User myUser : users) {
                 String userString = myUser.getUsername() + ";" + myUser.getPassword() + ";" + myUser.getImage() +
-                        ";" + Arrays.toString(myUser.getFriends()) + ";" + Arrays.toString(myUser.getBlocked());
+                        ";" + Arrays.toString(myUser.getFriends()) + ";" + Arrays.toString(myUser.getBlocked()) +
+                        ";" + Boolean.toString(myUser.isPublic());
                 pw.println(userString);
                 pw.flush();
             }
@@ -160,8 +161,8 @@ public class DatabaseReader implements DatabaseReaderInterface {
     }
 
     public synchronized boolean addUser(String username, String password, String image, String[] friends,
-                                        String[] blocked) {
-        User newUser = new User(username, password, image, friends, blocked);
+                                        String[] blocked, boolean isPublic) {
+        User newUser = new User(username, password, image, friends, blocked, isPublic);
         if (this.users == null) {
             this.users = new ArrayList<>();
         }
@@ -170,8 +171,21 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return true;
     }
 
+    public synchronized boolean addUser(String username, String password, String image, String[] friends,
+                                        String[] blocked) {
+        return addUser(username, password, image, friends, blocked, true);
+    }
+
+    public synchronized boolean addUser(String username, String password, boolean isPublic) {
+        return addUser(username, password);
+    }
+
     public synchronized boolean addUser(String username, String password, String image) {
-        User newUser = new User(username, password);
+        return addUser(username, password, true);
+    }
+
+    public synchronized boolean addUser(String username, String password, String image, boolean isPublic) {
+        User newUser = new User(username, password, isPublic);
         if (this.users == null) {
             this.users = new ArrayList<>();
         }

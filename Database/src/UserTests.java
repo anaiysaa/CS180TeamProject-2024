@@ -6,7 +6,6 @@ import java.util.Arrays;
 import static org.junit.jupiter.api.Assertions.*;
 /**
  * User class test cases
- *
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
@@ -51,7 +50,7 @@ public class UserTests {
 
     @Test
     void testToString() {
-        String expected = "User{username='JSmith123', password='123456', image='/Images/image_1.png', friends=[AliceJ, CWhite99, DGreen456], blocked=[BBrown321, FBlack22]}";
+        String expected = "User{username='JSmith123', password='123456', image='/Images/image_1.png', friends=[AliceJ, CWhite99, DGreen456], blocked=[BBrown321, FBlack22], isPublic=true}";
         assertEquals(expected, user.toString(), "toString should match the expected format");
     }
     @Test
@@ -77,5 +76,11 @@ public class UserTests {
         user.setImage("/Images/newImage.png");
 
         assertEquals("/Images/newImage.png", user.getImage(), "Image should be updated to '/Images/newImage.png'");
+    }
+
+    @Test
+    void testIsPublic() {
+        user.setPublic(false);
+        assertFalse(user.isPublic(), "User should be private");
     }
 }
