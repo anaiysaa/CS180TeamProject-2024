@@ -1,4 +1,5 @@
 import java.io.*;
+import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
 
@@ -12,7 +13,7 @@ import java.util.ArrayList;
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
  * @version November 3 2024
  */
-public class Client extends Thread implements ClientInterface {
+public class Server implements ClientInterface, Runnable {
     private Socket socket;
     private DataInputStream dis;
     private DataOutputStream dos;
@@ -23,7 +24,7 @@ public class Client extends Thread implements ClientInterface {
     private Object gatekeep = new Object();
 
 
-    public Client(Socket socket) {
+    public Server(Socket socket) {
         this.socket = socket;
         try {
             // Set DOS and DIS to send/receive text
@@ -99,11 +100,10 @@ public class Client extends Thread implements ClientInterface {
                     String sender = dataSplit[1];
                     String receiver = dataSplit[2];
                     String messageText = dataSplit[3];
-
-
                     boolean messageAdded = dbReader.addMessage(sender, receiver, messageText);
                     dos.writeBoolean(messageAdded);
                     dos.flush();
+
                 } else if (command.equals("deleteMessage")) {
                     String messageID = dis.readUTF();
                     boolean successful = dbReader.deleteMessage(Integer.parseInt(messageID));
@@ -145,6 +145,30 @@ public class Client extends Thread implements ClientInterface {
             dos.close();
         } catch (IOException e) {
             System.out.println("Could not close streams");
+        }
+    }
+
+    public static void main(String[] args) {
+        boolean running = true;
+        ServerSocket server = null;
+        try {
+            server = new ServerSocket(8888);
+        } catch (IOException e) {
+            System.out.println("Could not listen on port: 8888");
+            running = false;
+        }
+
+        while (running) {
+            try {
+                Socket socket = server.accept();
+                System.out.println("New connection");
+
+                // Each time there is a new client connection, start a new handler
+                Thread thread = new Thread(new Server(socket));
+                thread.start();
+            } catch (IOException e) {
+                System.out.println("Could not connect to incoming client");
+            }
         }
     }
 }

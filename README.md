@@ -14,7 +14,7 @@ Main:
 The main class runs the server and makes a new threaded client everytime a device connects. If a user fails to
 connect a message is sent to the device. It initalizes client and the respective test classes for testing.
 
-Client:
+Server:
 The client class represents a new connection to the server. Anytime a device connects to the server it is initiated.
 with a socket. Any time a device connects to the server it is then added to client.java and is processed. The client class uses the 
 DatabaseReader class to initialize a database that runs methods to add users and send/delete messages. It also has its own test file.
