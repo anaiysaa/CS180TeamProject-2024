@@ -1,5 +1,3 @@
-import java.util.Arrays;
-
 /**
  * An interface for our User class has all necessary getter and setter.
  * <p>
