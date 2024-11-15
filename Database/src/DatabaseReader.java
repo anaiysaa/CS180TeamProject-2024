@@ -51,8 +51,9 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
                 User user;
                 if (data.length == 3) {
+                    boolean isPublic = Boolean.parseBoolean(data[2]);
                     //in case user doesn't have any friends, blocked, or profile picture yet
-                    user = new User(username, password);
+                    user = new User(username, password, isPublic);
                 } else {
                     String image = data[2];
                     String friends = data[3];
@@ -165,6 +166,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         User newUser = new User(username, password, image, friends, blocked, isPublic);
         if (this.users == null) {
             this.users = new ArrayList<>();
+            System.out.println("Update");
         }
         this.users.add(newUser);
         writeUsers();
@@ -196,10 +198,11 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
     public synchronized boolean addUser(String username, String password) {
         User newUser = new User(username, password);
-        if (this.users == null) {
-            this.users = new ArrayList<>();
+        if (users == null) {
+            users = new ArrayList<>();
         }
-        this.users.add(newUser);
+        System.out.println("Update2");
+        users.add(newUser);
         writeUsers();
         return true;
     }

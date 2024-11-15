@@ -38,8 +38,8 @@ public class Message {
 
     @Override
     public String toString() {
-        String s = "%d;%s;%s";
-        return String.format(s, id, sender, receiver);
+        String s = "%d;%s;%s;%s";
+        return String.format(s, id, sender, receiver, message);
     }
 
     public int getId() {

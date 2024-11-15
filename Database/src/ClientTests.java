@@ -26,7 +26,7 @@ public class ClientTests {
     @BeforeAll
     static void startServer() {
         serverThread = new Thread(() -> {
-            Main.main(new String[0]);
+            Server.main(new String[0]);
         });
         serverThread.start();
 
@@ -52,17 +52,19 @@ public class ClientTests {
 
         DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
         DataInputStream dis = new DataInputStream(socket.getInputStream());
-
+        System.out.println("Here1");
         dos.writeUTF("register");
         dos.writeUTF("testuser");
         dos.writeUTF("password123");
-
+        System.out.println("Here2");
         boolean registrationSuccess = dis.readBoolean();
         assertTrue(registrationSuccess, "User registration should succeed");
+        System.out.println("Here3");
 
         ArrayList<User> users = dbReader.readUsers();
         User expectedUser = new User("testuser", "password123");
         assertTrue(users.contains(expectedUser), "User should exist in the database");
+        System.out.println("Here4");
 
         socket.close();
     }

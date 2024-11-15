@@ -150,25 +150,24 @@ public class Server implements ClientInterface, Runnable {
 
     public static void main(String[] args) {
         boolean running = true;
-        ServerSocket server = null;
-        try {
-            server = new ServerSocket(8888);
+        try (ServerSocket server = new ServerSocket(8888)){
+            System.out.println("Server running on " + server.getLocalPort());
+            while (running) {
+                try {
+                    Socket socket = server.accept();
+                    System.out.println("New connection");
+
+                    // Each time there is a new client connection, start a new handler
+                    Thread thread = new Thread(new Server(socket));
+                    thread.start();
+                } catch (IOException e) {
+                    System.out.println("Could not connect to incoming client");
+                }
+            }
         } catch (IOException e) {
+            e.printStackTrace();
             System.out.println("Could not listen on port: 8888");
             running = false;
-        }
-
-        while (running) {
-            try {
-                Socket socket = server.accept();
-                System.out.println("New connection");
-
-                // Each time there is a new client connection, start a new handler
-                Thread thread = new Thread(new Server(socket));
-                thread.start();
-            } catch (IOException e) {
-                System.out.println("Could not connect to incoming client");
-            }
         }
     }
 }
