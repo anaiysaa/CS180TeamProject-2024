@@ -70,14 +70,8 @@ public class User {
 
     @Override
     public String toString() {
-        return "User{" +
-                "username='" + username + '\'' +
-                ", password='" + password + '\'' +
-                ", image='" + image + '\'' +
-                ", friends=" + Arrays.toString(friends) +
-                ", blocked=" + Arrays.toString(blocked) +
-                ", isPublic=" + isPublic +
-                '}';
+        String s = "%s;%s;%s;%s;%s;%s";
+        return String.format(s, username, password, image, Arrays.toString(friends), Arrays.toString(blocked), isPublic);
     }
 
     public String[] getBlocked() {

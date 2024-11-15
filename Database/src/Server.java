@@ -13,7 +13,7 @@ import java.util.ArrayList;
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
  * @version November 3 2024
  */
-public class Server implements ClientInterface, Runnable {
+public class Server implements Runnable {
     private Socket socket;
     private DataInputStream dis;
     private DataOutputStream dos;
@@ -88,8 +88,10 @@ public class Server implements ClientInterface, Runnable {
 
                         dos.writeUTF(sentMessages.toString()); // First send user's sent messages to client
                         dos.writeUTF(receivedMessages.toString()); // Second send user's received messages to client
+                        dos.flush();
                     } else {
                         dos.writeBoolean(false); // If user not validated, send false to client
+                        dos.flush();
                     }
 
                 } else if (command.equals("sendMessage")) {

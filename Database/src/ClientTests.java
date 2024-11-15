@@ -16,11 +16,12 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
  * @version November 3 2024
  */
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class ClientTests {
 
     private static Thread serverThread;
     private static final int SERVER_PORT = 8888;
-
+    private final Client c = new Client();
     private static final DatabaseReader dbReader = new DatabaseReader(null, null);
 
     @BeforeAll
@@ -43,30 +44,17 @@ public class ClientTests {
     }
 
     @Test
+    @Order(1)
     void testUserRegistration() throws IOException {
-        try {
-            sleep(1000);
-        } catch (Exception _) {
-        }
-        Socket socket = new Socket("localhost", SERVER_PORT);
+        DatabaseReader db = new DatabaseReader(null, null);
+        User user = new User("JohnDoe", "123456");
+        db.addUser(user);
+        assertTrue(c.register(user.getUsername(), user.getPassword()), "Register should pass");
 
-        DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
-        DataInputStream dis = new DataInputStream(socket.getInputStream());
-        System.out.println("Here1");
-        dos.writeUTF("register");
-        dos.writeUTF("testuser");
-        dos.writeUTF("password123");
-        System.out.println("Here2");
-        boolean registrationSuccess = dis.readBoolean();
-        assertTrue(registrationSuccess, "User registration should succeed");
-        System.out.println("Here3");
+        assertTrue(c.login(user.getUsername(), user.getPassword()), "Login should pass");
 
-        ArrayList<User> users = dbReader.readUsers();
-        User expectedUser = new User("testuser", "password123");
-        assertTrue(users.contains(expectedUser), "User should exist in the database");
-        System.out.println("Here4");
-
-        socket.close();
+        assertEquals(c.getUser(), user, "Client's getUser method should return the same user");
+        assertEquals(c.searchUser("JohnDoe").getFirst(), user);
     }
 
     @Test

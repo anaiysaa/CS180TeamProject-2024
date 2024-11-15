@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 /**
  * An interface for our Client with the run methods
  * <p>
@@ -8,4 +10,13 @@
  */
 interface ClientInterface {
     public void run();
+
+    public boolean exit();
+    public boolean register(String username, String password);
+    public boolean login(String username, String password);
+    public ArrayList<Message>[] getMessages();
+    public boolean sendMessage(Message m);
+    public boolean deleteMessage(int id);
+    public ArrayList<User> searchUser(String query);
+    public User getUser();
 }

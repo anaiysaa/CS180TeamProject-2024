@@ -20,9 +20,7 @@ public class Client implements Runnable{
         }
     }
 
-    public void run() {
-
-    }
+    public void run() {}
 
     public boolean exit() {
         try {
@@ -175,9 +173,6 @@ public class Client implements Runnable{
         }
         return messages;
     }
-
-
-
 
     public static void main(String[] args) {
         Client client = new Client();
