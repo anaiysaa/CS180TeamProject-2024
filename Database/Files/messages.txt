@@ -1,1 +1,0 @@
-1;sender;receiver;Hello, this is a test message.

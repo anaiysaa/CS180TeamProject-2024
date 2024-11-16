@@ -1,5 +1,3 @@
-import java.util.Objects;
-
 /**
  * An interface for our Message class
  * <p>
