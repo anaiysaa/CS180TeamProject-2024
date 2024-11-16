@@ -9,8 +9,6 @@ import java.util.ArrayList;
  * @version November 3 2024
  */
 interface ClientInterface {
-    public void run();
-
     public boolean exit();
     public boolean register(String username, String password);
     public boolean login(String username, String password);

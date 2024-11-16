@@ -2,7 +2,7 @@ import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
 
-public class Client implements Runnable{
+public class Client implements ClientInterface{
     private static final int SERVER_PORT = 8888;
     private Socket socket;
     private DataInputStream dis;
@@ -20,7 +20,6 @@ public class Client implements Runnable{
         }
     }
 
-    public void run() {}
 
     public boolean exit() {
         try {
@@ -176,6 +175,5 @@ public class Client implements Runnable{
 
     public static void main(String[] args) {
         Client client = new Client();
-        new Thread(client).start();
     }
 }
