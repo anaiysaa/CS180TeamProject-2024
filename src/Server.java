@@ -17,8 +17,8 @@ public class Server implements Runnable {
     private Socket socket;
     private DataInputStream dis;
     private DataOutputStream dos;
-    private static final String USERS_DATABASE_PATH = "Database/Files/users.txt";
-    private static final String MESSAGES_DATABASE_PATH = "Database/Files/messages.txt";
+    private static final String USERS_DATABASE_PATH = "Files/users.txt";
+    private static final String MESSAGES_DATABASE_PATH = "Files/messages.txt";
     private static DatabaseReader dbReader = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
     private User user;
     private Object gatekeep = new Object();
