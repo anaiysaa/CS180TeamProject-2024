@@ -11,7 +11,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 3 2024
+ * @version November 17 2024
  */
 public class DatabaseReader implements DatabaseReaderInterface {
     private final String usersDatabasePath;
@@ -215,6 +215,14 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return true;
     }
 
+    public synchronized boolean addMessage(Message m) {
+        if (this.messages == null)
+            this.messages = new ArrayList<>();
+        this.messages.add(m);
+        writeMessages();
+        return true;
+    }
+
     public synchronized boolean addMessage(String sender, String receiver, String message, byte[] photoBytes) {
         int id = messageId.incrementAndGet();
         Message newMessage = new Message(id, sender, receiver, message, photoBytes);
@@ -231,7 +239,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return true;
     }
 
-    private String[] toStringArray(String data) {
+    public String[] toStringArray(String data) {
         return data.replace("[", "").replace("]", "").split(",");
     }
 

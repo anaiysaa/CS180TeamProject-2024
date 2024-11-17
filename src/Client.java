@@ -2,13 +2,25 @@ import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
 
+/**
+ * An interface for our Message class
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version November 17 2024
+ */
+
 public class Client implements ClientInterface {
     private static final int SERVER_PORT = 9999;
     private DataInputStream dis;
+    private ObjectOutputStream oos;
     private DataOutputStream dos;
+    private Socket socket;
 
     public Client() {
-        try (Socket socket = new Socket("localhost", SERVER_PORT)) {
+        try {
+            socket = new Socket("localhost", SERVER_PORT);
             dis = new DataInputStream(socket.getInputStream());
             dos = new DataOutputStream(socket.getOutputStream());
 
@@ -35,11 +47,28 @@ public class Client implements ClientInterface {
         }
     }
 
+    // Register with profile image
+    public boolean register(String username, String password, byte[] image) {
+        try {
+            dos.writeUTF("register");
+            dos.writeUTF(username);
+            dos.writeUTF(password);
+            dos.writeBoolean(true);
+            oos.writeObject(image);
+            dos.flush();
+            return dis.readBoolean();
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    // Register w/o profile image
     public boolean register(String username, String password) {
         try {
             dos.writeUTF("register");
             dos.writeUTF(username);
             dos.writeUTF(password);
+            dos.writeBoolean(false);
             dos.flush();
             return dis.readBoolean();
         } catch (IOException e) {
@@ -117,7 +146,7 @@ public class Client implements ClientInterface {
         }
     }
 
-    private ArrayList<User> convertUsers(String rawData) {
+    public ArrayList<User> convertUsers(String rawData) {
         rawData = rawData.replace("[", "").replace("]", "");
         String[] splitData = rawData.split(", ");
         ArrayList<User> users = new ArrayList<>();
@@ -128,7 +157,7 @@ public class Client implements ClientInterface {
         return users;
     }
 
-    private User stringToUserHelper(String rawUserData) {
+    public User stringToUserHelper(String rawUserData) {
         String[] data = rawUserData.split(";");
         String username = data[0];
         String password = data[1];
@@ -148,7 +177,7 @@ public class Client implements ClientInterface {
     }
 
 
-    private String[] toStringArray(String data) {
+    public String[] toStringArray(String data) {
         return data.replace("[", "").replace("]", "").split(",");
     }
 
