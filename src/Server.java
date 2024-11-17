@@ -16,6 +16,7 @@ import java.util.ArrayList;
 public class Server implements Runnable {
     private DataInputStream dis;
     private DataOutputStream dos;
+    private ObjectInputStream ois;
     private static final String USERS_DATABASE_PATH = "Files/users.txt";
     private static final String MESSAGES_DATABASE_PATH = "Files/messages.txt";
     private static final DatabaseReader dbReader = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
@@ -28,6 +29,7 @@ public class Server implements Runnable {
             // Set DOS and DIS to send/receive text
             this.dis = new DataInputStream(socket.getInputStream());
             this.dos = new DataOutputStream(socket.getOutputStream());
+            this.ois = new ObjectInputStream(socket.getInputStream());
         } catch (IOException e) {
             System.out.println("Could not establish IO streams");
         }
@@ -72,7 +74,7 @@ public class Server implements Runnable {
                         byte[] profilePhoto;
                         User newUser;
                         if (settingProfilePhoto) {
-                            profilePhoto = dis.readAllBytes();
+                            profilePhoto =(byte[]) ois.readObject();
                             newUser = new User(username, password, profilePhoto);
 
                         } else {
@@ -159,6 +161,8 @@ public class Server implements Runnable {
                 System.out.println("End of client");
             } catch (IOException e) {
                 System.out.println("Could not read input");
+            } catch (ClassNotFoundException e) {
+                System.out.println("Class not found");
             }
         }
 
