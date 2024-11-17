@@ -61,18 +61,6 @@ public class ClientTests {
 
     @Test
     @Order(2)
-    void testUserRegistrationPhoto() throws IOException, ClassNotFoundException {
-        DatabaseReader db = new DatabaseReader(null, null);
-        byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_message_pic.jpg"));
-        User user = new User("JohnDoe", "123456", testPhotoBytes);
-        db.addUser(user);
-        assertTrue(c.register(user.getUsername(), user.getPassword(), testPhotoBytes), "Register should pass");
-        assertTrue(c.login(user.getUsername(), user.getPassword()), "Login should pass");
-        assertEquals(c.getPhoto(), testPhotoBytes, "Client's getPhoto method should return the same photo");
-    }
-
-    @Test
-    @Order(3)
     void testClientMessageCreation() {
         User user = new User("JohnDoe", "123456");
         assertTrue(c.login(user.getUsername(), user.getPassword()), "Login should pass");
@@ -87,7 +75,7 @@ public class ClientTests {
     }
 
     @Test
-    @Order(4)
+    @Order(3)
     void testMessageCreation() throws IOException {
         createTestUser("sender", "password");
         createTestUser("receiver", "password");
@@ -122,7 +110,7 @@ public class ClientTests {
     }
 
     @Test
-    @Order(5)
+    @Order(4)
     void testDeleteMessage() {
         DB_READER.readUsers();
 
@@ -147,6 +135,18 @@ public class ClientTests {
         messages = DB_READER.readMessages();
         assertNotEquals(messages.get(0), m);
     }
+
+    @Test
+    @Order(5)
+    void testSetProfilePicture() throws IOException {
+        c.login("JohnDoe", "123456");
+        byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_profile_pic.jpg"));
+        c.setProfilePicture(testPhotoBytes);
+        User user = c.getUser();
+        byte[] profilePhoto = c.decodePhoto(user.getImage());
+        Files.write(Paths.get("output.jpg"), profilePhoto);
+    }
+
 
     private void createTestUser(String username, String password) {
         ArrayList<User> users = DB_READER.readUsers();

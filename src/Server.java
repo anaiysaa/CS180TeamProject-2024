@@ -1,6 +1,9 @@
 import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 
 /**
@@ -19,8 +22,6 @@ public class Server implements Runnable {
     private static final DatabaseReader DB_READER = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
     private DataInputStream dis;
     private DataOutputStream dos;
-    private ObjectInputStream ois;
-    private ObjectOutputStream oos;
     private User user;
 
 
@@ -29,8 +30,6 @@ public class Server implements Runnable {
             // Set DOS and DIS to send/receive text
             this.dis = new DataInputStream(socket.getInputStream());
             this.dos = new DataOutputStream(socket.getOutputStream());
-            this.ois = new ObjectInputStream(socket.getInputStream());
-            this.oos = new ObjectOutputStream(socket.getOutputStream());
         } catch (IOException e) {
             e.printStackTrace();
             System.out.println("Could not establish IO streams");
@@ -68,7 +67,9 @@ public class Server implements Runnable {
                 String command = dis.readUTF();
 
                 switch (command) {
-                    case "exit" -> running = false;
+                    case "exit" -> {
+                        System.out.println("Disconnecting Client");
+                        running = false;}
                     case "login" -> {
                         String username = dis.readUTF();
                         String password = dis.readUTF();
@@ -96,7 +97,7 @@ public class Server implements Runnable {
                         byte[] profilePhoto;
                         User newUser;
                         if (settingProfilePhoto) {
-                            profilePhoto = (byte[]) ois.readObject();
+                            profilePhoto = dis.readAllBytes();
                             newUser = new User(username, password, profilePhoto);
 
                         } else {
@@ -160,7 +161,6 @@ public class Server implements Runnable {
                         ArrayList<User> matches = new ArrayList<>();
                         for (User user : users) {
                             if (user.getUsername().contains(query)) {
-                                user.setImage("None");
                                 matches.add(user);
                             }
                         }
@@ -177,20 +177,20 @@ public class Server implements Runnable {
                         }
                         dos.flush();
                     }
+                    case "setProfilePicture" -> {
+                        System.out.println("Setting profile picture");
+                        int length = dis.readInt();
+                        System.out.println("got length");
+                        byte[] profilePhoto = new byte[length];
+                        dis.readFully(profilePhoto);
+                        System.out.println("recieved byte");
+                        user.setImage(profilePhoto);
 
-                    case "getImage" -> {
-                        if (user != null) {
-                            if (user.getImage().equals("None")) {
-                                oos.writeObject(new byte[0]);
-                            } else {
-                                oos.writeObject(user.getImage());
-                            }
-                        } else {
-                            dos.writeBoolean(false);
-                        }
+                        dos.writeBoolean(true);
+
                     }
-
                     default -> {
+                        System.out.println("Invalid Command");
                         dos.writeUTF("Invalid command");
                         dos.flush();
                     }
@@ -199,10 +199,7 @@ public class Server implements Runnable {
                 running = false;
                 System.out.println("End of client");
             } catch (IOException e) {
-                e.printStackTrace();
                 System.out.println("Could not read input");
-            } catch (ClassNotFoundException e) {
-                System.out.println("Class not found");
             }
         }
 
