@@ -14,6 +14,7 @@ import java.util.ArrayList;
 public class Client implements ClientInterface {
     private static final int SERVER_PORT = 9999;
     private DataInputStream dis;
+    private ObjectOutputStream oos;
     private DataOutputStream dos;
 
     public Client() {
@@ -44,11 +45,28 @@ public class Client implements ClientInterface {
         }
     }
 
+    // Register with profile image
+    public boolean register(String username, String password, byte[] image) {
+        try {
+            dos.writeUTF("register");
+            dos.writeUTF(username);
+            dos.writeUTF(password);
+            dos.writeBoolean(true);
+            oos.writeObject(image);
+            dos.flush();
+            return dis.readBoolean();
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    // Register w/o profile image
     public boolean register(String username, String password) {
         try {
             dos.writeUTF("register");
             dos.writeUTF(username);
             dos.writeUTF(password);
+            dos.writeBoolean(false);
             dos.flush();
             return dis.readBoolean();
         } catch (IOException e) {
