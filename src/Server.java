@@ -68,7 +68,18 @@ public class Server implements Runnable {
                         // Collect all information needed to make a new user
                         String username = dis.readUTF();
                         String password = dis.readUTF();
-                        boolean userRegistered = dbReader.addUser(username, password);
+                        boolean settingProfilePhoto = dis.readBoolean();
+                        byte[] profilePhoto;
+                        User newUser;
+                        if (settingProfilePhoto) {
+                            profilePhoto = dis.readAllBytes();
+                            newUser = new User(username, password, profilePhoto);
+
+                        } else {
+                            newUser = new User(username, password);
+                        }
+
+                        boolean userRegistered = dbReader.addUser(newUser);
 
                         dos.writeBoolean(userRegistered);
                         dos.flush();

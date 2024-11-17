@@ -36,7 +36,7 @@ public class DatabaseReaderTests {
         }
 
         //messages
-        //int id;int sender;int reciever;String message
+        //int id;int sender;int receiver;String message
         try (PrintWriter writer = new PrintWriter(new FileWriter(messagesTestFile))) {
             writer.println("1;JSmith123;JDoe456;Hello!");
             writer.println("2;JDoe456;JSmith123;Hey there!");
