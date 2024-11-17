@@ -185,7 +185,6 @@ public class Server implements Runnable {
                         dis.readFully(profilePhoto);
                         System.out.println("recieved byte");
                         user.setImage(profilePhoto);
-
                         dos.writeBoolean(true);
 
                     }

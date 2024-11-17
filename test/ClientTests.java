@@ -4,7 +4,9 @@ import java.io.*;
 import java.net.Socket;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import static java.lang.Thread.sleep;
 import static org.junit.jupiter.api.Assertions.*;
@@ -144,7 +146,14 @@ public class ClientTests {
         c.setProfilePicture(testPhotoBytes);
         User user = c.getUser();
         byte[] profilePhoto = c.decodePhoto(user.getImage());
-        Files.write(Paths.get("output.jpg"), profilePhoto);
+        assertEquals(Arrays.toString(testPhotoBytes), Arrays.toString(profilePhoto), "Photo bytes should match");
+
+        try {
+            Files.write(Paths.get("Files/testImagePrintout.jpg"), profilePhoto, StandardOpenOption.CREATE);
+            System.out.println("Image written successfully");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
 
