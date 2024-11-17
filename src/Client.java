@@ -10,7 +10,7 @@ public class Client implements ClientInterface{
 
     public Client() {
         try {
-            socket = new Socket("localhost", 8888);
+            socket = new Socket("localhost", 9999);
             dis = new DataInputStream(socket.getInputStream());
             dos = new DataOutputStream(socket.getOutputStream());
 
@@ -69,6 +69,9 @@ public class Client implements ClientInterface{
             dos.writeUTF("getMessages");
             dos.flush();
             String data = dis.readUTF();
+            if (data.equals("false"))
+                return null;
+            System.out.println("Data is: " + data);
             ArrayList<Message> sentMessages = convertMessages(data);
             ArrayList<Message> receivedMessages = convertMessages(dis.readUTF());
             return new ArrayList[]{sentMessages, receivedMessages};
@@ -83,7 +86,7 @@ public class Client implements ClientInterface{
             dos.writeUTF("sendMessage");
             dos.writeUTF(m.toString());
             dos.flush();
-            return true;
+            return dis.readBoolean();
         } catch (IOException e) {
             e.printStackTrace();
             return false;
@@ -167,11 +170,14 @@ public class Client implements ClientInterface{
         ArrayList<Message> messages = new ArrayList<>();
 
         for (String m : splitData) {
-            int id = Integer.parseInt(m.split(";")[0]);
+            if (m.isEmpty())
+                continue;
+
             String sender = m.split(";")[1];
             String receiver = m.split(";")[2];
             String content = m.split(";")[3];
-            messages.add(new Message(id, sender, receiver, content));
+            String photo = m.split(";")[4];
+            messages.add(new Message(sender, receiver, content, photo));
         }
         return messages;
     }

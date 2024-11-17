@@ -76,7 +76,7 @@ public class Message {
     @Override
     public String toString() {
         String s = "%d;%s;%s;%s;%s";
-        return String.format(s, id, sender, receiver, message, photo);
+        return String.format(s, id, sender, receiver, message, photo != null ? photo : "None");
     }
 
     public int getId() {

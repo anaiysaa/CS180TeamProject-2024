@@ -62,6 +62,7 @@ public class Server implements Runnable {
                     } else {
                         dos.writeBoolean(false);
                     }
+                    dos.flush();
 
 
                 } else if (command.equals("register")) {
@@ -71,6 +72,7 @@ public class Server implements Runnable {
                     boolean userRegistered = dbReader.addUser(username, password);
 
                     dos.writeBoolean(userRegistered);
+                    dos.flush();
 
                 } else if (command.equals("getMessages")) {
                     if (user != null) { // Only get messages if user validated
@@ -90,19 +92,22 @@ public class Server implements Runnable {
                         dos.writeUTF(receivedMessages.toString()); // Second send user's received messages to client
                         dos.flush();
                     } else {
-                        dos.writeBoolean(false); // If user not validated, send false to client
+                        dos.writeUTF("false"); // If user not validated, send false to client
                         dos.flush();
                     }
 
                 } else if (command.equals("sendMessage")) {
                     String message = dis.readUTF();
-                    //int id, String sender, String receiver, String message
+                    //int id, String sender, String receiver, String message, String photo
                     String[] dataSplit = message.split(";");
                     int id = Integer.parseInt(dataSplit[0]);
                     String sender = dataSplit[1];
                     String receiver = dataSplit[2];
                     String messageText = dataSplit[3];
-                    boolean messageAdded = dbReader.addMessage(sender, receiver, messageText);
+                    String photo = dataSplit[4];
+
+                    boolean messageAdded = dbReader.addMessage(sender, receiver, messageText, photo);
+
                     dos.writeBoolean(messageAdded);
                     dos.flush();
 
@@ -110,6 +115,7 @@ public class Server implements Runnable {
                     String messageID = dis.readUTF();
                     boolean successful = dbReader.deleteMessage(Integer.parseInt(messageID));
                     dos.writeBoolean(successful);
+                    dos.flush();
 
                 } else if (command.equals("searchUser")) {
                     String query = dis.readUTF();
@@ -121,6 +127,7 @@ public class Server implements Runnable {
                         }
                     }
                     dos.writeUTF(matches.toString());
+                    dos.flush();
 
 
                 } else if (command.equals("getUser")) {
@@ -129,10 +136,12 @@ public class Server implements Runnable {
                     } else {
                         dos.writeBoolean(false);
                     }
+                    dos.flush();
 
 
                 } else {
                     dos.writeUTF("Invalid command");
+                    dos.flush();
                 }
             } catch (EOFException e2) {
                 running = false;
@@ -152,7 +161,7 @@ public class Server implements Runnable {
 
     public static void main(String[] args) {
         boolean running = true;
-        try (ServerSocket server = new ServerSocket(8888)){
+        try (ServerSocket server = new ServerSocket(9999)){
             System.out.println("Server running on " + server.getLocalPort());
             while (running) {
                 try {
