@@ -91,7 +91,7 @@ public class User implements UserInterface {
         return blocked;
     }
 
-    public void setBlocked(String[] blocked) {
+    public void setBlocked(String[] newBlocked) {
         this.blocked = blocked;
     }
 

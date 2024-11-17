@@ -17,7 +17,6 @@ public class Server implements Runnable {
     private static final String USERS_DATABASE_PATH = "Files/users.txt";
     private static final String MESSAGES_DATABASE_PATH = "Files/messages.txt";
     private static final DatabaseReader DB_READER = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
-    private final Object GATEKEEP = new Object();
     private DataInputStream dis;
     private DataOutputStream dos;
     private User user;
@@ -99,8 +98,12 @@ public class Server implements Runnable {
                         } else {
                             newUser = new User(username, password);
                         }
+                        boolean userRegistered;
 
-                        boolean userRegistered = DB_READER.addUser(newUser);
+                        if (!DB_READER.getUsers().contains(user))
+                            userRegistered = DB_READER.addUser(newUser);
+                        else
+                            userRegistered = false;
 
                         dos.writeBoolean(userRegistered);
                         dos.flush();
