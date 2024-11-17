@@ -38,5 +38,11 @@ public interface UserInterface {
 
     boolean equals(Object o);
 
+    void encodeImage(byte[] imageBytes);
+
+    byte[] decodeImage();
+
+    boolean isBlocked(String username);
+
 
 }

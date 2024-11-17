@@ -26,4 +26,12 @@ public interface MessageInterface {
     String getSender();
 
     void setSender(String sender);
+
+    void encodePhoto(byte[] photoBytes);
+
+    byte[] decodePhoto();
+
+    String getPhoto();
+
+    void setPhoto(String photo);
 }
