@@ -77,21 +77,17 @@ public class ClientTests {
     void testMessageCreation() throws IOException {
         createTestUser("sender", "password");
         createTestUser("receiver", "password");
-        System.out.println("ere");
         Socket socket = new Socket("localhost", SERVER_PORT);
 
         DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
         DataInputStream dis = new DataInputStream(socket.getInputStream());
-        System.out.println("ere554");
 
         dos.writeUTF("login");
         dos.writeUTF("sender");
         dos.writeUTF("password");
-        System.out.println("ere35");
 
         boolean loginSuccess = dis.readBoolean();
         assertTrue(loginSuccess, "User login should succeed");
-        System.out.println("ere12");
 
         dos.writeUTF("sendMessage");
         dos.writeUTF("1;sender;receiver;Hello, this is a test message.;None");
@@ -101,8 +97,6 @@ public class ClientTests {
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-        System.out.println("er122e");
-
 
         ArrayList<Message> messages = dbReader.readMessages();
         System.out.println(messages.toString());

@@ -1,2 +1,10 @@
-3;3;null;[];[];true
-2;2;null;[];[];true
+JohnDoe;123456;null;[];[]
+sender;password;null;[];[]
+JohnDoe;123456;null;[];[]
+sender;password;null;[];[]
+receiver;password;null;[];[]
+JohnDoe;123456;null;[];[]
+sender;password;null;[];[]
+JohnDoe;123456;null;[];[]
+sender;password;null;[];[]
+receiver;password;null;[];[]
