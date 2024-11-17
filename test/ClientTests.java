@@ -19,10 +19,10 @@ import static org.junit.jupiter.api.Assertions.*;
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class ClientTests {
 
-    private static Thread serverThread;
     private static final int SERVER_PORT = 8888;
-    private final Client c = new Client();
     private static final DatabaseReader dbReader = new DatabaseReader(null, null);
+    private static Thread serverThread;
+    private final Client c = new Client();
 
     @BeforeAll
     static void startServer() {

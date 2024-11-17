@@ -11,16 +11,16 @@ import java.util.ArrayList;
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 3 2024
+ * @version November 17 2024
  */
 public class Server implements Runnable {
-    private DataInputStream dis;
-    private DataOutputStream dos;
     private static final String USERS_DATABASE_PATH = "Files/users.txt";
     private static final String MESSAGES_DATABASE_PATH = "Files/messages.txt";
     private static final DatabaseReader dbReader = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
-    private User user;
     private final Object gatekeep = new Object();
+    private DataInputStream dis;
+    private DataOutputStream dos;
+    private User user;
 
 
     public Server(Socket socket) {
@@ -30,6 +30,28 @@ public class Server implements Runnable {
             this.dos = new DataOutputStream(socket.getOutputStream());
         } catch (IOException e) {
             System.out.println("Could not establish IO streams");
+        }
+    }
+
+    public static void main(String[] args) {
+        boolean running = true;
+        try (ServerSocket server = new ServerSocket(9999)) {
+            System.out.println("Server running on " + server.getLocalPort());
+            while (running) {
+                try {
+                    Socket socket = server.accept();
+                    System.out.println("New connection");
+
+                    // Each time there is a new client connection, start a new handler
+                    Thread thread = new Thread(new Server(socket));
+                    thread.start();
+                } catch (IOException e) {
+                    System.out.println("Could not connect to incoming client");
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Could not listen on port: 9999");
+            running = false;
         }
     }
 
@@ -167,28 +189,6 @@ public class Server implements Runnable {
             dos.close();
         } catch (IOException e) {
             System.out.println("Could not close streams");
-        }
-    }
-
-    public static void main(String[] args) {
-        boolean running = true;
-        try (ServerSocket server = new ServerSocket(9999)) {
-            System.out.println("Server running on " + server.getLocalPort());
-            while (running) {
-                try {
-                    Socket socket = server.accept();
-                    System.out.println("New connection");
-
-                    // Each time there is a new client connection, start a new handler
-                    Thread thread = new Thread(new Server(socket));
-                    thread.start();
-                } catch (IOException e) {
-                    System.out.println("Could not connect to incoming client");
-                }
-            }
-        } catch (IOException e) {
-            System.out.println("Could not listen on port: 9999");
-            running = false;
         }
     }
 }
