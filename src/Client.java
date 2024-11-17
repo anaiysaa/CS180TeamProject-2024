@@ -7,9 +7,11 @@ public class Client implements ClientInterface {
     private DataInputStream dis;
     private ObjectOutputStream oos;
     private DataOutputStream dos;
+    private Socket socket;
 
     public Client() {
-        try (Socket socket = new Socket("localhost", SERVER_PORT)) {
+        try {
+            socket = new Socket("localhost", SERVER_PORT);
             dis = new DataInputStream(socket.getInputStream());
             dos = new DataOutputStream(socket.getOutputStream());
 
