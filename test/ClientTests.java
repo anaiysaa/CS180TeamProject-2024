@@ -69,7 +69,7 @@ public class ClientTests {
         System.out.println("Sent message");
 
         ArrayList<Message> messages = c.getMessages()[0];
-        assertEquals(m, messages.getFirst());
+        assertEquals(m, messages.get(0));
     }
 
     @Test
@@ -131,7 +131,7 @@ public class ClientTests {
         }
 
         messages = dbReader.readMessages();
-        assertNotEquals(messages.getFirst(), m);
+        assertNotEquals(messages.get(0), m);
     }
 
     private void createTestUser(String username, String password) {

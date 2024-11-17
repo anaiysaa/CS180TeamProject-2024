@@ -63,7 +63,7 @@ public class DatabaseReaderTests {
         assertNotNull(users, "Users list should not be null");
         assertEquals(2, users.size(), "Users list should contain 2 users");
 
-        User firstUser = users.getFirst();
+        User firstUser = users.get(0);
         assertEquals("JSmith123", firstUser.getUsername(),
                 "First user username should be 'JSmith123'");
         assertArrayEquals(new String[]{"AliceJ", "CWhite99", "DGreen456"}, firstUser.getFriends(),
@@ -102,7 +102,7 @@ public class DatabaseReaderTests {
         assertNotNull(messages, "Messages list should not be null");
         assertEquals(2, messages.size(), "Messages list should contain 2 messages");
 
-        Message firstMessage = messages.getFirst();
+        Message firstMessage = messages.get(0);
         assertEquals("JSmith123", firstMessage.getSender(), "Message sender should be 'JSmith123'");
         assertEquals("JDoe456", firstMessage.getReceiver(), "Message receiver should be 'JDoe456'");
         assertEquals("Hello!", firstMessage.getMessage(), "First message content should be 'Hello!'");

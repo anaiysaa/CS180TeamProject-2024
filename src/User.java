@@ -165,9 +165,10 @@ public class User implements UserInterface {
 
 
     public boolean equals(Object o) {
-        if (!(o instanceof User user)) {
+        if (!(o instanceof User)) {
             return false;
         }
+        User user = (User) o;
 
         return user.getUsername().equals(this.getUsername()) && user.getPassword().equals(this.getPassword());
     }
