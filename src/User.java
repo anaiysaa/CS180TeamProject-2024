@@ -92,7 +92,7 @@ public class User implements UserInterface {
     }
 
     public void setBlocked(String[] newBlocked) {
-        this.blocked = blocked;
+        this.blocked = newBlocked;
     }
 
     public String[] getFriends() {

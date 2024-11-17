@@ -99,8 +99,8 @@ public class Server implements Runnable {
                             newUser = new User(username, password);
                         }
                         boolean userRegistered;
-
-                        if (!DB_READER.getUsers().contains(user))
+                        ArrayList<User> users = DB_READER.getUsers();
+                        if (users == null || !users.contains(user))
                             userRegistered = DB_READER.addUser(newUser);
                         else
                             userRegistered = false;
