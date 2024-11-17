@@ -2,6 +2,15 @@ import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
 
+/**
+ * An interface for our Message class
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version November 17 2024
+ */
+
 public class Client implements ClientInterface {
     private static final int SERVER_PORT = 9999;
     private DataInputStream dis;
