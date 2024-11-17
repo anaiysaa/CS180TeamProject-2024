@@ -82,14 +82,14 @@ public class Client implements ClientInterface {
         }
     }
 
-    public boolean setProfilePicture(byte[] image){
+    public boolean setProfilePicture(byte[] image) {
         try {
             dos.writeUTF("setProfilePicture");
             dos.writeInt(image.length);
             dos.write(image);
             dos.flush();
             return dis.readBoolean();
-        } catch (IOException e){
+        } catch (IOException e) {
             return false;
         }
     }

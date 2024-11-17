@@ -198,6 +198,7 @@ public class Server implements Runnable {
                 running = false;
                 System.out.println("End of client");
             } catch (IOException e) {
+                e.printStackTrace();
                 System.out.println("Could not read input");
             }
         }
