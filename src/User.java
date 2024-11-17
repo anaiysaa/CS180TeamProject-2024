@@ -176,6 +176,7 @@ public class User implements UserInterface {
 
     public void encodeImage(byte[] imageBytes) {
         this.image = Base64.getEncoder().encodeToString(imageBytes);
+        System.out.println(image);
     }
 
     public byte[] decodeImage() { //to be used with GUI to display image with byte info

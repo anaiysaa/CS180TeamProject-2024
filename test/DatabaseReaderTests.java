@@ -172,7 +172,7 @@ public class DatabaseReaderTests {
         dbReader.addMessage("JSmith123", "JDoe456", "I know...");
         byte[] testPhotoMessageBytes = Files.readAllBytes(Paths.get("Files/sample_message_pic.jpg"));
         String testPhotoMessage = dbReader.encodeData(testPhotoMessageBytes);
-        dbReader.addMessage("JSmith123", "AliceJ", "I love dogs!;", testPhotoMessageBytes);
+        dbReader.addMessage("JSmith123", "AliceJ", "I love dogs!", testPhotoMessageBytes);
         try (BufferedReader reader = new BufferedReader(new FileReader(messagesTestFile))) {
             String line = reader.readLine();
             assertEquals("1;JSmith123;JDoe456;Hello!;None", line,
