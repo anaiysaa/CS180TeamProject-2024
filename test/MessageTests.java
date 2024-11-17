@@ -1,5 +1,10 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
 import static org.junit.jupiter.api.Assertions.*;
 /**
  * Message class test cases
@@ -12,10 +17,18 @@ import static org.junit.jupiter.api.Assertions.*;
 class MessageTests {
 
     private Message message;
+    private Message photoMessage;
+
 
     @BeforeEach
     void createMessage() {
         message = new Message(0,"JSmith123", "AliceJ", "Hey! How are you doing?");
+        try {
+            byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_message_pic.jpg"));
+            photoMessage = new Message(0,"JSmith123", "AliceJ", "I love dogs!", testPhotoBytes);
+        } catch (IOException e) {
+            System.out.println("test photo not found");
+        }
     }
 
     @Test
@@ -50,4 +63,34 @@ class MessageTests {
         String expected = "0;JSmith123;AliceJ;Hey! How are you doing?";
         assertEquals(expected, message.toString(), "toString should match the expected format");
     }
+
+    @Test
+    void testNoPhotoCase() {
+        String expected = null;
+        assertEquals(expected, message.getPhoto(), "Photo should be null for message 1");
+    }
+    @Test
+    void testEncodeDecodePhoto() {
+
+        try {
+            byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_message_pic.jpg"));
+            Message photoMessageDuplicate = new Message(0,"AliceJ", "JSmith123", "I also love dogs!", testPhotoBytes);
+            assertEquals(photoMessage.getPhoto(), photoMessageDuplicate.getPhoto(), "photos should be the same");
+
+            byte[] photoBytes = Files.readAllBytes(Paths.get("Files/sample_message_pic.jpg"));
+            String encodedPhoto = photoMessage.getPhoto();
+            assertNotNull(encodedPhoto, "Encoded photo should not be null");
+
+            byte[] decodedBytes = photoMessage.decodePhoto();
+            assertNotNull(decodedBytes, "Decoded bytes should not be null");
+
+            // Assert that the decoded bytes match the original photo byte data
+            assertArrayEquals(photoBytes, decodedBytes, "Decoded photo bytes should match the original photo bytes");
+
+        } catch (IOException e) {
+            System.out.println("test photo not found");
+        }
+    }
+
+
 }

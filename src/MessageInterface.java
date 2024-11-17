@@ -27,4 +27,6 @@ public interface MessageInterface {
 
     void setSender(String sender);
 
+
+
 }

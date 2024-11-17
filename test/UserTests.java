@@ -1,6 +1,9 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -17,8 +20,7 @@ public class UserTests {
 
     @BeforeEach
     void createUser() {
-        user = new User("JSmith123", "123456", "/Images/image_1.png",
-                new String[]{"AliceJ", "CWhite99", "DGreen456"}, new String[]{"BBrown321", "FBlack22"});
+        user = new User("JSmith123", "123456", new String[]{"AliceJ", "CWhite99", "DGreen456"}, new String[]{"BBrown321", "FBlack22"});
     }
 
     @Test
@@ -50,7 +52,7 @@ public class UserTests {
 
     @Test
     void testToString() {
-        String expected = "User{username='JSmith123', password='123456', image='/Images/image_1.png', friends=[AliceJ, CWhite99, DGreen456], blocked=[BBrown321, FBlack22], isPublic=true}";
+        String expected = "JSmith123;123456;null;[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22]";
         assertEquals(expected, user.toString(), "toString should match the expected format");
     }
     @Test
@@ -72,15 +74,19 @@ public class UserTests {
     }
 
     @Test
-    void testSetNameAndImage() {
-        user.setImage("/Images/newImage.png");
+    void testSetImage() {
+        try {
+            byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_profile_pic.jpg"));
+            user.setImage(testPhotoBytes); //encodes in method
 
-        assertEquals("/Images/newImage.png", user.getImage(), "Image should be updated to '/Images/newImage.png'");
+            assertNotNull(user.getImage(), "Encoded photo should not be null");
+
+            byte[] decodedBytes = user.decodeImage();
+            boolean areEqual = Arrays.equals(testPhotoBytes, decodedBytes);
+            assertEquals(areEqual, true, "decoded byte values should match original picture");
+        } catch (IOException e) {
+            System.out.println("Failed to find test picture");
+        }
     }
 
-    @Test
-    void testIsPublic() {
-        user.setPublic(false);
-        assertFalse(user.isPublic(), "User should be private");
-    }
 }

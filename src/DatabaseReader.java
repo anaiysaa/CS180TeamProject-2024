@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.io.*;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -23,13 +24,13 @@ public class DatabaseReader implements DatabaseReaderInterface {
     public DatabaseReader(String usersDatabasePath, String messageDatabasePath) {
         // If no path then defaults
         if (usersDatabasePath == null) {
-            this.usersDatabasePath = "Database/Files/users.txt";
+            this.usersDatabasePath = "Files/users.txt";
         } else {
             this.usersDatabasePath = usersDatabasePath;
         }
 
         if (messageDatabasePath == null) {
-            this.messageDatabasePath = "Database/Files/messages.txt";
+            this.messageDatabasePath = "Files/messages.txt";
         } else {
             this.messageDatabasePath = messageDatabasePath;
         }
@@ -50,17 +51,14 @@ public class DatabaseReader implements DatabaseReaderInterface {
                 String password = data[1];
 
                 User user;
-                if (data.length == 3) {
-                    boolean isPublic = Boolean.parseBoolean(data[2]);
+                if (data.length == 2) {
                     //in case user doesn't have any friends, blocked, or profile picture yet
-                    user = new User(username, password, isPublic);
+                    user = new User(username, password);
                 } else {
                     String image = data[2];
                     String friends = data[3];
                     String blockedUsers = data[4];
-                    boolean isPublic = Boolean.parseBoolean(data[5]);
-                    user = new User(username, password, image, toStringArray(friends), toStringArray(blockedUsers),
-                            isPublic);
+                    user = new User(username, password, image, toStringArray(friends), toStringArray(blockedUsers));
                 }
 
                 users.add(user);
@@ -76,8 +74,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         try (PrintWriter pw = new PrintWriter(new FileOutputStream(this.usersDatabasePath))) {
             for (User myUser : users) {
                 String userString = myUser.getUsername() + ";" + myUser.getPassword() + ";" + myUser.getImage() +
-                        ";" + Arrays.toString(myUser.getFriends()) + ";" + Arrays.toString(myUser.getBlocked()) +
-                        ";" + Boolean.toString(myUser.isPublic());
+                        ";" + Arrays.toString(myUser.getFriends()) + ";" + Arrays.toString(myUser.getBlocked());
                 pw.println(userString);
                 pw.flush();
             }
@@ -120,7 +117,20 @@ public class DatabaseReader implements DatabaseReaderInterface {
                 String sender = messageData[1];
                 String receiver = messageData[2];
                 String message = messageData[3];
-                messages.add(new Message(id, sender, receiver, message));
+                String photo = messageData[4]; //database reading will only handle already encoded photos
+
+                //checks if message sender is blocked by receiver
+                User receiverUser = null;
+                for (int i = 0; i < users.size(); i++) {
+                    if (users.get(i).getUsername().equals(sender)) {
+                        receiverUser = users.get(i);
+                    }
+                }
+
+                boolean senderIsBlocked = receiverUser.isBlocked(sender);
+                if (!senderIsBlocked) { //only reads message if sender is not blocked, else ignores
+                    messages.add(new Message(id, sender, receiver, message, photo));
+                }
             }
 
         } catch (IOException e) {
@@ -134,7 +144,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         try (PrintWriter pw = new PrintWriter(new FileOutputStream(this.messageDatabasePath))) {
             for (Message message : messages) {
                 String messageString = message.getId() + ";" + message.getSender() + ";"
-                        + message.getReceiver() + ";" + message.getMessage();
+                        + message.getReceiver() + ";" + message.getMessage() + ";"  + message.getPhoto();
                 pw.println(messageString);
                 pw.flush();
             }
@@ -162,38 +172,12 @@ public class DatabaseReader implements DatabaseReaderInterface {
     }
 
     public synchronized boolean addUser(String username, String password, String image, String[] friends,
-                                        String[] blocked, boolean isPublic) {
-        User newUser = new User(username, password, image, friends, blocked, isPublic);
-        if (this.users == null) {
-            this.users = new ArrayList<>();
-            System.out.println("Update");
-        }
-        this.users.add(newUser);
-        writeUsers();
-        return true;
-    }
-
-    public synchronized boolean addUser(String username, String password, String image, String[] friends,
                                         String[] blocked) {
-        return addUser(username, password, image, friends, blocked, true);
-    }
-
-    public synchronized boolean addUser(String username, String password, boolean isPublic) {
-        return addUser(username, password);
+        return addUser(username, password, image, friends, blocked);
     }
 
     public synchronized boolean addUser(String username, String password, String image) {
-        return addUser(username, password, true);
-    }
-
-    public synchronized boolean addUser(String username, String password, String image, boolean isPublic) {
-        User newUser = new User(username, password, isPublic);
-        if (this.users == null) {
-            this.users = new ArrayList<>();
-        }
-        users.add(newUser);
-        writeUsers();
-        return true;
+        return addUser(username, password, image);
     }
 
     public synchronized boolean addUser(String username, String password) {
@@ -210,6 +194,26 @@ public class DatabaseReader implements DatabaseReaderInterface {
     public synchronized boolean addMessage(String sender, String receiver, String message) {
         int id = messageId.incrementAndGet();
         Message newMessage = new Message(id, sender, receiver, message);
+        if (this.messages == null)
+            this.messages = new ArrayList<>();
+        messages.add(newMessage);
+        writeMessages();
+        return true;
+    }
+
+    public synchronized boolean addMessage(String sender, String receiver, String message, String photo) {
+        int id = messageId.incrementAndGet();
+        Message newMessage = new Message(id, sender, receiver, message, photo);
+        if (this.messages == null)
+            this.messages = new ArrayList<>();
+        messages.add(newMessage);
+        writeMessages();
+        return true;
+    }
+
+    public synchronized boolean addMessage(String sender, String receiver, String message, byte[] photoBytes) {
+        int id = messageId.incrementAndGet();
+        Message newMessage = new Message(id, sender, receiver, message, photoBytes);
         if (this.messages == null)
             this.messages = new ArrayList<>();
         messages.add(newMessage);
@@ -244,4 +248,12 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return this.users;
     }
 
+    //photo encoding decoding helper methods
+    public String encodeData(byte[] photoBytes){
+        return Base64.getEncoder().encodeToString(photoBytes);
+    }
+
+    public byte[] decodePhoto(String photo) {
+        return photo != null ? Base64.getDecoder().decode(photo) : null;
+    }
 }

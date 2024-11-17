@@ -1,3 +1,4 @@
+import java.util.Base64;
 
 /**
  * A class for our message object in contains all the info of what our user wants to write and then is attributed to the
@@ -13,18 +14,54 @@ public class Message {
     private String sender; // UserID of sender
     private String receiver; // UserID of receiver
     private String message;
+    private String photo; // Base64 encoded photo
 
     public Message(int id, String sender, String receiver, String message) {
         this.id = id;
         this.sender = sender;
         this.receiver = receiver;
         this.message = message;
+        this.photo = null; //message has no photo
+    }
+
+    public Message(int id, String sender, String receiver, String message, byte[] photoBytes) {
+        this.id = id;
+        this.sender = sender;
+        this.receiver = receiver;
+        this.message = message;
+        encodePhoto(photoBytes);
+
+    }
+
+    public Message(int id, String sender, String receiver, String message, String photo) {
+        this.id = id;
+        this.sender = sender;
+        this.receiver = receiver;
+        this.message = message;
+        this.photo = photo;
+
     }
 
     public Message(String sender, String receiver, String message) {
         this.sender = sender;
         this.receiver = receiver;
         this.message = message;
+        this.photo = null;
+    }
+
+    public Message(String sender, String receiver, String message, byte[] photoBytes) {
+        this.sender = sender;
+        this.receiver = receiver;
+        this.message = message;
+        encodePhoto(photoBytes);
+    }
+
+    public Message(String sender, String receiver, String message, String photo) {
+        this.sender = sender;
+        this.receiver = receiver;
+        this.message = message;
+        this.photo = photo;
+
     }
 
 
@@ -38,8 +75,8 @@ public class Message {
 
     @Override
     public String toString() {
-        String s = "%d;%s;%s;%s";
-        return String.format(s, id, sender, receiver, message);
+        String s = "%d;%s;%s;%s;%s";
+        return String.format(s, id, sender, receiver, message, photo);
     }
 
     public int getId() {
@@ -72,5 +109,22 @@ public class Message {
 
     public void setSender(String sender) {
         this.sender = sender;
+    }
+
+    //photo methods
+    public void encodePhoto(byte[] photoBytes) {
+        this.photo = Base64.getEncoder().encodeToString(photoBytes);
+    }
+
+    public byte[] decodePhoto() {
+        return photo != null ? Base64.getDecoder().decode(photo) : null;
+    }
+
+    public String getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(String photo) { //set to already encoded string
+        this.photo = photo;
     }
 }

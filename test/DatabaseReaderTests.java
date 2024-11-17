@@ -17,8 +17,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class DatabaseReaderTests {
     private DatabaseReader dbReader;
-    private final String usersTestFile = "test_users.txt";
-    private final String messagesTestFile = "test_messages.txt";
+    private final String usersTestFile = "Files/test_users.txt";
+    private final String messagesTestFile = "Files/test_messages.txt";
 
     @BeforeEach
     void setUp() throws IOException {
@@ -62,10 +62,8 @@ public class DatabaseReaderTests {
         assertArrayEquals(new String[]{"AliceJ", "CWhite99", "DGreen456"}, firstUser.getFriends(), "First user's friends list should match");
         assertEquals("123456", firstUser.getPassword(), "First user password should be '123456'");
         assertArrayEquals(new String[]{"BBrown321", "FBlack22"}, firstUser.getBlocked(), "First user's blocked list should match");
-        assertFalse(firstUser.isPublic(), "User should be private");
         User secondUser = users.get(1);
         assertEquals("JDoe456", secondUser.getUsername(), "Second user username should be 'JDoe456'");
-        assertTrue(secondUser.isPublic(), "Second user should be public");
     }
 
     @Test
@@ -118,7 +116,7 @@ public class DatabaseReaderTests {
         dbReader.readUsers();
         dbReader.addUser("AnaJones", "32918");
         dbReader.addUser("Christina", "randomPassword", "testerImageFile");
-        dbReader.addUser("Gojo", "1800Test", "ImageFilePath", new String[]{"Christina", "AnaJones"}, new String[]{"Geto"}, false);
+        dbReader.addUser("Gojo", "1800Test", "ImageFilePath", new String[]{"Christina", "AnaJones"}, new String[]{"Geto"});
         dbReader.writeUsers();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(usersTestFile))) {

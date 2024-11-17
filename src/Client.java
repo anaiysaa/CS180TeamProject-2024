@@ -20,6 +20,12 @@ public class Client implements ClientInterface{
         }
     }
 
+    public static void main(String[] args) {
+        Client client = new Client();
+
+        //implementation of methods below (to send/get info with server) to be done with GUI
+    }
+
 
     public boolean exit() {
         try {
@@ -138,16 +144,13 @@ public class Client implements ClientInterface{
 
         User user;
         if (data.length == 3) {
-            boolean isPublic = Boolean.parseBoolean(data[2]);
             //in case user doesn't have any friends, blocked, or profile picture yet
-            user = new User(username, password, isPublic);
+            user = new User(username, password);
         } else {
             String image = data[2];
             String friends = data[3];
             String blockedUsers = data[4];
-            boolean isPublic = Boolean.parseBoolean(data[5]);
-            user = new User(username, password, image, toStringArray(friends), toStringArray(blockedUsers),
-                    isPublic);
+            user = new User(username, password, image, toStringArray(friends), toStringArray(blockedUsers));
 
         }
         return user;
@@ -171,9 +174,5 @@ public class Client implements ClientInterface{
             messages.add(new Message(id, sender, receiver, content));
         }
         return messages;
-    }
-
-    public static void main(String[] args) {
-        Client client = new Client();
     }
 }

@@ -1,4 +1,5 @@
 import java.util.Arrays;
+import java.util.Base64;
 
 /**
  * This is our user class this makes our User object contain the necessary data that can be derived from data files
@@ -15,24 +16,23 @@ public class User {
     private String password;
     private String[] friends;
     private String[] blocked;
-    private boolean isPublic = true;
 
-    public User(String username, String password, String imageFile) {
+    public User(String username, String password, byte[] imageBytes) {
         this.username = username;
         this.password = password;
         this.friends = new String[0];
         this.blocked = new String[0];
-        this.image = imageFile;
+        encodeImage(imageBytes); //encodes image into string and sets variable
     }
 
-    public User(String username, String password, String imageFile, boolean isPublic) {
+    public User(String username, String password, String image) {
         this.username = username;
         this.password = password;
         this.friends = new String[0];
         this.blocked = new String[0];
-        this.image = imageFile;
-        this.isPublic = isPublic;
+        this.image = image; //already encoded image string
     }
+
 
     public User(String username, String password, String image, String[] friends, String[] blocked) {
         this.username = username;
@@ -42,13 +42,19 @@ public class User {
         this.blocked = blocked;
     }
 
-    public User(String username, String password, String image, String[] friends, String[] blocked, boolean isPublic) {
+    public User(String username, String password, byte[] imageBytes, String[] friends, String[] blocked) {
         this.username = username;
-        this.image = image;
+        encodeImage(imageBytes); //encodes image into string and sets variable
         this.password = password;
         this.friends = friends;
         this.blocked = blocked;
-        this.isPublic = isPublic;
+    }
+    public User(String username, String password,String[] friends, String[] blocked) {
+        this.username = username;
+        this.password = password;
+        this.friends = friends;
+        this.blocked = blocked;
+        this.image = null;
     }
 
     public User(String username, String password) {
@@ -59,19 +65,10 @@ public class User {
         this.image = null;
     }
 
-    public User(String username, String password, boolean isPublic) {
-        this.username = username;
-        this.password = password;
-        this.friends = new String[0];
-        this.blocked = new String[0];
-        this.image = null;
-        this.isPublic = isPublic;
-    }
-
     @Override
     public String toString() {
-        String s = "%s;%s;%s;%s;%s;%s";
-        return String.format(s, username, password, image, Arrays.toString(friends), Arrays.toString(blocked), isPublic);
+        String s = "%s;%s;%s;%s;%s";
+        return String.format(s, username, password, image, Arrays.toString(friends), Arrays.toString(blocked));
     }
 
     public String[] getBlocked() {
@@ -96,6 +93,10 @@ public class User {
 
     public void setImage(String image) {
         this.image = image;
+    }
+
+    public void setImage(byte[] photoBytes) {
+        encodeImage(photoBytes);
     }
 
     public String getPassword() {
@@ -149,14 +150,26 @@ public class User {
         }
 
         User user = (User) o;
-        return user.isPublic == this.isPublic && user.getUsername().equals(this.getUsername()) && user.getPassword().equals(this.getPassword());
+        return user.getUsername().equals(this.getUsername()) && user.getPassword().equals(this.getPassword());
     }
 
-    public boolean isPublic() {
-        return isPublic;
+
+    public void encodeImage(byte[] imageBytes) {
+        this.image = Base64.getEncoder().encodeToString(imageBytes);
     }
 
-    public void setPublic(boolean aPublic) {
-        isPublic = aPublic;
+    public byte[] decodeImage() { //to be used with GUI to display image with byte info
+        return image != null ? Base64.getDecoder().decode(image) : null;
+    }
+
+    public boolean isBlocked (String username){
+        if (blocked != null){
+            for (int i = 0; i < blocked.length; i++) {
+                if (blocked[i].equals(username)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }
