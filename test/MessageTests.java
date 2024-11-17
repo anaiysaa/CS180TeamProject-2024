@@ -64,14 +64,14 @@ class MessageTests {
     @Test
     void testToString() {
         System.out.println(message.toString());
-        String expected = "0;JSmith123;AliceJ;Hey! How are you doing?";
+        String expected = "0;JSmith123;AliceJ;Hey! How are you doing?;None";
         assertEquals(expected, message.toString(), "toString should match the expected format");
     }
 
     @Test
     void testNoPhotoCase() {
-        String expected = null;
-        assertEquals(expected, message.getPhoto(), "Photo should be null for message 1");
+        String expected = "None";
+        assertEquals(expected, message.getPhoto(), "Photo should be listed as none for message 1");
     }
 
     @Test

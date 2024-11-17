@@ -2,6 +2,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -23,39 +25,40 @@ public class DatabaseReaderTests {
     @BeforeEach
     void setUp() throws IOException {
         dbReader = new DatabaseReader(usersTestFile, messagesTestFile);
+        byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_profile_pic.jpg"));
+        String testProfilePic = dbReader.encodeData(testPhotoBytes);
 
         //test data setup
         //usernames
         //String username;String password;String image;String[] friends;String[] blocked
         //String username;String password
         try (PrintWriter writer = new PrintWriter(new FileWriter(usersTestFile))) {
-            writer.println("JSmith123;123456;/Images/image1.png;[AliceJ,CWhite99,DGreen456];" +
-                    "[BBrown321,FBlack22];false");
-            writer.println("JDoe456;password;true");
+            writer.println("JSmith123;123456;" + testProfilePic + ";[AliceJ,CWhite99,DGreen456];" +
+                    "[BBrown321,FBlack22]");
+            writer.println("JDoe456;password");
             writer.flush();
         }
 
         //messages
         //int id;int sender;int reciever;String message
         try (PrintWriter writer = new PrintWriter(new FileWriter(messagesTestFile))) {
-            writer.println("1;JSmith123;JDoe456;Hello!");
-            writer.println("2;JDoe456;JSmith123;Hey there!");
+            writer.println("1;JSmith123;JDoe456;Hello!;None;");
+            writer.println("2;JDoe456;JSmith123;Hey there!;None;");
         }
     }
 
     @Test
     void testConstructorDefaults() {
         DatabaseReader defaultDbReader = new DatabaseReader(null, null);
-        assertEquals("Database/Files/users.txt", defaultDbReader.getUsersDatabasePath(),
-                "Default users path should be 'Database/Files/users.txt'");
-        assertEquals("Database/Files/messages.txt", defaultDbReader.getMessageDatabasePath(),
-                "Default messages path should be 'Database/Files/messages.txt'");
+        assertEquals("Files/users.txt", defaultDbReader.getUsersDatabasePath(),
+                "Default users path should be 'Files/users.txt'");
+        assertEquals("Files/messages.txt", defaultDbReader.getMessageDatabasePath(),
+                "Default messages path should be 'Files/messages.txt'");
     }
 
     @Test
     void testReadUsers() {
         ArrayList<User> users = dbReader.readUsers();
-        System.out.println(users.toString());
 
         assertNotNull(users, "Users list should not be null");
         assertEquals(2, users.size(), "Users list should contain 2 users");
@@ -81,10 +84,12 @@ public class DatabaseReaderTests {
 
         try (BufferedReader reader = new BufferedReader(new FileReader(usersTestFile))) {
             String line = reader.readLine();
-            assertEquals("JSmith123;123456;/Images/image1.png;[AliceJ, CWhite99, DGreen456];" +
-                    "[BBrown321, FBlack22];false", line, "Written user data should match the expected format");
+            byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_profile_pic.jpg"));
+            String testProfilePic = dbReader.encodeData(testPhotoBytes);
+            assertEquals("JSmith123;123456;" + testProfilePic + ";[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22]", line, "Written user data should match the expected format");
+
             line = reader.readLine();
-            assertEquals("JDoe456;password;null;[];[];true", line,
+            assertEquals("JDoe456;password;None;[];[]", line,
                     "Written user data should match the expected format");
             //output when only username and password is made^
         }
@@ -111,11 +116,12 @@ public class DatabaseReaderTests {
         dbReader.readMessages();
         dbReader.writeMessages();
 
+
         try (BufferedReader reader = new BufferedReader(new FileReader(messagesTestFile))) {
             String line = reader.readLine();
-            assertEquals("1;JSmith123;JDoe456;Hello!", line, "Written message data should match the expected format");
+            assertEquals("1;JSmith123;JDoe456;Hello!;None", line, "Written message data should match the expected format");
             line = reader.readLine();
-            assertEquals("2;JDoe456;JSmith123;Hey there!", line, "Written message data should match the expected format");
+            assertEquals("2;JDoe456;JSmith123;Hey there!;None", line, "Written message data should match the expected format");
         }
     }
 
@@ -123,26 +129,26 @@ public class DatabaseReaderTests {
     void testAddUser() throws IOException {
         dbReader.readUsers();
         dbReader.addUser("AnaJones", "32918");
-        dbReader.addUser("Christina", "randomPassword", "testerImageFile");
-        dbReader.addUser("Gojo", "1800Test", "ImageFilePath",
-                new String[]{"Christina", "AnaJones"}, new String[]{"Geto"});
+        dbReader.addUser("Christina", "randomPassword");
+        dbReader.addUser("Gojo", "1800Test", "None", new String[]{"Christina", "AnaJones"}, new String[]{"Geto"});
         dbReader.writeUsers();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(usersTestFile))) {
             String line = reader.readLine();
-            assertEquals("JSmith123;123456;/Images/image1.png;[AliceJ, CWhite99, DGreen456];" +
-                    "[BBrown321, FBlack22];false", line, "Written user data should match the expected format");
+            byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_profile_pic.jpg"));
+            String testProfilePic = dbReader.encodeData(testPhotoBytes);
+            assertEquals("JSmith123;123456;" + testProfilePic + ";[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22]", line, "Written user data should match the expected format");
             line = reader.readLine();
-            assertEquals("JDoe456;password;null;[];[];true", line,
+            assertEquals("JDoe456;password;None;[];[]", line,
                     "Written user data should match the expected format");
             line = reader.readLine();
-            assertEquals("AnaJones;32918;null;[];[];true", line,
+            assertEquals("AnaJones;32918;None;[];[]", line,
                     "Written user data should match the expected format");
             line = reader.readLine();
-            assertEquals("Christina;randomPassword;null;[];[];true", line,
+            assertEquals("Christina;randomPassword;None;[];[]", line,
                     "Written user data should match the expected format");
             line = reader.readLine();
-            assertEquals("Gojo;1800Test;ImageFilePath;[Christina, AnaJones];[Geto];false", line,
+            assertEquals("Gojo;1800Test;None;[Christina, AnaJones];[Geto]", line,
                     "Written user data should match the expected format");
 
         }
@@ -155,26 +161,29 @@ public class DatabaseReaderTests {
         dbReader.writeMessages();
         dbReader.addMessage("JDoe456", "JSmith123", "wyd?");
         dbReader.addMessage("JSmith123", "JDoe456", "working on my cs180 homework rn :/");
-        dbReader.addMessage("JDoe456", "JSmith123", "its due in like 30 min...");
+        dbReader.addMessage("JDoe456", "JSmith123", "its due in like 30 min...", "None");
         dbReader.addMessage("JSmith123", "JDoe456", "I know...");
+        byte[] testPhotoMessageBytes = Files.readAllBytes(Paths.get("Files/sample_message_pic.jpg"));
+        String testPhotoMessage = dbReader.encodeData(testPhotoMessageBytes);
+        dbReader.addMessage("JSmith123", "AliceJ", "I love dogs!;", testPhotoMessageBytes);
         try (BufferedReader reader = new BufferedReader(new FileReader(messagesTestFile))) {
             String line = reader.readLine();
-            assertEquals("1;JSmith123;JDoe456;Hello!", line,
+            assertEquals("1;JSmith123;JDoe456;Hello!;None", line,
                     "Written message data should match the expected format");
             line = reader.readLine();
-            assertEquals("2;JDoe456;JSmith123;Hey there!", line,
+            assertEquals("2;JDoe456;JSmith123;Hey there!;None", line,
                     "Written message data should match the expected format");
             line = reader.readLine();
-            assertEquals("3;JDoe456;JSmith123;wyd?", line,
+            assertEquals("3;JDoe456;JSmith123;wyd?;None", line,
                     "Written message data should match the expected format");
             line = reader.readLine();
-            assertEquals("4;JSmith123;JDoe456;working on my cs180 homework rn :/", line,
+            assertEquals("4;JSmith123;JDoe456;working on my cs180 homework rn :/;None", line,
                     "Written message data should match the expected format");
             line = reader.readLine();
-            assertEquals("5;JDoe456;JSmith123;its due in like 30 min...", line,
+            assertEquals("5;JDoe456;JSmith123;its due in like 30 min...;None", line,
                     "Written message data should match the expected format");
             line = reader.readLine();
-            assertEquals("6;JSmith123;JDoe456;I know...", line,
+            assertEquals("6;JSmith123;JDoe456;I know...;None", line,
                     "Written message data should match the expected format");
         }
     }
@@ -212,4 +221,22 @@ public class DatabaseReaderTests {
         test.testDeleteMessages();
     }
 
+    void testEncodeDecodePhoto() {
+
+        try {
+            byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_message_pic.jpg"));
+            String encoded = dbReader.encodeData(testPhotoBytes);
+            byte[] decoded = dbReader.decodePhoto(encoded);
+            assertEquals(decoded, testPhotoBytes, "photo bytes should be equal to the original photo");
+
+            byte[] photoBytes = Files.readAllBytes(Paths.get("Files/sample_message_pic.jpg"));
+            String encodedPhoto = dbReader.encodeData(photoBytes);
+            assertNotNull(encoded, "Encoded photo should not be null");
+            byte[] decodedPhoto = dbReader.decodePhoto(encodedPhoto);
+            assertNotNull(decoded, "Decoded bytes should not be null");
+
+        } catch (IOException e) {
+            System.out.println("test photo not found");
+        }
+    }
 }

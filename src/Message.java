@@ -21,7 +21,7 @@ public class Message {
         this.sender = sender;
         this.receiver = receiver;
         this.message = message;
-        this.photo = null; //message has no photo
+        this.photo = "None"; //message has no photo
     }
 
     public Message(int id, String sender, String receiver, String message, byte[] photoBytes) {
@@ -38,7 +38,11 @@ public class Message {
         this.sender = sender;
         this.receiver = receiver;
         this.message = message;
-        this.photo = photo;
+        if (photo == null){
+            this.photo = "None";
+        } else {
+            this.photo = photo;
+        }
 
     }
 
@@ -46,7 +50,7 @@ public class Message {
         this.sender = sender;
         this.receiver = receiver;
         this.message = message;
-        this.photo = null;
+        this.photo = "None";
     }
 
     public Message(String sender, String receiver, String message, byte[] photoBytes) {
@@ -60,7 +64,11 @@ public class Message {
         this.sender = sender;
         this.receiver = receiver;
         this.message = message;
-        this.photo = photo;
+        if (photo == null){
+            this.photo = "None";
+        } else {
+            this.photo = photo;
+        }
 
     }
 
@@ -76,7 +84,10 @@ public class Message {
     @Override
     public String toString() {
         String s = "%d;%s;%s;%s;%s";
-        return String.format(s, id, sender, receiver, message, photo != null ? photo : "None");
+        if (photo == null){
+            this.photo = "None";
+        }
+        return String.format(s, id, sender, receiver, message, photo);
     }
 
     public int getId() {

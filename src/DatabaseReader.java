@@ -104,6 +104,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
     @Override
     public synchronized ArrayList<Message> readMessages() {
+        readUsers();
         messages = new ArrayList<>();
 
         try (BufferedReader bf = new BufferedReader(new FileReader(this.messageDatabasePath))) {
