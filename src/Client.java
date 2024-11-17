@@ -24,8 +24,8 @@ public class Client implements ClientInterface {
             socket = new Socket("localhost", SERVER_PORT);
             dis = new DataInputStream(socket.getInputStream());
             dos = new DataOutputStream(socket.getOutputStream());
-            oos = new ObjectOutputStream(dos);
-            ois = new ObjectInputStream(dis);
+            oos = new ObjectOutputStream(socket.getOutputStream());
+            ois = new ObjectInputStream(socket.getInputStream());
 
         } catch (IOException e) {
 
@@ -79,7 +79,9 @@ public class Client implements ClientInterface {
         }
     }
 
-    public byte[] getPhoto() throws IOException , ClassNotFoundException {
+    public byte[] getPhoto() throws IOException, ClassNotFoundException {
+        dos.writeUTF("getImage");
+        dos.flush();
         return (byte[]) ois.readObject();
     }
 
