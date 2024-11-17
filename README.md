@@ -21,7 +21,7 @@ The client allows a user to connect and send information to the server. All comm
 and will be implemented in the GUI phase, where a method will be called based on the button pressed. Currently
 only an exit method using scanner has been implemented as an example of how methods will be called but with the GUI.
 Possible commands include:
-- registration
+- registration (only unique usernames are allowed)
 - login
 - getMessages (to be used when client opens a chat log to display messages)
 - sendMessage
@@ -39,10 +39,11 @@ Add user and add message methods have been implemented to allow new user registr
 new messages are sent.
 A delete message method has also been implemented to take in a message ID and find a matching message to delete it.
 Message Ids are tracked using a static atomic integer allowing a new ID for each message ever sent. Several overloaded
-add
-methods have been implemented to account for different possible inputs. It also has a connected test file. New support
-for photo
-messaging has been implemented into this method using encode and decode photo methods.
+add methods have been implemented to account for different possible inputs. It also has a connected test file. New support
+for photo messaging has been implemented into this method using encode and decode photo methods.
+The readMessages method has also been updated based on phase 1 grading to not read messages if the reciver
+has blocked the sender. The method does not check if the reciever and sender are friends, instead that will be checked in the GUI 
+and display messages differently, but still read the message even if they are not friends (similar to instagram).
 
 Message:
 The message class creates a message object which contains a unique message ID, a reader, a sender, a message, and potentially
@@ -64,8 +65,7 @@ DatabaseReaderTests:
 Tests the constructor to ensure that the DatabaseReader is made correctly and then runs tests on every method to ensure
 the correct
 output is being returned. If not messages are made for corresponding issues in the output. The file relates to the
-DatabaseReader file as
-it is the test for it.
+DatabaseReader file as it is the test for it.
 
 MessageTests:
 Tests the constructor, the getter and setter methods and the output to ensure every part of this class is being handled
