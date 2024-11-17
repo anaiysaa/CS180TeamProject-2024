@@ -75,6 +75,7 @@ public class Client implements ClientInterface {
             dos.writeBoolean(true);
             oos.writeObject(image);
             dos.flush();
+            oos.flush();
             return dis.readBoolean();
         } catch (IOException e) {
             return false;
