@@ -192,6 +192,12 @@ public class DatabaseReaderTests {
             line = reader.readLine();
             assertEquals("6;JSmith123;JDoe456;I know...;None", line,
                     "Written message data should match the expected format");
+
+            String photoOutput = dbReader.encodeData(testPhotoMessageBytes);
+            line = reader.readLine();
+            assertEquals("7;JSmith123;AliceJ;I love dogs!;" + photoOutput, line,
+                    "Written message data should match the expected format");
+
         }
     }
 

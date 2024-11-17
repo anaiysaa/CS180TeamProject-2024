@@ -12,11 +12,24 @@ Shay Manor - Submitted Vocareum workspace
 ## Project Description
 
 Server:
-The client class represents a new connection to the server. Anytime a device connects to the server it is initiated.
-with a socket. Any time a device connects to the server it is then added to client.java and is processed. The client
-class uses the
-DatabaseReader class to initialize a database that runs methods to add users and send/delete messages. It also has its
-own test file.
+The server implements runnable so everytime a new client connects they are sent on their own thread to access the
+database. Server uses a singular static database object to run one database that all client threads connect to. 
+Based on commands sent from client, it searches, updates, and sends information back from database.
+
+Client: 
+The client allows a user to connect and send information to the server. All commands have been coded as methods
+and will be implemented in the GUI phase, where a method will be called based on the button pressed. Currently
+only an exit method using scanner has been implemented as an example of how methods will be called but with the GUI.
+Possible commands include:
+- registration
+- login
+- getMessages (to be used when client opens a chat log to display messages)
+- sendMessage
+- deleteMessage
+- SearchUser (to be used to pull up chat log)
+- getUser
+- setProfilePicture
+- and other helper methods
 
 DatabaseReader:
 The databaseReader has many methods in order to store and output txt files and arraylists using the Message and User
@@ -32,21 +45,20 @@ for photo
 messaging has been implemented into this method using encode and decode photo methods.
 
 Message:
-The message class creates a message object which contains a unique message ID, a reader, a sender, and a message. The
-unique ID is based on the
-database reader's static atomic integer that updates everytime a new message is sent. A toString method is present
+The message class creates a message object which contains a unique message ID, a reader, a sender, a message, and potentially
+a photo. The unique ID is based on the database reader's static atomic integer that updates everytime a new message is sent. A toString method is present
 in order to correctly print information contained in the message. Class relation includes the databaseReader (previously
-explained)
-and its test file. This method has been updated to include getter and setter methods for photo data and encode and
-decode methods
+explained) and its test file. This method has been updated to include getter and setter methods for photo data and encode and
+decode methods. When a message encodes data, it can be passed in as either an encoded string
+of a byte[] array that is then encoded. If a messege doesn't have a photo it stores a string "None", that will
+be used to ignore photo display in the GUI.
 
 User:
-Makes a user object with an profile picture image, a username, a password, a friends list, and a blocked list. Similar
-to the message class
-this class has a toString for outputs and constructors for object creation. Relations included its test case and the
-databaseReader.
-Has been updated with previously mentioned photo support methods and a IsBlocked boolean method which gets whether a
-user is blocked.
+Makes a user object with a profile picture image, a username, a password, a friends list, and a blocked list. Similar
+to the message class this class has a toString for outputs and constructors for object creation. Relations included its test case and the
+databaseReader. It has been updated with previously mentioned photo encoding/decoding support methods which store user profile
+pictures or "None"/null if a user has no selected profile picture. If there is no selected profile picture, in the GUI phase
+it will display a default picture.
 
 DatabaseReaderTests:
 Tests the constructor to ensure that the DatabaseReader is made correctly and then runs tests on every method to ensure
@@ -64,6 +76,10 @@ UserTests:
 Tests the constructor, the getter and setter methods, add blocked user method, add friend method, and each output to
 ensure every part of this class is being handled as expected.
 If any part of these tests fail a respected message is displayed.
+
+ClientTests:
+Tests Client connection to server as well as basic commands and how they would work when
+information is sent to server.
 
 Interfaces:
 All classes have a connected interface that established expected fields and methods

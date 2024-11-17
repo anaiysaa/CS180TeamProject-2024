@@ -1,6 +1,8 @@
 import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
+import java.util.Base64;
+import java.util.Scanner;
 
 /**
  * An interface for our Message class
@@ -32,8 +34,25 @@ public class Client implements ClientInterface {
 
     public static void main(String[] args) {
         Client client = new Client();
+        boolean running = true;
+        System.out.println("Connected to server");
+        while (running) {
+            Scanner scanner = new Scanner(System.in);
+            System.out.println("Select Command");
+            System.out.println("1. Exit");
+            int command = scanner.nextInt();
 
-        //implementation of methods below (to send/get info with server) to be done with GUI
+            if (command == 1) {
+                boolean output = client.exit();
+                if (output) {
+                    System.out.println("Exiting...");
+                    running = false;
+                } else {
+                    System.out.println("Failed to exit");
+                }
+            }
+            //implementation of methods below (to send/get info with server) to be done with GUI
+        }
     }
 
 
@@ -58,6 +77,18 @@ public class Client implements ClientInterface {
             dos.flush();
             return dis.readBoolean();
         } catch (IOException e) {
+            return false;
+        }
+    }
+
+    public boolean setProfilePicture(byte[] image){
+        try {
+            dos.writeUTF("setProfilePicture");
+            dos.writeInt(image.length);
+            dos.write(image);
+            dos.flush();
+            return dis.readBoolean();
+        } catch (IOException e){
             return false;
         }
     }
@@ -196,5 +227,13 @@ public class Client implements ClientInterface {
             messages.add(new Message(sender, receiver, content, photo));
         }
         return messages;
+    }
+
+    public String encodeData(byte[] photoBytes) {
+        return Base64.getEncoder().encodeToString(photoBytes);
+    }
+
+    public byte[] decodePhoto(String photo) {
+        return photo != null ? Base64.getDecoder().decode(photo) : null;
     }
 }

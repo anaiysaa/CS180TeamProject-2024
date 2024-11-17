@@ -2,6 +2,8 @@ import org.junit.jupiter.api.*;
 
 import java.io.*;
 import java.net.Socket;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 
 import static java.lang.Thread.sleep;
@@ -133,6 +135,18 @@ public class ClientTests {
         messages = DB_READER.readMessages();
         assertNotEquals(messages.get(0), m);
     }
+
+    @Test
+    @Order(5)
+    void testSetProfilePicture() throws IOException {
+        c.login("JohnDoe", "123456");
+        byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_profile_pic.jpg"));
+        c.setProfilePicture(testPhotoBytes);
+        User user = c.getUser();
+        byte[] profilePhoto = c.decodePhoto(user.getImage());
+        Files.write(Paths.get("output.jpg"), profilePhoto);
+    }
+
 
     private void createTestUser(String username, String password) {
         ArrayList<User> users = DB_READER.readUsers();
