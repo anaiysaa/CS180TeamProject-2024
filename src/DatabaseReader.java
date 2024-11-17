@@ -161,11 +161,11 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return true;
     }
 
-    public synchronized boolean addUser(ArrayList<User> users) {
+    public synchronized boolean addUser(ArrayList<User> newUsers) {
         if (this.users == null) {
             this.users = new ArrayList<>();
         }
-        this.users.addAll(users);
+        this.users.addAll(newUsers);
         writeUsers();
         return true;
     }
@@ -233,8 +233,8 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return true;
     }
 
-    public synchronized boolean deleteMessage(int messageId) {
-        messages.removeIf(message -> message.getId() == messageId);
+    public synchronized boolean deleteMessage(int newMessageId) {
+        messages.removeIf(message -> message.getId() == newMessageId);
         writeMessages();
         return true;
     }

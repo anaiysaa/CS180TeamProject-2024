@@ -86,7 +86,9 @@ public class DatabaseReaderTests {
             String line = reader.readLine();
             byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_profile_pic.jpg"));
             String testProfilePic = dbReader.encodeData(testPhotoBytes);
-            assertEquals("JSmith123;123456;" + testProfilePic + ";[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22]", line, "Written user data should match the expected format");
+            assertEquals("JSmith123;123456;" + testProfilePic +
+                            ";[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22]", line,
+                    "Written user data should match the expected format");
 
             line = reader.readLine();
             assertEquals("JDoe456;password;None;[];[]", line,
@@ -119,9 +121,11 @@ public class DatabaseReaderTests {
 
         try (BufferedReader reader = new BufferedReader(new FileReader(messagesTestFile))) {
             String line = reader.readLine();
-            assertEquals("1;JSmith123;JDoe456;Hello!;None", line, "Written message data should match the expected format");
+            assertEquals("1;JSmith123;JDoe456;Hello!;None", line,
+                    "Written message data should match the expected format");
             line = reader.readLine();
-            assertEquals("2;JDoe456;JSmith123;Hey there!;None", line, "Written message data should match the expected format");
+            assertEquals("2;JDoe456;JSmith123;Hey there!;None", line,
+                    "Written message data should match the expected format");
         }
     }
 
@@ -130,14 +134,17 @@ public class DatabaseReaderTests {
         dbReader.readUsers();
         dbReader.addUser("AnaJones", "32918");
         dbReader.addUser("Christina", "randomPassword");
-        dbReader.addUser("Gojo", "1800Test", "None", new String[]{"Christina", "AnaJones"}, new String[]{"Geto"});
+        dbReader.addUser("Gojo", "1800Test", "None", new String[]{"Christina", "AnaJones"},
+                new String[]{"Geto"});
         dbReader.writeUsers();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(usersTestFile))) {
             String line = reader.readLine();
             byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_profile_pic.jpg"));
             String testProfilePic = dbReader.encodeData(testPhotoBytes);
-            assertEquals("JSmith123;123456;" + testProfilePic + ";[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22]", line, "Written user data should match the expected format");
+            assertEquals("JSmith123;123456;" + testProfilePic +
+                            ";[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22]", line,
+                    "Written user data should match the expected format");
             line = reader.readLine();
             assertEquals("JDoe456;password;None;[];[]", line,
                     "Written user data should match the expected format");

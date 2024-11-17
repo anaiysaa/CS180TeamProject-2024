@@ -38,7 +38,7 @@ public class Message implements MessageInterface {
         this.sender = sender;
         this.receiver = receiver;
         this.message = message;
-        if (photo == null){
+        if (photo == null) {
             this.photo = "None";
         } else {
             this.photo = photo;
@@ -64,7 +64,7 @@ public class Message implements MessageInterface {
         this.sender = sender;
         this.receiver = receiver;
         this.message = message;
-        if (photo == null){
+        if (photo == null) {
             this.photo = "None";
         } else {
             this.photo = photo;
@@ -84,7 +84,7 @@ public class Message implements MessageInterface {
     @Override
     public String toString() {
         String s = "%d;%s;%s;%s;%s";
-        if (photo == null){
+        if (photo == null) {
             this.photo = "None";
         }
         return String.format(s, id, sender, receiver, message, photo);
