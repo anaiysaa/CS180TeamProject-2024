@@ -53,6 +53,7 @@ public class UserTests {
                 "Username should be updated to 'UpdatedUsername'");
         assertArrayEquals(new String[]{"JDoe456", "GKing111"}, user.getFriends(),
                 "Friends should be updated to ['JDoe456', 'GKing111']");
+        System.out.println(Arrays.toString(user.getBlocked()));
         assertArrayEquals(new String[]{"AliceJ"}, user.getBlocked(),
                 "Blocked users should be updated to ['AliceJ']");
     }

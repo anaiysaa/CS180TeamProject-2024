@@ -30,7 +30,7 @@ public class User implements UserInterface {
         this.password = password;
         this.friends = new String[0];
         this.blocked = new String[0];
-        if (image.equals("None")){
+        if (image.equals("None")) {
             this.image = null;
         } else {
             this.image = image;
@@ -41,7 +41,7 @@ public class User implements UserInterface {
     public User(String username, String password, String image, String[] friends, String[] blocked) {
         this.username = username;
         this.image = image;
-        if (image.equals("None")){
+        if (image.equals("None")) {
             this.image = null;
         } else {
             this.image = image;
@@ -79,7 +79,7 @@ public class User implements UserInterface {
     public String toString() {
         String s = "%s;%s;%s;%s;%s";
         String imageOut;
-        if (image == null){
+        if (image == null) {
             imageOut = "None";
         } else {
             imageOut = image;
@@ -91,8 +91,8 @@ public class User implements UserInterface {
         return blocked;
     }
 
-    public void setBlocked(String[] blocked) {
-        this.blocked = blocked;
+    public void setBlocked(String[] newBlocked) {
+        this.blocked = newBlocked;
     }
 
     public String[] getFriends() {
@@ -104,15 +104,15 @@ public class User implements UserInterface {
     }
 
     public String getImage() {
-        if (image == null){
+        if (image == null) {
             this.image = "None";
         }
         return image;
 
     }
 
-    public void setImage(String image) {
-        this.image = image;
+    public void setImage(String newImage) {
+        this.image = newImage;
     }
 
     public void setImage(byte[] photoBytes) {
@@ -123,20 +123,20 @@ public class User implements UserInterface {
         return password;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setPassword(String newPassword) {
+        this.password = newPassword;
     }
 
     public String getUsername() {
         return username;
     }
 
-    public void setUsername(String username) {
-        this.username = username;
+    public void setUsername(String newUsername) {
+        this.username = newUsername;
     }
 
-    public void blockUser(String username) {
-        if (username == null || username.isEmpty()) {
+    public void blockUser(String newUsername) {
+        if (newUsername == null || newUsername.isEmpty()) {
             return;
         }
         int n = this.getBlocked().length + 1;
@@ -145,29 +145,30 @@ public class User implements UserInterface {
         for (int i = 0; i < blocked.length; i++) {
             newBlocked[i] = " " + blocked[i];
         }
-        newBlocked[n - 1] = " " + username;
+        newBlocked[n - 1] = " " + newUsername;
         this.blocked = newBlocked;
     }
 
-    public void addFriend(String username) {
+    public void addFriend(String friendName) {
         String[] newFriends = new String[this.friends.length + 1];
         System.arraycopy(this.friends, 0, newFriends, 0, this.friends.length);
-        newFriends[this.friends.length] = username;
+        newFriends[this.friends.length] = friendName;
         this.friends = newFriends;
     }
 
-    public void addBlocked(String username) {
+    public void addBlocked(String blockedName) {
         String[] newBlocked = new String[this.blocked.length + 1];
         System.arraycopy(this.blocked, 0, newBlocked, 0, this.blocked.length);
-        newBlocked[this.blocked.length] = username;
+        newBlocked[this.blocked.length] = blockedName;
         this.blocked = newBlocked;
     }
 
 
     public boolean equals(Object o) {
-        if (!(o instanceof User user)) {
+        if (!(o instanceof User)) {
             return false;
         }
+        User user = (User) o;
 
         return user.getUsername().equals(this.getUsername()) && user.getPassword().equals(this.getPassword());
     }
@@ -181,10 +182,10 @@ public class User implements UserInterface {
         return image != null ? Base64.getDecoder().decode(image) : null;
     }
 
-    public boolean isBlocked(String username) {
+    public boolean isBlocked(String blockedUsername) {
         if (blocked != null) {
             for (String s : blocked) {
-                if (s.equals(username)) {
+                if (s.equals(blockedUsername)) {
                     return true;
                 }
             }

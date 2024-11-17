@@ -32,9 +32,9 @@ public interface UserInterface {
 
     void blockUser(String username);
 
-    void addFriend(String Username);
+    void addFriend(String username);
 
-    void addBlocked(String Username);
+    void addBlocked(String username);
 
     boolean equals(Object o);
 

@@ -24,7 +24,7 @@ public class ClientTests {
     private static Thread serverThread;
     private static final int SERVER_PORT = 9999;
     private final Client c = new Client();
-    private static final DatabaseReader dbReader = new DatabaseReader(null, null);
+    private static final DatabaseReader DB_READER = new DatabaseReader(null, null);
 
     @BeforeAll
     static void startServer() {
@@ -83,7 +83,7 @@ public class ClientTests {
         System.out.println("Sent message");
 
         ArrayList<Message> messages = c.getMessages()[0];
-        assertEquals(m, messages.getFirst());
+        assertEquals(m, messages.get(0));
     }
 
     @Test
@@ -112,7 +112,7 @@ public class ClientTests {
             throw new RuntimeException(e);
         }
 
-        ArrayList<Message> messages = dbReader.readMessages();
+        ArrayList<Message> messages = DB_READER.readMessages();
         System.out.println(messages.toString());
         Message exMessage = new Message("sender", "receiver",
                 "Hello, this is a test message.", "None");
@@ -124,12 +124,12 @@ public class ClientTests {
     @Test
     @Order(5)
     void testDeleteMessage() {
-        dbReader.readUsers();
+        DB_READER.readUsers();
 
         Message m = new Message("JohnDoe", "Jimmy", "Hello World");
-        dbReader.addMessage(m);
+        DB_READER.addMessage(m);
 
-        ArrayList<Message> messages = dbReader.readMessages();
+        ArrayList<Message> messages = DB_READER.readMessages();
         System.out.println(messages);
         assertTrue(messages.contains(m), "Message should be equal");
 
@@ -144,19 +144,19 @@ public class ClientTests {
             throw new RuntimeException(e);
         }
 
-        messages = dbReader.readMessages();
-        assertNotEquals(messages.getFirst(), m);
+        messages = DB_READER.readMessages();
+        assertNotEquals(messages.get(0), m);
     }
 
     private void createTestUser(String username, String password) {
-        ArrayList<User> users = dbReader.readUsers();
+        ArrayList<User> users = DB_READER.readUsers();
         if (users == null) {
             users = new ArrayList<>();
         }
         User newUser = new User(username, password);
         if (!users.contains(newUser)) {
             users.add(newUser);
-            dbReader.writeUsers(users);
+            DB_READER.writeUsers(users);
         }
     }
 }

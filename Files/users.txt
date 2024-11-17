@@ -1,2 +1,10 @@
-JSmith123;123456;Files/sample_profile_pic.jpg;[AliceJ,CWhite99,DGreen456];[BBrown321,FBlack22];
-JDoe456;password
+JohnDoe;123456;None;[];[]
+sender;password;None;[];[]
+JohnDoe;123456;None;[];[]
+sender;password;None;[];[]
+receiver;password;None;[];[]
+JohnDoe;123456;None;[];[]
+sender;password;None;[];[]
+JohnDoe;123456;None;[];[]
+sender;password;None;[];[]
+receiver;password;None;[];[]
