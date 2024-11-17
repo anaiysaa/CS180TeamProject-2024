@@ -113,9 +113,11 @@ public class DatabaseReaderTests {
 
         try (BufferedReader reader = new BufferedReader(new FileReader(messagesTestFile))) {
             String line = reader.readLine();
-            assertEquals("1;JSmith123;JDoe456;Hello!", line, "Written message data should match the expected format");
+            assertEquals("1;JSmith123;JDoe456;Hello!", line,
+                    "Written message data should match the expected format");
             line = reader.readLine();
-            assertEquals("2;JDoe456;JSmith123;Hey there!", line, "Written message data should match the expected format");
+            assertEquals("2;JDoe456;JSmith123;Hey there!", line,
+                    "Written message data should match the expected format");
         }
     }
 

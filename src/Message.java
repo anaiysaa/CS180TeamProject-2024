@@ -9,7 +9,7 @@ import java.util.Base64;
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
  * @version November 3 2024
  */
-public class Message {
+public class Message implements MessageInterface {
     private int id;
     private String sender; // UserID of sender
     private String receiver; // UserID of receiver

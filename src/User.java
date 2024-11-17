@@ -10,7 +10,7 @@ import java.util.Base64;
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
  * @version November 3 2024
  */
-public class User {
+public class User implements UserInterface {
     private String image;
     private String username;
     private String password;

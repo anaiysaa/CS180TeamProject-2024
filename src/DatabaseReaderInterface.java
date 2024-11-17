@@ -34,4 +34,14 @@ public interface DatabaseReaderInterface {
     String getMessageDatabasePath();
 
     ArrayList<User> getUsers();
+
+    String[] toStringArray(String data);
+
+    boolean addMessage(String sender, String receiver, String message, byte[] photoBytes);
+
+    boolean addMessage(String sender, String receiver, String message, String photo);
+
+    String encodeData(byte[] photoBytes);
+
+    public byte[] decodePhoto(String photo);
 }
