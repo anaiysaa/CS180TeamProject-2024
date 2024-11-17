@@ -14,8 +14,8 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @version November 3 2024
  */
 public class DatabaseReader implements DatabaseReaderInterface {
-    private String usersDatabasePath;
-    private String messageDatabasePath;
+    private final String usersDatabasePath;
+    private final String messageDatabasePath;
     private ArrayList<Message> messages;
     private ArrayList<User> users;
     private AtomicInteger messageId;
@@ -64,7 +64,6 @@ public class DatabaseReader implements DatabaseReaderInterface {
                 users.add(user);
             }
         } catch (Exception e) {
-            e.printStackTrace();
             return null;
         }
         return users;
@@ -121,9 +120,9 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
                 //checks if message sender is blocked by receiver
                 User receiverUser = null;
-                for (int i = 0; i < users.size(); i++) {
-                    if (users.get(i).getUsername().equals(sender)) {
-                        receiverUser = users.get(i);
+                for (User user : users) {
+                    if (user.getUsername().equals(sender)) {
+                        receiverUser = user;
                     }
                 }
 
@@ -134,7 +133,6 @@ public class DatabaseReader implements DatabaseReaderInterface {
             }
 
         } catch (IOException e) {
-            e.printStackTrace();
             return null;
         }
         return messages;
@@ -144,7 +142,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         try (PrintWriter pw = new PrintWriter(new FileOutputStream(this.messageDatabasePath))) {
             for (Message message : messages) {
                 String messageString = message.getId() + ";" + message.getSender() + ";"
-                        + message.getReceiver() + ";" + message.getMessage() + ";"  + message.getPhoto();
+                        + message.getReceiver() + ";" + message.getMessage() + ";" + message.getPhoto();
                 pw.println(messageString);
                 pw.flush();
             }
@@ -173,11 +171,17 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
     public synchronized boolean addUser(String username, String password, String image, String[] friends,
                                         String[] blocked) {
-        return addUser(username, password, image, friends, blocked);
+        User newUser = new User(username, password, image, friends, blocked);
+        if (users == null) {
+            users = new ArrayList<>();
+        }
+        users.add(newUser);
+        writeUsers();
+        return true;
     }
 
     public synchronized boolean addUser(String username, String password, String image) {
-        return addUser(username, password, image);
+        return addUser(username, password, image, new String[0], new String[0]);
     }
 
     public synchronized boolean addUser(String username, String password) {
@@ -185,7 +189,6 @@ public class DatabaseReader implements DatabaseReaderInterface {
         if (users == null) {
             users = new ArrayList<>();
         }
-        System.out.println("Update2");
         users.add(newUser);
         writeUsers();
         return true;
@@ -222,11 +225,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
     }
 
     public synchronized boolean deleteMessage(int messageId) {
-        for (Message message : messages) {
-            if (message.getId() == messageId) {
-                messages.remove(message);
-            }
-        }
+        messages.removeIf(message -> message.getId() == messageId);
         writeMessages();
         return true;
     }
@@ -249,7 +248,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
     }
 
     //photo encoding decoding helper methods
-    public String encodeData(byte[] photoBytes){
+    public String encodeData(byte[] photoBytes) {
         return Base64.getEncoder().encodeToString(photoBytes);
     }
 

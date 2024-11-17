@@ -7,9 +7,9 @@
  * @version November 3 2024
  */
 public interface MessageInterface {
-    public boolean equals(Object o);
+    boolean equals(Object o);
 
-    public String toString();
+    String toString();
 
     int getId();
 
@@ -26,7 +26,4 @@ public interface MessageInterface {
     String getSender();
 
     void setSender(String sender);
-
-
-
 }

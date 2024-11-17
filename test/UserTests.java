@@ -7,6 +7,7 @@ import java.nio.file.Paths;
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
+
 /**
  * User class test cases
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
@@ -20,15 +21,18 @@ public class UserTests {
 
     @BeforeEach
     void createUser() {
-        user = new User("JSmith123", "123456", new String[]{"AliceJ", "CWhite99", "DGreen456"}, new String[]{"BBrown321", "FBlack22"});
+        user = new User("JSmith123", "123456", new String[]{"AliceJ", "CWhite99", "DGreen456"},
+                new String[]{"BBrown321", "FBlack22"});
     }
 
     @Test
     void testUsernameConstructor() {
         assertEquals("JSmith123", user.getUsername(), "Username should be 'JSmith123'");
         assertEquals("123456", user.getPassword(), "Password should be '123456'");
-        assertArrayEquals(new String[]{"AliceJ", "CWhite99", "DGreen456"}, user.getFriends(), "Friends should match the provided array");
-        assertArrayEquals(new String[]{"BBrown321", "FBlack22"}, user.getBlocked(), "Blocked users should match the provided array");
+        assertArrayEquals(new String[]{"AliceJ", "CWhite99", "DGreen456"}, user.getFriends(),
+                "Friends should match the provided array");
+        assertArrayEquals(new String[]{"BBrown321", "FBlack22"}, user.getBlocked(),
+                "Blocked users should match the provided array");
     }
 
     @Test
@@ -45,9 +49,12 @@ public class UserTests {
         user.setFriends(new String[]{"JDoe456", "GKing111"});
         user.setBlocked(new String[]{"AliceJ"});
 
-        assertEquals("UpdatedUsername", user.getUsername(), "Username should be updated to 'UpdatedUsername'");
-        assertArrayEquals(new String[]{"JDoe456", "GKing111"}, user.getFriends(), "Friends should be updated to ['JDoe456', 'GKing111']");
-        assertArrayEquals(new String[]{"AliceJ"}, user.getBlocked(), "Blocked users should be updated to ['AliceJ']");
+        assertEquals("UpdatedUsername", user.getUsername(),
+                "Username should be updated to 'UpdatedUsername'");
+        assertArrayEquals(new String[]{"JDoe456", "GKing111"}, user.getFriends(),
+                "Friends should be updated to ['JDoe456', 'GKing111']");
+        assertArrayEquals(new String[]{"AliceJ"}, user.getBlocked(),
+                "Blocked users should be updated to ['AliceJ']");
     }
 
     @Test
@@ -55,6 +62,7 @@ public class UserTests {
         String expected = "JSmith123;123456;null;[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22]";
         assertEquals(expected, user.toString(), "toString should match the expected format");
     }
+
     @Test
     void testsAddFriends() {
         user.addFriend("BillyBob444");
@@ -82,8 +90,7 @@ public class UserTests {
             assertNotNull(user.getImage(), "Encoded photo should not be null");
 
             byte[] decodedBytes = user.decodeImage();
-            boolean areEqual = Arrays.equals(testPhotoBytes, decodedBytes);
-            assertEquals(areEqual, true, "decoded byte values should match original picture");
+            assertArrayEquals(testPhotoBytes, decodedBytes, "decoded bytes should match original picture");
         } catch (IOException e) {
             System.out.println("Failed to find test picture");
         }

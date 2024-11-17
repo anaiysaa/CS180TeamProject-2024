@@ -45,7 +45,7 @@ public class ClientTests {
 
     @Test
     @Order(1)
-    void testUserRegistration() throws IOException {
+    void testUserRegistration() {
         DatabaseReader db = new DatabaseReader(null, null);
         User user = new User("JohnDoe", "123456");
         db.addUser(user);
@@ -80,8 +80,8 @@ public class ClientTests {
 
         ArrayList<Message> messages = dbReader.readMessages();
         System.out.println(messages.toString());
-        Message expectedMessage = new Message("sender", "receiver", "Hello, this is a test message.");
-        assertTrue(messages.contains(expectedMessage), "Message should exist in the database");
+        Message exMessage = new Message("sender", "receiver", "Hello, this is a test message.");
+        assertTrue(messages.contains(exMessage), "Message should exist in the database");
 
         socket.close();
     }

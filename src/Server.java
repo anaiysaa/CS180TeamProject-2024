@@ -14,18 +14,16 @@ import java.util.ArrayList;
  * @version November 3 2024
  */
 public class Server implements Runnable {
-    private Socket socket;
     private DataInputStream dis;
     private DataOutputStream dos;
     private static final String USERS_DATABASE_PATH = "Files/users.txt";
     private static final String MESSAGES_DATABASE_PATH = "Files/messages.txt";
-    private static DatabaseReader dbReader = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
+    private static final DatabaseReader dbReader = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
     private User user;
-    private Object gatekeep = new Object();
+    private final Object gatekeep = new Object();
 
 
     public Server(Socket socket) {
-        this.socket = socket;
         try {
             // Set DOS and DIS to send/receive text
             this.dis = new DataInputStream(socket.getInputStream());
@@ -43,105 +41,107 @@ public class Server implements Runnable {
             try {
                 String command = dis.readUTF();
 
-                if (command.equals("exit")) {
-                    running = false;
-                } else if (command.equals("login")) {
-                    String username = dis.readUTF();
-                    String password = dis.readUTF();
-                    boolean valid;
+                switch (command) {
+                    case "exit" -> running = false;
+                    case "login" -> {
+                        String username = dis.readUTF();
+                        String password = dis.readUTF();
+                        boolean valid;
 
-                    User unconfirmedUser = new User(username, password);
+                        User unconfirmedUser = new User(username, password);
 
-                    ArrayList<User> users = dbReader.readUsers();
+                        ArrayList<User> users = dbReader.readUsers();
 
-                    valid = users.contains(unconfirmedUser);
+                        valid = users.contains(unconfirmedUser);
 
-                    if (valid) {
-                        user = unconfirmedUser;
-                        dos.writeBoolean(true);
-                    } else {
-                        dos.writeBoolean(false);
+                        if (valid) {
+                            user = unconfirmedUser;
+                            dos.writeBoolean(true);
+                        } else {
+                            dos.writeBoolean(false);
+                        }
+                        dos.flush();
+
+
                     }
-                    dos.flush();
+                    case "register" -> {
+                        // Collect all information needed to make a new user
+                        String username = dis.readUTF();
+                        String password = dis.readUTF();
+                        boolean userRegistered = dbReader.addUser(username, password);
 
+                        dos.writeBoolean(userRegistered);
+                        dos.flush();
 
-                } else if (command.equals("register")) {
-                    // Collect all information needed to make a new user
-                    String username = dis.readUTF();
-                    String password = dis.readUTF();
-                    boolean userRegistered = dbReader.addUser(username, password);
+                    }
+                    case "getMessages" -> {
+                        if (user != null) { // Only get messages if user validated
+                            ArrayList<Message> allMessages = dbReader.readMessages();
+                            ArrayList<Message> sentMessages = new ArrayList<>();
+                            ArrayList<Message> receivedMessages = new ArrayList<>();
 
-                    dos.writeBoolean(userRegistered);
-                    dos.flush();
+                            for (Message message : allMessages) {
+                                if (message.getSender().equals(user.getUsername())) {
+                                    sentMessages.add(message);
+                                } else if (message.getReceiver().equals(user.getUsername())) {
+                                    receivedMessages.add(message);
+                                }
+                            }
 
-                } else if (command.equals("getMessages")) {
-                    if (user != null) { // Only get messages if user validated
-                        ArrayList<Message> allMessages = dbReader.readMessages();
-                        ArrayList<Message> sentMessages = new ArrayList<>();
-                        ArrayList<Message> receivedMessages = new ArrayList<>();
+                            dos.writeUTF(sentMessages.toString()); // First send user's sent messages to client
+                            dos.writeUTF(receivedMessages.toString()); // Second send user's received messages to client
+                            dos.flush();
+                        } else {
+                            dos.writeUTF("false"); // If user not validated, send false to client
+                            dos.flush();
+                        }
+                    }
+                    case "sendMessage" -> {
+                        String message = dis.readUTF();
+                        //int id, String sender, String receiver, String message, String photo
+                        String[] dataSplit = message.split(";");
+                        String sender = dataSplit[1];
+                        String receiver = dataSplit[2];
+                        String messageText = dataSplit[3];
+                        String photo = dataSplit[4];
 
-                        for (Message message : allMessages) {
-                            if (message.getSender().equals(user.getUsername())) {
-                                sentMessages.add(message);
-                            } else if (message.getReceiver().equals(user.getUsername())) {
-                                receivedMessages.add(message);
+                        boolean messageAdded = dbReader.addMessage(sender, receiver, messageText, photo);
+
+                        dos.writeBoolean(messageAdded);
+                        dos.flush();
+                    }
+                    case "deleteMessage" -> {
+                        String messageID = dis.readUTF();
+                        boolean successful = dbReader.deleteMessage(Integer.parseInt(messageID));
+                        dos.writeBoolean(successful);
+                        dos.flush();
+                    }
+                    case "searchUser" -> {
+                        String query = dis.readUTF();
+                        ArrayList<User> users = dbReader.readUsers();
+                        ArrayList<User> matches = new ArrayList<>();
+                        for (User user : users) {
+                            if (user.getUsername().contains(query)) {
+                                matches.add(user);
                             }
                         }
+                        dos.writeUTF(matches.toString());
+                        dos.flush();
 
-                        dos.writeUTF(sentMessages.toString()); // First send user's sent messages to client
-                        dos.writeUTF(receivedMessages.toString()); // Second send user's received messages to client
-                        dos.flush();
-                    } else {
-                        dos.writeUTF("false"); // If user not validated, send false to client
-                        dos.flush();
+
                     }
-
-                } else if (command.equals("sendMessage")) {
-                    String message = dis.readUTF();
-                    //int id, String sender, String receiver, String message, String photo
-                    String[] dataSplit = message.split(";");
-                    int id = Integer.parseInt(dataSplit[0]);
-                    String sender = dataSplit[1];
-                    String receiver = dataSplit[2];
-                    String messageText = dataSplit[3];
-                    String photo = dataSplit[4];
-
-                    boolean messageAdded = dbReader.addMessage(sender, receiver, messageText, photo);
-
-                    dos.writeBoolean(messageAdded);
-                    dos.flush();
-
-                } else if (command.equals("deleteMessage")) {
-                    String messageID = dis.readUTF();
-                    boolean successful = dbReader.deleteMessage(Integer.parseInt(messageID));
-                    dos.writeBoolean(successful);
-                    dos.flush();
-
-                } else if (command.equals("searchUser")) {
-                    String query = dis.readUTF();
-                    ArrayList<User> users = dbReader.readUsers();
-                    ArrayList<User> matches = new ArrayList<>();
-                    for (User user : users) {
-                        if (user.getUsername().contains(query)) {
-                            matches.add(user);
+                    case "getUser" -> {
+                        if (user != null) {
+                            dos.writeUTF(user.toString());
+                        } else {
+                            dos.writeBoolean(false);
                         }
+                        dos.flush();
                     }
-                    dos.writeUTF(matches.toString());
-                    dos.flush();
-
-
-                } else if (command.equals("getUser")) {
-                    if (user != null) {
-                        dos.writeUTF(user.toString());
-                    } else {
-                        dos.writeBoolean(false);
+                    default -> {
+                        dos.writeUTF("Invalid command");
+                        dos.flush();
                     }
-                    dos.flush();
-
-
-                } else {
-                    dos.writeUTF("Invalid command");
-                    dos.flush();
                 }
             } catch (EOFException e2) {
                 running = false;
@@ -161,7 +161,7 @@ public class Server implements Runnable {
 
     public static void main(String[] args) {
         boolean running = true;
-        try (ServerSocket server = new ServerSocket(9999)){
+        try (ServerSocket server = new ServerSocket(9999)) {
             System.out.println("Server running on " + server.getLocalPort());
             while (running) {
                 try {
@@ -176,8 +176,7 @@ public class Server implements Runnable {
                 }
             }
         } catch (IOException e) {
-            e.printStackTrace();
-            System.out.println("Could not listen on port: 8888");
+            System.out.println("Could not listen on port: 9999");
             running = false;
         }
     }

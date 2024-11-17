@@ -49,7 +49,8 @@ public class User {
         this.friends = friends;
         this.blocked = blocked;
     }
-    public User(String username, String password,String[] friends, String[] blocked) {
+
+    public User(String username, String password, String[] friends, String[] blocked) {
         this.username = username;
         this.password = password;
         this.friends = friends;
@@ -145,11 +146,10 @@ public class User {
 
 
     public boolean equals(Object o) {
-        if (!(o instanceof User)) {
+        if (!(o instanceof User user)) {
             return false;
         }
 
-        User user = (User) o;
         return user.getUsername().equals(this.getUsername()) && user.getPassword().equals(this.getPassword());
     }
 
@@ -162,10 +162,10 @@ public class User {
         return image != null ? Base64.getDecoder().decode(image) : null;
     }
 
-    public boolean isBlocked (String username){
-        if (blocked != null){
-            for (int i = 0; i < blocked.length; i++) {
-                if (blocked[i].equals(username)) {
+    public boolean isBlocked(String username) {
+        if (blocked != null) {
+            for (String s : blocked) {
+                if (s.equals(username)) {
                     return true;
                 }
             }

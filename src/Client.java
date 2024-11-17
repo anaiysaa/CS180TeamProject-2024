@@ -2,20 +2,18 @@ import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
 
-public class Client implements ClientInterface{
-    private static final int SERVER_PORT = 8888;
-    private Socket socket;
+public class Client implements ClientInterface {
+    private static final int SERVER_PORT = 9999;
     private DataInputStream dis;
     private DataOutputStream dos;
 
     public Client() {
-        try {
-            socket = new Socket("localhost", 9999);
+        try (Socket socket = new Socket("localhost", SERVER_PORT)) {
             dis = new DataInputStream(socket.getInputStream());
             dos = new DataOutputStream(socket.getOutputStream());
 
         } catch (IOException e) {
-            e.printStackTrace();
+
             System.out.println("Error connecting to server");
         }
     }
@@ -33,7 +31,6 @@ public class Client implements ClientInterface{
             dos.flush();
             return true;
         } catch (IOException e) {
-            e.printStackTrace();
             return false;
         }
     }
@@ -46,7 +43,6 @@ public class Client implements ClientInterface{
             dos.flush();
             return dis.readBoolean();
         } catch (IOException e) {
-            e.printStackTrace();
             return false;
         }
     }
@@ -59,7 +55,6 @@ public class Client implements ClientInterface{
             dos.flush();
             return dis.readBoolean();
         } catch (IOException e) {
-            e.printStackTrace();
             return false;
         }
     }
@@ -69,14 +64,11 @@ public class Client implements ClientInterface{
             dos.writeUTF("getMessages");
             dos.flush();
             String data = dis.readUTF();
-            if (data.equals("false"))
-                return null;
-            System.out.println("Data is: " + data);
+            if (data.equals("false")) return null;
             ArrayList<Message> sentMessages = convertMessages(data);
             ArrayList<Message> receivedMessages = convertMessages(dis.readUTF());
             return new ArrayList[]{sentMessages, receivedMessages};
         } catch (IOException e) {
-            e.printStackTrace();
             return null;
         }
     }
@@ -88,7 +80,6 @@ public class Client implements ClientInterface{
             dos.flush();
             return dis.readBoolean();
         } catch (IOException e) {
-            e.printStackTrace();
             return false;
         }
     }
@@ -100,7 +91,6 @@ public class Client implements ClientInterface{
             dos.flush();
             return dis.readBoolean();
         } catch (IOException e) {
-            e.printStackTrace();
             return false;
         }
     }
@@ -113,7 +103,6 @@ public class Client implements ClientInterface{
             String data = dis.readUTF();
             return convertUsers(data);
         } catch (Exception e) {
-            e.printStackTrace();
             return null;
         }
     }
@@ -124,7 +113,6 @@ public class Client implements ClientInterface{
             dos.flush();
             return stringToUserHelper(dis.readUTF());
         } catch (IOException e) {
-            e.printStackTrace();
             return null;
         }
     }
@@ -170,8 +158,7 @@ public class Client implements ClientInterface{
         ArrayList<Message> messages = new ArrayList<>();
 
         for (String m : splitData) {
-            if (m.isEmpty())
-                continue;
+            if (m.isEmpty()) continue;
 
             String sender = m.split(";")[1];
             String receiver = m.split(";")[2];

@@ -9,12 +9,19 @@ import java.util.ArrayList;
  * @version November 3 2024
  */
 interface ClientInterface {
-    public boolean exit();
-    public boolean register(String username, String password);
-    public boolean login(String username, String password);
-    public ArrayList<Message>[] getMessages();
-    public boolean sendMessage(Message m);
-    public boolean deleteMessage(int id);
-    public ArrayList<User> searchUser(String query);
-    public User getUser();
+    boolean exit();
+
+    boolean register(String username, String password);
+
+    boolean login(String username, String password);
+
+    ArrayList<Message>[] getMessages();
+
+    boolean sendMessage(Message m);
+
+    boolean deleteMessage(int id);
+
+    ArrayList<User> searchUser(String query);
+
+    User getUser();
 }

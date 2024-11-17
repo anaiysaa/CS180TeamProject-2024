@@ -6,9 +6,10 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 import static org.junit.jupiter.api.Assertions.*;
+
 /**
  * Message class test cases
- *
+ * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
@@ -22,10 +23,11 @@ class MessageTests {
 
     @BeforeEach
     void createMessage() {
-        message = new Message(0,"JSmith123", "AliceJ", "Hey! How are you doing?");
+        message = new Message(0, "JSmith123", "AliceJ", "Hey! How are you doing?");
         try {
             byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_message_pic.jpg"));
-            photoMessage = new Message(0,"JSmith123", "AliceJ", "I love dogs!", testPhotoBytes);
+            photoMessage = new Message(0, "JSmith123", "AliceJ", "I love dogs!",
+                    testPhotoBytes);
         } catch (IOException e) {
             System.out.println("test photo not found");
         }
@@ -35,15 +37,17 @@ class MessageTests {
     void testMessageConstructor() {
         assertEquals("JSmith123", message.getSender(), "Sender should be JSmith123");
         assertEquals("AliceJ", message.getReceiver(), "Reciever should be AliceJ");
-        assertEquals("Hey! How are you doing?", message.getMessage(), "Message should be \"Hey! How are you doing?\"");
+        assertEquals("Hey! How are you doing?", message.getMessage(),
+                "Message should be \"Hey! How are you doing?\"");
     }
 
     @Test
     void testFullConstructor() {
-        Message newMessage = new Message(1,"JDoe456", "DGreen456", "This is a test message");
+        Message newMessage = new Message("JDoe456", "DGreen456", "This is a test message");
         assertEquals("JDoe456", newMessage.getSender(), "Sender should be 'JDoe456'");
         assertEquals("DGreen456", newMessage.getReceiver(), "Receiver should be JDoe456");
-        assertEquals("This is a test message", newMessage.getMessage(), "Message should be This is a test message");
+        assertEquals("This is a test message", newMessage.getMessage(),
+                "Message should be This is a test message");
     }
 
     @Test
@@ -69,13 +73,15 @@ class MessageTests {
         String expected = null;
         assertEquals(expected, message.getPhoto(), "Photo should be null for message 1");
     }
+
     @Test
     void testEncodeDecodePhoto() {
 
         try {
             byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_message_pic.jpg"));
-            Message photoMessageDuplicate = new Message(0,"AliceJ", "JSmith123", "I also love dogs!", testPhotoBytes);
-            assertEquals(photoMessage.getPhoto(), photoMessageDuplicate.getPhoto(), "photos should be the same");
+            Message photoMessageDuplicate = new Message(0, "AliceJ", "JSmith123",
+                    "I also love dogs!", testPhotoBytes);
+            assertEquals(photoMessage.getPhoto(), photoMessageDuplicate.getPhoto(), "photos should be equal");
 
             byte[] photoBytes = Files.readAllBytes(Paths.get("Files/sample_message_pic.jpg"));
             String encodedPhoto = photoMessage.getPhoto();
@@ -85,7 +91,8 @@ class MessageTests {
             assertNotNull(decodedBytes, "Decoded bytes should not be null");
 
             // Assert that the decoded bytes match the original photo byte data
-            assertArrayEquals(photoBytes, decodedBytes, "Decoded photo bytes should match the original photo bytes");
+            assertArrayEquals(photoBytes, decodedBytes,
+                    "Decoded photo bytes should match the original photo bytes");
 
         } catch (IOException e) {
             System.out.println("test photo not found");
