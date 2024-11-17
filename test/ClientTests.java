@@ -73,10 +73,10 @@ public class ClientTests {
     }
 
     @Test
+    @Order(3)
     void testMessageCreation() throws IOException {
         createTestUser("sender", "password");
         createTestUser("receiver", "password");
-
         Socket socket = new Socket("localhost", SERVER_PORT);
 
         DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
@@ -108,7 +108,7 @@ public class ClientTests {
     }
 
     @Test
-    @Order(3)
+    @Order(4)
     void testDeleteMessage() {
         dbReader.readUsers();
 
@@ -145,5 +145,4 @@ public class ClientTests {
             dbReader.writeUsers(users);
         }
     }
-
 }

@@ -8,7 +8,7 @@ import java.util.Base64;
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 3 2024
+ * @version November 17 2024
  */
 public class User implements UserInterface {
     private String image;
@@ -30,13 +30,22 @@ public class User implements UserInterface {
         this.password = password;
         this.friends = new String[0];
         this.blocked = new String[0];
-        this.image = image; //already encoded image string
+        if (image.equals("None")){
+            this.image = null;
+        } else {
+            this.image = image;
+        }
     }
 
-
+    //String image is an already encoded byte[] (not file path)
     public User(String username, String password, String image, String[] friends, String[] blocked) {
         this.username = username;
         this.image = image;
+        if (image.equals("None")){
+            this.image = null;
+        } else {
+            this.image = image;
+        }
         this.password = password;
         this.friends = friends;
         this.blocked = blocked;
@@ -69,7 +78,13 @@ public class User implements UserInterface {
     @Override
     public String toString() {
         String s = "%s;%s;%s;%s;%s";
-        return String.format(s, username, password, image, Arrays.toString(friends), Arrays.toString(blocked));
+        String imageOut;
+        if (image == null){
+            imageOut = "None";
+        } else {
+            imageOut = image;
+        }
+        return String.format(s, username, password, imageOut, Arrays.toString(friends), Arrays.toString(blocked));
     }
 
     public String[] getBlocked() {
@@ -89,7 +104,11 @@ public class User implements UserInterface {
     }
 
     public String getImage() {
+        if (image == null){
+            this.image = "None";
+        }
         return image;
+
     }
 
     public void setImage(String image) {

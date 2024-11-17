@@ -4,7 +4,7 @@
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
  * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 3 2024
+ * @version November 17 2024
  */
 public interface UserInterface {
     @Override

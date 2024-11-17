@@ -70,8 +70,8 @@ class MessageTests {
 
     @Test
     void testNoPhotoCase() {
-        String expected = null;
-        assertEquals(expected, message.getPhoto(), "Photo should be null for message 1");
+        String expected = "None";
+        assertEquals(expected, message.getPhoto(), "Photo should be listed as none for message 1");
     }
 
     @Test

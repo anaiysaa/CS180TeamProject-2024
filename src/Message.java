@@ -7,7 +7,7 @@ import java.util.Base64;
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 3 2024
+ * @version November 17 2024
  */
 public class Message implements MessageInterface {
     private int id;
@@ -21,7 +21,7 @@ public class Message implements MessageInterface {
         this.sender = sender;
         this.receiver = receiver;
         this.message = message;
-        this.photo = null; //message has no photo
+        this.photo = "None"; //message has no photo
     }
 
     public Message(int id, String sender, String receiver, String message, byte[] photoBytes) {
@@ -38,7 +38,11 @@ public class Message implements MessageInterface {
         this.sender = sender;
         this.receiver = receiver;
         this.message = message;
-        this.photo = photo;
+        if (photo == null){
+            this.photo = "None";
+        } else {
+            this.photo = photo;
+        }
 
     }
 
@@ -46,7 +50,7 @@ public class Message implements MessageInterface {
         this.sender = sender;
         this.receiver = receiver;
         this.message = message;
-        this.photo = null;
+        this.photo = "None";
     }
 
     public Message(String sender, String receiver, String message, byte[] photoBytes) {
@@ -60,7 +64,11 @@ public class Message implements MessageInterface {
         this.sender = sender;
         this.receiver = receiver;
         this.message = message;
-        this.photo = photo;
+        if (photo == null){
+            this.photo = "None";
+        } else {
+            this.photo = photo;
+        }
 
     }
 
@@ -76,7 +84,10 @@ public class Message implements MessageInterface {
     @Override
     public String toString() {
         String s = "%d;%s;%s;%s;%s";
-        return String.format(s, id, sender, receiver, message, photo != null ? photo : "None");
+        if (photo == null){
+            this.photo = "None";
+        }
+        return String.format(s, id, sender, receiver, message, photo);
     }
 
     public int getId() {
