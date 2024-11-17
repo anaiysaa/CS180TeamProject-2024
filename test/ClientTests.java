@@ -2,8 +2,6 @@ import org.junit.jupiter.api.*;
 
 import java.io.*;
 import java.net.Socket;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 
 import static java.lang.Thread.sleep;
@@ -61,18 +59,6 @@ public class ClientTests {
 
     @Test
     @Order(2)
-    void testUserRegistrationPhoto() throws IOException, ClassNotFoundException {
-        DatabaseReader db = new DatabaseReader(null, null);
-        byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_message_pic.jpg"));
-        User user = new User("JohnDoe", "123456", testPhotoBytes);
-        db.addUser(user);
-        assertTrue(c.register(user.getUsername(), user.getPassword(), testPhotoBytes), "Register should pass");
-        assertTrue(c.login(user.getUsername(), user.getPassword()), "Login should pass");
-        assertEquals(c.getPhoto(), testPhotoBytes, "Client's getPhoto method should return the same photo");
-    }
-
-    @Test
-    @Order(3)
     void testClientMessageCreation() {
         User user = new User("JohnDoe", "123456");
         assertTrue(c.login(user.getUsername(), user.getPassword()), "Login should pass");
@@ -87,7 +73,7 @@ public class ClientTests {
     }
 
     @Test
-    @Order(4)
+    @Order(3)
     void testMessageCreation() throws IOException {
         createTestUser("sender", "password");
         createTestUser("receiver", "password");
@@ -122,7 +108,7 @@ public class ClientTests {
     }
 
     @Test
-    @Order(5)
+    @Order(4)
     void testDeleteMessage() {
         DB_READER.readUsers();
 
