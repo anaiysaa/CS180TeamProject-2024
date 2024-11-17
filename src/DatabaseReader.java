@@ -214,6 +214,14 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return true;
     }
 
+    public synchronized boolean addMessage(Message m) {
+        if (this.messages == null)
+            this.messages = new ArrayList<>();
+        this.messages.add(m);
+        writeMessages();
+        return true;
+    }
+
     public synchronized boolean addMessage(String sender, String receiver, String message, byte[] photoBytes) {
         int id = messageId.incrementAndGet();
         Message newMessage = new Message(id, sender, receiver, message, photoBytes);

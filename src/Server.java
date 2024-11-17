@@ -29,6 +29,7 @@ public class Server implements Runnable {
             this.dis = new DataInputStream(socket.getInputStream());
             this.dos = new DataOutputStream(socket.getOutputStream());
         } catch (IOException e) {
+            e.printStackTrace();
             System.out.println("Could not establish IO streams");
         }
     }
@@ -83,8 +84,6 @@ public class Server implements Runnable {
                             dos.writeBoolean(false);
                         }
                         dos.flush();
-
-
                     }
                     case "register" -> {
                         // Collect all information needed to make a new user
@@ -105,7 +104,6 @@ public class Server implements Runnable {
 
                         dos.writeBoolean(userRegistered);
                         dos.flush();
-
                     }
                     case "getMessages" -> {
                         if (user != null) { // Only get messages if user validated
@@ -121,8 +119,8 @@ public class Server implements Runnable {
                                 }
                             }
 
-                            dos.writeUTF(sentMessages.toString()); // First send user's sent messages to client
-                            dos.writeUTF(receivedMessages.toString()); // Second send user's received messages to client
+                            dos.writeUTF(sentMessages.toString()); // First send user sent messages to client
+                            dos.writeUTF(receivedMessages.toString()); // Second send user received messages to client
                             dos.flush();
                         } else {
                             dos.writeUTF("false"); // If user not validated, send false to client
@@ -144,8 +142,8 @@ public class Server implements Runnable {
                         dos.flush();
                     }
                     case "deleteMessage" -> {
-                        String messageID = dis.readUTF();
-                        boolean successful = dbReader.deleteMessage(Integer.parseInt(messageID));
+                        int messageID = dis.readInt();
+                        boolean successful = dbReader.deleteMessage(messageID);
                         dos.writeBoolean(successful);
                         dos.flush();
                     }
