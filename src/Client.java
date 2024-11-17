@@ -117,7 +117,7 @@ public class Client implements ClientInterface {
         }
     }
 
-    private ArrayList<User> convertUsers(String rawData) {
+    public ArrayList<User> convertUsers(String rawData) {
         rawData = rawData.replace("[", "").replace("]", "");
         String[] splitData = rawData.split(", ");
         ArrayList<User> users = new ArrayList<>();
@@ -128,7 +128,7 @@ public class Client implements ClientInterface {
         return users;
     }
 
-    private User stringToUserHelper(String rawUserData) {
+    public User stringToUserHelper(String rawUserData) {
         String[] data = rawUserData.split(";");
         String username = data[0];
         String password = data[1];
@@ -148,7 +148,7 @@ public class Client implements ClientInterface {
     }
 
 
-    private String[] toStringArray(String data) {
+    public String[] toStringArray(String data) {
         return data.replace("[", "").replace("]", "").split(",");
     }
 

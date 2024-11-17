@@ -230,7 +230,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return true;
     }
 
-    private String[] toStringArray(String data) {
+    public String[] toStringArray(String data) {
         return data.replace("[", "").replace("]", "").split(",");
     }
 

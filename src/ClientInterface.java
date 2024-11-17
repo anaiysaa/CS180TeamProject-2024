@@ -24,4 +24,12 @@ interface ClientInterface {
     ArrayList<User> searchUser(String query);
 
     User getUser();
+
+    public User stringToUserHelper(String rawUserData);
+
+    ArrayList<User> convertUsers(String rawData);
+
+    String[] toStringArray(String data);
 }
+
+
