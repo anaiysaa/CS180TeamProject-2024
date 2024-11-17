@@ -1,0 +1,2 @@
+2;JohnDoe;Jimmy;Hey! How are you?;None
+3;sender;receiver;Hello, this is a test message.;None

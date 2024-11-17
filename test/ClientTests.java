@@ -19,10 +19,10 @@ import static org.junit.jupiter.api.Assertions.*;
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class ClientTests {
 
-    private static final int SERVER_PORT = 8888;
-    private static final DatabaseReader dbReader = new DatabaseReader(null, null);
     private static Thread serverThread;
+    private static final int SERVER_PORT = 9999;
     private final Client c = new Client();
+    private static final DatabaseReader dbReader = new DatabaseReader(null, null);
 
     @BeforeAll
     static void startServer() {
@@ -32,7 +32,7 @@ public class ClientTests {
         serverThread.start();
 
         try {
-            sleep(1000);
+            sleep(500);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
@@ -47,7 +47,7 @@ public class ClientTests {
     @Order(1)
     void testUserRegistration() {
         DatabaseReader db = new DatabaseReader(null, null);
-        User user = new User("JohnDoe", "123456");
+        User user = new User("JohnDoe", "123456", "None");
         db.addUser(user);
         assertTrue(c.register(user.getUsername(), user.getPassword()), "Register should pass");
 
@@ -58,32 +58,86 @@ public class ClientTests {
     }
 
     @Test
+    @Order(2)
+    void testClientMessageCreation() {
+        User user = new User("JohnDoe", "123456");
+        assertTrue(c.login(user.getUsername(), user.getPassword()), "Login should pass");
+
+        Message m = new Message("JohnDoe", "Jimmy", "Hey! How are you?");
+        System.out.println("Creates message");
+        c.sendMessage(m);
+        System.out.println("Sent message");
+
+        ArrayList<Message> messages = c.getMessages()[0];
+        assertEquals(m, messages.getFirst());
+    }
+
+    @Test
+    @Order(3)
     void testMessageCreation() throws IOException {
         createTestUser("sender", "password");
         createTestUser("receiver", "password");
-
+        System.out.println("ere");
         Socket socket = new Socket("localhost", SERVER_PORT);
 
         DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
         DataInputStream dis = new DataInputStream(socket.getInputStream());
+        System.out.println("ere554");
 
         dos.writeUTF("login");
         dos.writeUTF("sender");
         dos.writeUTF("password");
+        System.out.println("ere35");
 
         boolean loginSuccess = dis.readBoolean();
         assertTrue(loginSuccess, "User login should succeed");
+        System.out.println("ere12");
 
         dos.writeUTF("sendMessage");
-        dos.writeUTF("1;sender;receiver;Hello, this is a test message.");
+        dos.writeUTF("1;sender;receiver;Hello, this is a test message.;None");
         dos.flush();
+        try {
+            sleep(500);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        System.out.println("er122e");
+
 
         ArrayList<Message> messages = dbReader.readMessages();
         System.out.println(messages.toString());
-        Message exMessage = new Message("sender", "receiver", "Hello, this is a test message.");
+        Message exMessage = new Message("sender", "receiver",
+                "Hello, this is a test message.", "None");
         assertTrue(messages.contains(exMessage), "Message should exist in the database");
 
         socket.close();
+    }
+
+    @Test
+    @Order(4)
+    void testDeleteMessage() {
+        dbReader.readUsers();
+
+        Message m = new Message("JohnDoe", "Jimmy", "Hello World");
+        dbReader.addMessage(m);
+
+        ArrayList<Message> messages = dbReader.readMessages();
+        System.out.println(messages);
+        assertTrue(messages.contains(m), "Message should be equal");
+
+        int id = messages.getLast().getId();
+
+        assertNotEquals(0, messages.size(), "Messages should exist");
+
+        assertTrue(c.deleteMessage(id), "Delete should work");
+        try {
+            sleep(500);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+
+        messages = dbReader.readMessages();
+        assertNotEquals(messages.getFirst(), m);
     }
 
     private void createTestUser(String username, String password) {
