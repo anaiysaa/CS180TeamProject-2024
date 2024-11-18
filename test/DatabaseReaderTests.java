@@ -79,7 +79,6 @@ public class DatabaseReaderTests {
     @Test
     void testWriteUsers() throws IOException {
         dbReader.readUsers();
-        System.out.println(dbReader.getUsers().toString());
         dbReader.writeUsers();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(usersTestFile))) {

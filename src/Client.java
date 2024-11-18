@@ -179,7 +179,7 @@ public class Client implements ClientInterface {
     }
 
     public ArrayList<User> convertUsers(String rawData) {
-        rawData = rawData.replace("[", "").replace("]", "");
+        rawData = rawData.substring(1, rawData.length()-1);
         String[] splitData = rawData.split(", ");
         ArrayList<User> users = new ArrayList<>();
 
@@ -190,7 +190,6 @@ public class Client implements ClientInterface {
     }
 
     public User stringToUserHelper(String rawUserData) {
-        System.out.println(rawUserData);
         String[] data = rawUserData.split(";");
         String username = data[0];
         String password = data[1];

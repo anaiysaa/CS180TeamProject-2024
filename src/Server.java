@@ -107,7 +107,6 @@ public class Server implements Runnable {
                             newUser.setImage(profilePhoto);
                         }
                         this.user = newUser;
-                        System.out.println("USER:" + this.user);
 
                         boolean userRegistered;
 
@@ -178,7 +177,6 @@ public class Server implements Runnable {
                     }
                     case "getUser" -> {
                         if (user != null) {
-                            System.out.println("User toString is: " + this.user.toString());
                             dos.writeUTF(this.user.toString());
                         } else {
                             dos.writeBoolean(false);

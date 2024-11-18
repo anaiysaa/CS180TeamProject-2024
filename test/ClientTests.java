@@ -58,7 +58,7 @@ public class ClientTests {
         assertTrue(c.login(user.getUsername(), user.getPassword()), "Login should pass");
 
         assertEquals(c.getUser(), user, "Client's getUser method should return the same user");
-        assertEquals(c.searchUser("JohnDoe").getFirst(), user);
+        assertEquals(c.searchUser("JohnDoe").get(0), user);
     }
 
     @Test
@@ -70,7 +70,6 @@ public class ClientTests {
         assertTrue(c.register(user.getUsername(), user.getPassword(), testPhotoBytes), "Register should pass");
 
         assertTrue(c.login(user.getUsername(), user.getPassword()), "Login should pass");
-        System.out.println(c.getUser());
         assertEquals(c.getUser().getImage(), user.getImage(), "Client's getUser method should return the same user");
     }
 
@@ -116,7 +115,6 @@ public class ClientTests {
         }
 
         ArrayList<Message> messages = DB_READER.readMessages();
-        System.out.println(messages.toString());
         Message exMessage = new Message("sender", "receiver",
                 "Hello, this is a test message.", "None");
         assertTrue(messages.contains(exMessage), "Message should exist in the database");
@@ -133,7 +131,6 @@ public class ClientTests {
         DB_READER.addMessage(m);
 
         ArrayList<Message> messages = DB_READER.readMessages();
-        System.out.println(messages);
         assertTrue(messages.contains(m), "Message should be equal");
 
         int id = messages.getLast().getId();
