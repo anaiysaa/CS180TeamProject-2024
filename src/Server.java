@@ -82,7 +82,8 @@ public class Server implements Runnable {
                         valid = users.contains(unconfirmedUser);
 
                         if (valid) {
-                            user = unconfirmedUser;
+                            int index = users.indexOf(unconfirmedUser);
+                            user = users.get(index);
                             dos.writeBoolean(true);
                         } else {
                             dos.writeBoolean(false);
@@ -109,13 +110,12 @@ public class Server implements Runnable {
                         System.out.println("USER:" + this.user);
 
                         boolean userRegistered;
-                        userRegistered = DB_READER.addUser(this.user);
 
-//                        ArrayList<User> users = DB_READER.getUsers();
-//                        if (users == null || !users.contains(user))
-//                            userRegistered = DB_READER.addUser(user);
-//                        else
-//                            userRegistered = false;
+                        ArrayList<User> users = DB_READER.getUsers();
+                        if (users == null || !users.contains(user))
+                           userRegistered = DB_READER.addUser(user);
+                        else
+                            userRegistered = false;
 
                         dos.writeBoolean(userRegistered);
                         dos.flush();
