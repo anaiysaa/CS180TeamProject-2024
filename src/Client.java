@@ -73,9 +73,9 @@ public class Client implements ClientInterface {
             dos.writeUTF(username);
             dos.writeUTF(password);
             dos.writeBoolean(true);
-            oos.writeObject(image);
+            dos.writeInt(image.length);
+            dos.write(image);
             dos.flush();
-            oos.flush();
             return dis.readBoolean();
         } catch (IOException e) {
             return false;
@@ -190,12 +190,13 @@ public class Client implements ClientInterface {
     }
 
     public User stringToUserHelper(String rawUserData) {
+        System.out.println(rawUserData);
         String[] data = rawUserData.split(";");
         String username = data[0];
         String password = data[1];
 
         User user;
-        if (data.length == 3) {
+        if (data.length == 2) {
             //in case user doesn't have any friends, blocked, or profile picture yet
             user = new User(username, password);
         } else {

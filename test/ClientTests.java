@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 3 2024
+ * @version November 17 2024
  */
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class ClientTests {
@@ -61,6 +61,19 @@ public class ClientTests {
 
     @Test
     @Order(2)
+    void testUserRegistrationPhoto() throws IOException {
+        byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_profile_pic.jpg"));
+        User user = new User("JohnDoeII", "123456", testPhotoBytes);
+        //DB_READER.addUser(user);
+        assertTrue(c.register(user.getUsername(), user.getPassword(), testPhotoBytes), "Register should pass");
+
+        assertTrue(c.login(user.getUsername(), user.getPassword()), "Login should pass");
+        System.out.println(c.getUser());
+        assertEquals(c.getUser().getImage(), user.getImage(), "Client's getUser method should return the same user");
+    }
+
+    @Test
+    @Order(3)
     void testClientMessageCreation() {
         User user = new User("JohnDoe", "123456");
         assertTrue(c.login(user.getUsername(), user.getPassword()), "Login should pass");
@@ -75,7 +88,7 @@ public class ClientTests {
     }
 
     @Test
-    @Order(3)
+    @Order(4)
     void testMessageCreation() throws IOException {
         createTestUser("sender", "password");
         createTestUser("receiver", "password");
@@ -110,7 +123,7 @@ public class ClientTests {
     }
 
     @Test
-    @Order(4)
+    @Order(5)
     void testDeleteMessage() {
         DB_READER.readUsers();
 
@@ -137,7 +150,7 @@ public class ClientTests {
     }
 
     @Test
-    @Order(5)
+    @Order(6)
     void testSetProfilePicture() throws IOException {
         c.login("JohnDoe", "123456");
         byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_profile_pic.jpg"));

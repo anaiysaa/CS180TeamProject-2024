@@ -94,21 +94,28 @@ public class Server implements Runnable {
                         String username = dis.readUTF();
                         String password = dis.readUTF();
                         boolean settingProfilePhoto = dis.readBoolean();
-                        byte[] profilePhoto;
                         User newUser;
+                        newUser = new User(username, password);
                         if (settingProfilePhoto) {
-                            profilePhoto = dis.readAllBytes();
-                            newUser = new User(username, password, profilePhoto);
-
-                        } else {
-                            newUser = new User(username, password);
+                            System.out.println("Setting profile picture");
+                            int length = dis.readInt();
+                            System.out.println("got length");
+                            byte[] profilePhoto = new byte[length];
+                            dis.readFully(profilePhoto);
+                            System.out.println("received byte");
+                            newUser.setImage(profilePhoto);
                         }
+                        this.user = newUser;
+                        System.out.println("USER:" + this.user);
+
                         boolean userRegistered;
-                        ArrayList<User> users = DB_READER.getUsers();
-                        if (users == null || !users.contains(user))
-                            userRegistered = DB_READER.addUser(newUser);
-                        else
-                            userRegistered = false;
+                        userRegistered = DB_READER.addUser(this.user);
+
+//                        ArrayList<User> users = DB_READER.getUsers();
+//                        if (users == null || !users.contains(user))
+//                            userRegistered = DB_READER.addUser(user);
+//                        else
+//                            userRegistered = false;
 
                         dos.writeBoolean(userRegistered);
                         dos.flush();
@@ -171,7 +178,8 @@ public class Server implements Runnable {
                     }
                     case "getUser" -> {
                         if (user != null) {
-                            dos.writeUTF(user.toString());
+                            System.out.println("User toString is: " + this.user.toString());
+                            dos.writeUTF(this.user.toString());
                         } else {
                             dos.writeBoolean(false);
                         }
