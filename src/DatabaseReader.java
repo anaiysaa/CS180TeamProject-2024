@@ -126,9 +126,12 @@ public class DatabaseReader implements DatabaseReaderInterface {
                         receiverUser = user;
                     }
                 }
-
-                boolean senderIsBlocked = receiverUser.isBlocked(sender);
-                if (!senderIsBlocked) { //only reads message if sender is not blocked, else ignores
+                if (receiverUser != null) {
+                    boolean senderIsBlocked = receiverUser.isBlocked(sender);
+                    if (!senderIsBlocked) { //only reads message if sender is not blocked, else ignores
+                        messages.add(new Message(id, sender, receiver, message, photo));
+                    }
+                } else {
                     messages.add(new Message(id, sender, receiver, message, photo));
                 }
             }

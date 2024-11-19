@@ -2,6 +2,8 @@ import javax.smartcardio.Card;
 import javax.swing.*;
 import javax.swing.border.Border;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import static java.lang.Thread.sleep;
 enum Menu {
@@ -15,7 +17,8 @@ enum Menu {
 
 
 public class MainFrame extends JFrame {
-    private final MainPanel mainPanel = new MainPanel(this);
+    private final Client client = new Client();
+    private final MainPanel mainPanel = new MainPanel(this, client);
 
     public MainFrame() {
         super("CS180 Team Project");
@@ -24,7 +27,7 @@ public class MainFrame extends JFrame {
 
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        this.add(new MainPanel(this), BorderLayout.CENTER);
+        this.add(new MainPanel(this, client), BorderLayout.CENTER);
         this.setVisible(true);
 
     }

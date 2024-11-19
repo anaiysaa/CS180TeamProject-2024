@@ -1,2 +1,100 @@
-2;JohnDoe;Jimmy;Hey! How are you?;None
-3;sender;receiver;Hello, this is a test message.;None
+1;JohnDoe;Jimmy;Hey Jimmy! How's it going?;None
+2;Jimmy;JohnDoe;Hey John! I'm doing well,thanks. You?;None
+3;JohnDoe;Jimmy;Pretty good. Did you watch the game last night?;None
+4;Jimmy;JohnDoe;Yeah,it was intense! Couldn't believe the final score.;None
+5;JohnDoe;Jimmy;I know,right? What do you think about the team's performance?;None
+6;Jimmy;JohnDoe;They played really well overall,but that missed shot was heartbreaking.;None
+7;JohnDoe;Jimmy;Absolutely. Looking forward to the next match. Are you going to watch it?;None
+8;Jimmy;JohnDoe;Definitely! Maybe we can watch it together.;None
+9;JohnDoe;Jimmy;Sounds like a plan. Let me know when.;None
+10;Jimmy;JohnDoe;Will do. By the way,how's your new job going?;None
+11;JohnDoe;Jimmy;It's great! The team is awesome and the projects are challenging.;None
+12;Jimmy;JohnDoe;That's awesome to hear. Congrats again!;None
+13;JohnDoe;Jimmy;Thanks,Jimmy! How about you? How's everything on your end?;None
+14;Jimmy;JohnDoe;All good here. Just busy with work and family.;None
+15;JohnDoe;Jimmy;I hear you. Balancing everything can be tough.;None
+16;Jimmy;JohnDoe;It is,but managing. Any plans for the weekend?;None
+17;JohnDoe;Jimmy;Thinking of going hiking if the weather's nice. You?;None
+18;Jimmy;JohnDoe;Sounds fun! I might catch up on some reading and relax.;None
+19;JohnDoe;Jimmy;Nice. What book are you reading?;None
+20;Jimmy;JohnDoe;I'm reading "The Alchemist" by Paulo Coelho. Highly recommend it.;None
+21;JohnDoe;Jimmy;Great choice! It's one of my favorites too.;None
+22;Jimmy;JohnDoe;Awesome! Maybe we can discuss it sometime.;None
+23;JohnDoe;Jimmy;Absolutely. Let's plan for that.;None
+24;Jimmy;JohnDoe;Cool. Oh,have you heard about the new cafe downtown?;None
+25;JohnDoe;Jimmy;Yes,I went there last weekend. The coffee is excellent!;None
+26;Jimmy;JohnDoe;Glad to hear that. We should go there together sometime.;None
+27;JohnDoe;Jimmy;Definitely. How about next Saturday?;None
+28;Jimmy;JohnDoe;Next Saturday works for me. Looking forward to it.;None
+29;JohnDoe;Jimmy;Me too. It'll be nice to catch up in person.;None
+30;Jimmy;JohnDoe;For sure. See you then!;None
+31;JohnDoe;Jimmy;See you!;None
+32;Jimmy;JohnDoe;Hey,did you finish the report for the meeting?;None
+33;JohnDoe;Jimmy;Yes,I sent it this morning. Did you get a chance to review it?;None
+34;Jimmy;JohnDoe;I did. Looks good overall. Just a few minor tweaks needed.;None
+35;JohnDoe;Jimmy;Thanks for the feedback. I'll make those changes.;None
+36;Jimmy;JohnDoe;No problem. Let me know if you need any help.;None
+37;JohnDoe;Jimmy;Will do. Appreciate it!;None
+38;Jimmy;JohnDoe;By the way,are you attending the conference next month?;None
+39;JohnDoe;Jimmy;Yes,I am. Are you going as well?;None
+40;Jimmy;JohnDoe;I am! It should be a great opportunity to network.;None
+41;JohnDoe;Jimmy;Absolutely. Looking forward to the workshops.;None
+42;Jimmy;JohnDoe;Same here. Let's try to meet up there.;None
+43;JohnDoe;Jimmy;Sounds good. Let's coordinate closer to the date.;None
+44;Jimmy;JohnDoe;Will do. Talk soon!;None
+45;JohnDoe;Jimmy;Talk soon!;None
+46;Jimmy;JohnDoe;Hey,did you watch the latest episode of that series?;None
+47;JohnDoe;Jimmy;Not yet. Is it good?;None
+48;Jimmy;JohnDoe;It's fantastic! You should definitely watch it.;None
+49;JohnDoe;Jimmy;I'll add it to my list. Thanks for the recommendation.;None
+50;Jimmy;JohnDoe;Anytime! Let me know what you think once you do.;None
+51;JohnDoe;Jimmy;Will do.;None
+52;Jimmy;JohnDoe;Hey John,are you free for lunch tomorrow?;None
+53;JohnDoe;Jimmy;Yes,I am. Where would you like to go?;None
+54;Jimmy;JohnDoe;How about that new sushi place? I've heard great things.;None
+55;JohnDoe;Jimmy;Perfect. Let's meet there at noon.;None
+56;Jimmy;JohnDoe;See you then!;None
+57;JohnDoe;Jimmy;See you!;None
+58;Jimmy;JohnDoe;Happy Birthday,John! Hope you have a great day.;None
+59;JohnDoe;Jimmy;Thank you so much,Jimmy! Appreciate it.;None
+60;Jimmy;JohnDoe;Any plans to celebrate?;None
+61;JohnDoe;Jimmy;Going out with family and friends. Looking forward to it.;None
+62;Jimmy;JohnDoe;Sounds wonderful. Enjoy your day!;None
+63;JohnDoe;Jimmy;Thanks! You too.;None
+64;Jimmy;JohnDoe;Hey,did you receive the package I sent?;None
+65;JohnDoe;Jimmy;Yes,I did. Thanks for sending it over so quickly.;None
+66;Jimmy;JohnDoe;No problem. Let me know if everything is okay.;None
+67;JohnDoe;Jimmy;Everything looks great. Much appreciated!;None
+68;Jimmy;JohnDoe;Glad to hear that!;None
+69;JohnDoe;Jimmy;By the way,are you up for a game night this Friday?;None
+70;Jimmy;JohnDoe;Absolutely! Count me in. What games are we playing?;None
+71;JohnDoe;Jimmy;Thinking of board games and maybe some video games too.;None
+72;John;JohnDoe;Sounds fun. I'll bring some snacks.;None
+73;JohnDoe;Jimmy;Awesome. Looking forward to it!;None
+74;Jamal;JohnDoe;Me too. See you Friday!;None
+75;JohnDoe;Jimmy;See you!;None
+76;Jacob;JohnDoe;Hey John,how was your trip to the mountains?;None
+77;JohnDoe;Jimmy;It was amazing! The views were breathtaking and the hikes were challenging.;None
+78;Joseph;JohnDoe;That's awesome. Did you take any pictures?;None
+79;JohnDoe;Jimmy;Yeah,I took tons! I'll share them with you later.;None
+80;Jimmy;JohnDoe;Looking forward to seeing them. Maybe we can plan a trip together next time.;None
+81;JohnDoe;Jimmy;I'd love that! Let me know when you're free.;None
+82;Jimmy;JohnDoe;Will do. By the way,have you tried the new fitness app?;None
+83;JohnDoe;Jimmy;Not yet. Is it any good?;None
+84;Jimmy;JohnDoe;It's great for tracking workouts and setting goals. Highly recommend it.;None
+85;JohnDoe;Jimmy;Sounds interesting. I'll check it out.;None
+86;Jimmy;JohnDoe;Let me know if you need help setting it up.;None
+87;JohnDoe;Jimmy;Sure thing. Thanks for the tip!;None
+88;Jimmy;JohnDoe;No problem. Oh,are you going to the concert next weekend?;None
+89;JohnDoe;Jimmy;Yes,I am! Excited to see the band live.;None
+90;Jimmy;JohnDoe;Same here. It's going to be epic.;None
+91;JohnDoe;Jimmy;Definitely. Can't wait!;None
+92;Jimmy;JohnDoe;Me neither. Let's meet up before the show.;None
+93;JohnDoe;Jimmy;Good idea. I'll text you the details later.;None
+94;Jimmy;JohnDoe;Perfect. See you then!;None
+95;JohnDoe;Jimmy;See you!;None
+96;Jimmy;JohnDoe;Hey John,how's the new project coming along?;None
+97;JohnDoe;Jimmy;It's progressing well. We're on track to meet the deadline.;None
+98;Jimmy;JohnDoe;That's great to hear. Let me know if you need any assistance.;None
+99;JohnDoe;Jimmy;Will do. Thanks for the offer!;None
+100;Jimmy;JohnDoe;Anytime,John. Keep up the good work!;None
