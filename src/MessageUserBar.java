@@ -1,25 +1,111 @@
-public class MessageUserBar {
-    private User user;
-    private String message;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
-    public MessageUserBar(User user, String message) {
+public class MessageUserBar extends JPanel implements ActionListener{
+    private final User user;
+    private final User originalUser;
+    private final String message;
+    private final boolean friend;
+
+    private final JButton userButton;
+    private final JButton messageButton;
+    private final JButton addFriendButton = new JButton("+");
+    private final JButton removeFriendButton = new JButton("-");
+    private final JButton blockButton = new JButton("B");
+    private final JPanel friendBlockMenu = new JPanel();
+
+    private final Client c;
+    private final MainPanel panel;
+
+
+    public MessageUserBar(User originalUser, User user, String message, Client c, MainPanel panel,  boolean friend) {
+        this.originalUser = originalUser;
+        this.friend = friend;
         this.message = message;
         this.user = user;
+        this.c = c;
+        this.panel = panel;
+        this.setLayout(new BorderLayout());
+        friendBlockMenu.setLayout(new GridLayout(0, 2));
+        this.add(friendBlockMenu, BorderLayout.EAST);
+
+        this.messageButton = new JButton(message); // Needs to be here because buttons are final
+        this.userButton = new JButton(user.getUsername());
+
+        initializeButtons();
+    }
+
+    private void initializeButtons() {
+        this.add(userButton, BorderLayout.WEST);
+        this.add(messageButton, BorderLayout.CENTER);
+
+        if (friend) {
+            userButton.setForeground(Color.GREEN);
+
+            friendBlockMenu.add(removeFriendButton, 0);
+            removeFriendButton.addActionListener(this);
+        }
+        else {
+            userButton.setForeground(Color.BLUE);
+            friendBlockMenu.add(addFriendButton, 0);
+            addFriendButton.addActionListener(this);
+        }
+        friendBlockMenu.add(blockButton, 1);
+
+        userButton.addActionListener(this);
+        messageButton.addActionListener(this);
+        blockButton.addActionListener(this);
     }
 
     public String getMessage() {
         return message;
     }
 
-    public void setMessage(String message) {
-        this.message = message;
-    }
-
     public User getUser() {
         return user;
     }
 
-    public void setUser(User user) {
-        this.user = user;
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource().equals(userButton)) {
+            panel.switchMenu(Menu.MESSAGE, user.getUsername());
+        } else if (e.getSource().equals(messageButton)) {
+            // Add some functionality for this
+        } else if (e.getSource().equals(addFriendButton)) {
+            addFriendHandler();
+        } else if (e.getSource().equals(removeFriendButton)) {
+            removeFriendHandler();
+        } else if (e.getSource().equals(blockButton)) {
+            blockHandler();
+        }
+        this.revalidate();
+        this.repaint();
+    }
+
+    private void blockHandler() {
+        c.updateBlocked(user.getUsername(), true);
+        originalUser.addBlocked(user.getUsername());
+        panel.removeBar(this);
+    }
+
+    private void addFriendHandler() {
+        userButton.setForeground(Color.GREEN);
+
+        c.updateFriend(user.getUsername(), true);
+        originalUser.addFriend(user.getUsername());
+        friendBlockMenu.remove(addFriendButton);
+        friendBlockMenu.add(removeFriendButton, 0);
+        removeFriendButton.addActionListener(this);
+    }
+
+    private void removeFriendHandler() {
+        userButton.setForeground(Color.BLUE);
+        c.updateFriend(user.getUsername(), false);
+        originalUser.removeFriend(user.getUsername());
+        friendBlockMenu.remove(removeFriendButton);
+        friendBlockMenu.add(addFriendButton, 0);
+        addFriendButton.addActionListener(this);
     }
 }

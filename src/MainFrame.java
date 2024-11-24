@@ -32,7 +32,13 @@ public class MainFrame extends JFrame {
 
     }
 
-    public void switchMenus(Menu menu, JPanel oldPanel) { // Call this with an enum when switching to next menu
+    public void switchMenus(Menu menu, JPanel oldPanel) {
+        if (menu.equals(Menu.MESSAGE))
+            throw new RuntimeException("No User to Message");
+        switchMenus(menu, oldPanel, null);
+    }
+
+    public void switchMenus(Menu menu, JPanel oldPanel, String userToMessage) { // Call this with an enum when switching to next menu
         switch (menu) {
             case LOGIN -> {
                 System.out.println("Switched to Login");
@@ -47,16 +53,14 @@ public class MainFrame extends JFrame {
                 switchHelper(oldPanel, mainPanel);
             }
             case MESSAGE -> {
-                System.out.println("Switched to Message");
+                System.out.println("Switched to Message | User is: " + userToMessage);
                 switchHelper(oldPanel, null); //TODO: Replace with new MessagePanel()
             }
             case PROFILE -> {
                 System.out.println("Switched to Profile");
                 switchHelper(oldPanel, null); //TODO: Replace with new ProfilePanel()
             }
-            default -> {
-                throw new RuntimeException("Bad Enum");
-            }
+            default -> throw new RuntimeException("Invalid Enum");
         }
     }
 

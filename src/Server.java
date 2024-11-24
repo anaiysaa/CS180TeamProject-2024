@@ -68,6 +68,8 @@ public class Server implements Runnable {
 
                 switch (command) {
                     case "exit" -> {
+                        DB_READER.writeUsers();
+                        DB_READER.writeMessages();
                         System.out.println("Disconnecting Client");
                         running = false;}
                     case "login" -> {
@@ -122,19 +124,18 @@ public class Server implements Runnable {
                     case "getMessages" -> {
                         if (user != null) { // Only get messages if user validated
                             ArrayList<Message> allMessages = DB_READER.readMessages();
-                            ArrayList<Message> sentMessages = new ArrayList<>();
-                            ArrayList<Message> receivedMessages = new ArrayList<>();
-
+                            StringBuilder sMessages = new StringBuilder();
+                            StringBuilder rMessages = new StringBuilder();
                             for (Message message : allMessages) {
                                 if (message.getSender().equals(user.getUsername())) {
-                                    sentMessages.add(message);
+                                    sMessages.append(message).append("~~~");
                                 } else if (message.getReceiver().equals(user.getUsername())) {
-                                    receivedMessages.add(message);
+                                    rMessages.append(message).append("~~~");
                                 }
                             }
+                            dos.writeUTF(sMessages.toString()); // First send user sent messages to client
+                            dos.writeUTF(rMessages.toString()); // Second send user received messages to client
 
-                            dos.writeUTF(sentMessages.toString()); // First send user sent messages to client
-                            dos.writeUTF(receivedMessages.toString()); // Second send user received messages to client
                             dos.flush();
                         } else {
                             dos.writeUTF("false"); // If user not validated, send false to client
@@ -165,15 +166,19 @@ public class Server implements Runnable {
                         String query = dis.readUTF();
                         ArrayList<User> users = DB_READER.readUsers();
                         ArrayList<User> matches = new ArrayList<>();
+                        String finalString = "[";
                         for (User user : users) {
                             if (user.getUsername().contains(query)) {
+                                finalString += user.toString() + "~~~";
                                 matches.add(user);
                             }
                         }
-                        dos.writeUTF(matches.toString());
+                        try {
+                            dos.writeUTF(finalString.substring(0, finalString.length() - 3) + "]");
+                        } catch (StringIndexOutOfBoundsException e) {
+                            dos.writeUTF("[]");
+                        }
                         dos.flush();
-
-
                     }
                     case "getUser" -> {
                         if (user != null) {
@@ -194,8 +199,34 @@ public class Server implements Runnable {
                         dos.writeBoolean(true);
 
                     }
+                    case "updateFriend" -> {
+                        boolean add = dis.readBoolean();
+                        String friend = dis.readUTF();
+                        if (add) {
+                            user.addFriend(friend);
+                        } else {
+                            user.removeFriend(friend);
+                        }
+                        DB_READER.updateUser(user);
+                        DB_READER.writeUsers();
+//                        dos.writeBoolean(true);
+//                        dos.flush();
+                    }
+                    case "updateBlocked" -> {
+                        boolean add = dis.readBoolean();
+                        String blocked = dis.readUTF();
+                        if (add) {
+                            user.addBlocked(blocked);
+                        } else {
+                            user.removeBlocked(blocked);
+                        }
+                        DB_READER.updateUser(user);
+                        DB_READER.writeUsers();
+//                        dos.writeBoolean(true);
+//                        dos.flush();
+                    }
                     default -> {
-                        System.out.println("Invalid Command");
+                        System.out.println("Invalid Command: " + command);
                         dos.writeUTF("Invalid command");
                         dos.flush();
                     }

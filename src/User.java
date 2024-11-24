@@ -136,6 +136,10 @@ public class User implements UserInterface {
     }
 
     public void blockUser(String newUsername) {
+        if (blocked.length == 0) {
+            blocked = new String[]{newUsername};
+            return;
+        }
         if (newUsername == null || newUsername.isEmpty()) {
             return;
         }
@@ -150,10 +154,45 @@ public class User implements UserInterface {
     }
 
     public void addFriend(String friendName) {
+        if (Arrays.asList(friends).contains(friendName))
+            return;
+        if (friends.length == 0) {
+            friends = new String[]{friendName};
+            return;
+        }
         String[] newFriends = new String[this.friends.length + 1];
         System.arraycopy(this.friends, 0, newFriends, 0, this.friends.length);
         newFriends[this.friends.length] = friendName;
         this.friends = newFriends;
+    }
+
+    public void removeFriend(String friendName) {
+        if (!Arrays.asList(friends).contains(friendName))
+            return;
+        String[] newFriends = new String[this.friends.length - 1];
+        int index = 0;
+        for (String friend : friends) {
+            if (!friend.equals(friendName)) {
+                newFriends[index] = friend;
+                index++;
+            }
+        }
+        this.friends = newFriends;
+    }
+
+    public void removeBlocked(String blockedName) {
+        removeFriend(blockedName.strip());
+        if (!Arrays.asList(blocked).contains(blockedName))
+            return;
+        String[] newBlocked = new String[this.blocked.length - 1];
+        int index = 0;
+        for (String blocked : blocked) {
+            if (!blocked.equals(blockedName)) {
+                newBlocked[index] = blocked;
+                index++;
+            }
+        }
+        this.blocked = newBlocked;
     }
 
     public void addBlocked(String blockedName) {

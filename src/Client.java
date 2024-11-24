@@ -180,7 +180,7 @@ public class Client implements ClientInterface {
 
     public ArrayList<User> convertUsers(String rawData) {
         rawData = rawData.substring(1, rawData.length()-1);
-        String[] splitData = rawData.split(", ");
+        String[] splitData = rawData.split("~~~");
         ArrayList<User> users = new ArrayList<>();
 
         for (String u : splitData) {
@@ -208,14 +208,38 @@ public class Client implements ClientInterface {
         return user;
     }
 
+    public boolean updateFriend(String friend, boolean add) {
+        try {
+            dos.writeUTF("updateFriend");
+            dos.writeBoolean(add);
+            dos.writeUTF(friend);
+            dos.flush();
+            return true;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public boolean updateBlocked(String blocked, boolean add) {
+        try {
+            dos.writeUTF("updateBlocked");
+            dos.writeBoolean(add);
+            dos.writeUTF(blocked);
+            dos.flush();
+            return true;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 
     public String[] toStringArray(String data) {
-        return data.replace("[", "").replace("]", "").split(",");
+        return data.replace("[", "").replace("]", "").split(", ");
     }
 
     private ArrayList<Message> convertMessages(String data) {
         data = data.replace("[", "").replace("]", "");
-        String[] splitData = data.split(", ");
+        String[] splitData = data.split("~~~");
         ArrayList<Message> messages = new ArrayList<>();
 
         for (String m : splitData) {

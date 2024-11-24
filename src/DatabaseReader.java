@@ -243,7 +243,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
     }
 
     public String[] toStringArray(String data) {
-        return data.replace("[", "").replace("]", "").split(",");
+        return data.replace("[", "").replace("]", "").split(", ");
     }
 
     public String getUsersDatabasePath() {
@@ -266,5 +266,11 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
     public byte[] decodePhoto(String photo) {
         return photo != null ? Base64.getDecoder().decode(photo) : null;
+    }
+
+    public boolean updateUser(User newUser) {
+        users.remove(newUser);
+        users.add(newUser);
+        return true;
     }
 }
