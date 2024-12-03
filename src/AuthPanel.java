@@ -3,8 +3,9 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class LoginFrame extends JFrame {
+public class AuthPanel extends JPanel {
     private final Client client;
+    private final MainFrame mainFrame;
     private final JLabel titleLabel = new JLabel("BoilerChat");
     private final JLabel usernameLabel = new JLabel("Username: ");
     private final JLabel passwordLabel = new JLabel("Password: ");
@@ -19,7 +20,7 @@ public class LoginFrame extends JFrame {
             String password;
 
             if (usernameField.getText().equals("") || String.valueOf(passwordField.getPassword()).equals("")) {
-                JOptionPane.showMessageDialog(LoginFrame.this, "Please fill all the fields",
+                JOptionPane.showMessageDialog(AuthPanel.this, "Please fill all the fields",
                         "Error", JOptionPane.ERROR_MESSAGE);
             } else {
                 userName = usernameField.getText();
@@ -28,11 +29,11 @@ public class LoginFrame extends JFrame {
 
                 boolean loggedIn = client.login(userName, password);
                 if (loggedIn) {
-                    User user = client.getUser();
-                    // TODO change menu once logged in
+                    mainFrame.setSize(800, 800);
+                    switchToMain();
                 }
                 if (!loggedIn) {
-                    JOptionPane.showMessageDialog(LoginFrame.this,
+                    JOptionPane.showMessageDialog(AuthPanel.this,
                             "Invalid username or password", "Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
@@ -45,7 +46,7 @@ public class LoginFrame extends JFrame {
             String password;
 
             if (usernameField.getText().equals("") || String.valueOf(passwordField.getPassword()).equals("")) {
-                JOptionPane.showMessageDialog(LoginFrame.this, "Please fill all the fields",
+                JOptionPane.showMessageDialog(AuthPanel.this, "Please fill all the fields",
                         "Error", JOptionPane.ERROR_MESSAGE);
             } else {
                 userName = usernameField.getText();
@@ -54,11 +55,11 @@ public class LoginFrame extends JFrame {
                 boolean registered = client.register(userName, password);
                 if (registered) {
                     client.login(userName, password);
-                    User user = client.getUser();
-                    // TODO change menu once registered
+                    mainFrame.setSize(800, 800);
+                    switchToMain();
                 }
                 if (!registered) {
-                    JOptionPane.showMessageDialog(LoginFrame.this,
+                    JOptionPane.showMessageDialog(AuthPanel.this,
                             "An account with that username already exits", "Error",
                             JOptionPane.ERROR_MESSAGE);
                 }
@@ -66,15 +67,12 @@ public class LoginFrame extends JFrame {
         }
     };
 
-    public LoginFrame() {
-        super("BoilerChat");
-        this.client = new Client();
+    public AuthPanel(MainFrame frame, Client client) {
+        this.client = client;
+        mainFrame = frame;
 
         this.setLayout(new BorderLayout());
         this.setBackground(Color.WHITE);
-        this.setSize(350, 250);
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setTitle("BoilerChat");
 
         JPanel titlePanel = new JPanel();
         titlePanel.setLayout(new FlowLayout());
@@ -111,7 +109,8 @@ public class LoginFrame extends JFrame {
         this.setVisible(true);
     }
 
-    public static void main(String[] args) {
-        new LoginFrame();
+    public void switchToMain() {
+        mainFrame.switchMenus(Menu.MAIN, this, null);
     }
+
 }

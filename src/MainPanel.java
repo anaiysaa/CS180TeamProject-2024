@@ -27,7 +27,6 @@ public class MainPanel extends JPanel implements ActionListener { // TODO: Profi
         this.client = client;
         this.window = window;
         this.setLayout(new BorderLayout());
-        client.login("JohnDoe", "123456"); // Just for testing, when login is implemented this would already happen
         this.currentUser = client.getUser();
 
         receivedMessages = client.getMessages()[1];

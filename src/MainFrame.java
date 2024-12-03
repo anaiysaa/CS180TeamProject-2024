@@ -3,8 +3,7 @@ import java.awt.*;
 
 import static java.lang.Thread.sleep;
 enum Menu {
-    LOGIN,
-    REGISTER,
+    AUTH,
     MAIN,
     MESSAGE,
     PROFILE,
@@ -15,19 +14,18 @@ enum Menu {
 
 public class MainFrame extends JFrame {
     private final Client client = new Client();
-    private final MainPanel mainPanel = new MainPanel(this, client);
-    private final ProfilePanel profileFrame = new ProfilePanel(client.getUser(), this);
+    private final AuthPanel authPanel = new AuthPanel(this, client);
     private FriendPanel friendFrame;
     private BlockPanel blockedFrame;
 
     public MainFrame() {
         super("BoilerChat");
-        this.setSize(800, 800);
+        this.setSize(350, 250);
         this.setLayout(new BorderLayout());
 
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        this.add(new MainPanel(this, client), BorderLayout.CENTER);
+        this.add(authPanel, BorderLayout.CENTER);
         this.setVisible(true);
 
     }
@@ -40,31 +38,33 @@ public class MainFrame extends JFrame {
 
     public void switchMenus(Menu menu, JPanel oldPanel, String userToMessage) { // Call this with an enum when switching to next menu
         switch (menu) {
-            case LOGIN -> {
-                System.out.println("Switched to Login");
-                switchHelper(oldPanel, null); //TODO: Replace with new LoginPanel()
-            }
-            case REGISTER -> {
-                System.out.println("Switched to Register");
-                switchHelper(oldPanel, null); //TODO: Replace with new RegisterPanel()
+            case AUTH -> {
+                this.setSize(800, 800);
+                System.out.println("Switched to Auth");
+                switchHelper(oldPanel, authPanel);
             }
             case MAIN -> {
+                this.setSize(800, 800);
                 System.out.println("Switched to Main");
-                switchHelper(oldPanel, mainPanel);
+                switchHelper(oldPanel, new MainPanel(this, client));
             }
             case MESSAGE -> {
+                this.setSize(800, 800);
                 System.out.println("Switched to Message | User is: " + userToMessage);
                 switchHelper(oldPanel, null); //TODO: Replace with new MessagePanel()
             }
             case PROFILE -> {
-                switchHelper(oldPanel, profileFrame);
+                this.setSize(800, 800);
+                switchHelper(oldPanel, new ProfilePanel(client.getUser(), this));
             }
             case FRIEND -> {
+                this.setSize(800, 800);
                 if (friendFrame == null)
                     friendFrame = new FriendPanel(client.getUser(), this);
                 switchHelper(oldPanel, friendFrame);
             }
             case BLOCKED -> {
+                this.setSize(800, 800);
                 if (blockedFrame == null)
                     blockedFrame = new BlockPanel(client.getUser(), this);
                 switchHelper(oldPanel, blockedFrame);
