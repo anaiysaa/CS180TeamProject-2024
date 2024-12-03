@@ -3,24 +3,25 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class FriendsFrame {
-    private JFrame friendFrame = new JFrame("Friend List");
-    private JPanel panel = new JPanel();
-    private User current;
-    private String[] friends;
+public class FriendPanel extends JPanel {
+    private final MainFrame frame;
+    private final JPanel panel = new JPanel();
+    private final User current;
+    private final String[] friends;
     private int friendCount;
-    private JPanel menu = new JPanel();
-    private JPanel optionPanel = new JPanel();
-    private JButton back = new JButton("<-");
-    private JButton close = new JButton("X");
-    private JButton remove = new JButton("Remove");
-    private JTextField removeField = new JTextField();
+    private final JPanel menu = new JPanel();
+    private final JPanel optionPanel = new JPanel();
+    private final JButton back = new JButton("<-");
+    private final JButton close = new JButton("X");
+    private final JButton remove = new JButton("Remove");
+    private final JTextField removeField = new JTextField();
     protected JButton unfriend = new JButton("Unfriend");
 
 
-    public FriendsFrame(User user) {
+    public FriendPanel(User user, MainFrame frame) {
+        this.frame = frame;
         current = user;
-        friendFrame.setLayout(new BorderLayout());
+        this.setLayout(new BorderLayout());
         friendCount = current.getFriends().length;
         friends = current.getFriends();
         //friends[]
@@ -36,18 +37,12 @@ public class FriendsFrame {
         close.addActionListener(action);
         back.addActionListener(action);
         remove.addActionListener(action);
-        // Addedd all Panels to Frame
+        // Added all Panels to Frame
         menu.add(remove, BorderLayout.CENTER);
         menu.add(close, BorderLayout.EAST);
         menu.add(back, BorderLayout.WEST);
-        friendFrame.add(menu, BorderLayout.NORTH);
-        friendFrame.add(panel);
-        friendFrame.setSize(480, 620);
-
-        friendFrame.setLocationRelativeTo(null);
-        friendFrame.setVisible(true);
-
-
+        this.add(menu, BorderLayout.NORTH);
+        this.add(panel);
     }
 
     ActionListener action = new ActionListener() {
@@ -55,34 +50,39 @@ public class FriendsFrame {
         public void actionPerformed(ActionEvent e) {
             //Closes GUI
             if (e.getSource() == close) {
-                friendFrame.dispose();
+                frame.exit();
             }
             // Goes to Friend Frame
             if (e.getSource() == back) {
-                friendFrame.dispose();
-                new ProfileFrame(current);
+                backHandler();
             }
             // Updates page to remove friend support
             if (e.getSource() == remove) {
-                removeField.setColumns(10);
-                optionPanel.add(unfriend, BorderLayout.WEST);
-                optionPanel.add(removeField, BorderLayout.NORTH);
-                unfriend.addActionListener(action);
-                friendFrame.add(optionPanel, BorderLayout.SOUTH);
-
-                panel.revalidate();
+                removeHandler();
             }
             if (e.getSource() == unfriend) {
-                removeFriend(removeField.getText());
-                friendFrame.dispose();
-                new FriendsFrame(current);
-
-
+                unfriendHandler();
             }
-
-
+            panel.revalidate();
         }
     };
+
+    private void backHandler() {
+        frame.switchMenus(Menu.PROFILE, this, null);
+    }
+
+    private void removeHandler() {
+        removeField.setColumns(10);
+        optionPanel.add(unfriend, BorderLayout.WEST);
+        optionPanel.add(removeField, BorderLayout.NORTH);
+        unfriend.addActionListener(action);
+        this.add(optionPanel, BorderLayout.SOUTH);
+    }
+
+    private void unfriendHandler() {
+        removeFriend(removeField.getText());
+        this.revalidate();
+    }
 
     // Method for Creating friend so that support for additional info can be added
     private void createFriend(String user) {
@@ -122,7 +122,5 @@ public class FriendsFrame {
             newFriendArray[i] = friends[i + n];
         }
         current.setFriends(newFriendArray);
-
-
     }
 }

@@ -1,9 +1,5 @@
-import javax.smartcardio.Card;
 import javax.swing.*;
-import javax.swing.border.Border;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 import static java.lang.Thread.sleep;
 enum Menu {
@@ -12,13 +8,17 @@ enum Menu {
     MAIN,
     MESSAGE,
     PROFILE,
-    // TODO: Add blocked and friends as needed
+    FRIEND,
+    BLOCKED
 }
 
 
 public class MainFrame extends JFrame {
     private final Client client = new Client();
     private final MainPanel mainPanel = new MainPanel(this, client);
+    private final ProfilePanel profileFrame = new ProfilePanel(client.getUser(), this);
+    private FriendPanel friendFrame;
+    private BlockPanel blockedFrame;
 
     public MainFrame() {
         super("CS180 Team Project");
@@ -57,11 +57,25 @@ public class MainFrame extends JFrame {
                 switchHelper(oldPanel, null); //TODO: Replace with new MessagePanel()
             }
             case PROFILE -> {
-                System.out.println("Switched to Profile");
-                switchHelper(oldPanel, null); //TODO: Replace with new ProfilePanel()
+                switchHelper(oldPanel, profileFrame);
+            }
+            case FRIEND -> {
+                if (friendFrame == null)
+                    friendFrame = new FriendPanel(client.getUser(), this);
+                switchHelper(oldPanel, friendFrame);
+            }
+            case BLOCKED -> {
+                if (blockedFrame == null)
+                    blockedFrame = new BlockPanel(client.getUser(), this);
+                switchHelper(oldPanel, blockedFrame);
             }
             default -> throw new RuntimeException("Invalid Enum");
         }
+    }
+
+    public void exit() {
+        client.exit();
+        System.exit(0);
     }
 
     private void switchHelper(JPanel oldPanel, JPanel newPanel) {
