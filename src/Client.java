@@ -27,7 +27,7 @@ public class Client implements ClientInterface {
             dos = new DataOutputStream(socket.getOutputStream());
 
         } catch (IOException e) {
-
+            e.printStackTrace();
             System.out.println("Error connecting to server");
         }
     }

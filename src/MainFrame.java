@@ -21,7 +21,7 @@ public class MainFrame extends JFrame {
     private final MainPanel mainPanel = new MainPanel(this, client);
 
     public MainFrame() {
-        super("CS180 Team Project");
+        super("BoilerChat");
         this.setSize(800, 800);
         this.setLayout(new BorderLayout());
 
