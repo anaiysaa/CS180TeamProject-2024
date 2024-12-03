@@ -21,7 +21,7 @@ public class MainFrame extends JFrame {
     private BlockPanel blockedFrame;
 
     public MainFrame() {
-        super("CS180 Team Project");
+        super("BoilerChat");
         this.setSize(800, 800);
         this.setLayout(new BorderLayout());
 

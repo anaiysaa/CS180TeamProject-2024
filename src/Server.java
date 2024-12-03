@@ -112,14 +112,27 @@ public class Server implements Runnable {
 
                         boolean userRegistered;
 
+                        DB_READER.readUsers();
                         ArrayList<User> users = DB_READER.getUsers();
-                        if (users == null || !users.contains(user))
-                           userRegistered = DB_READER.addUser(user);
-                        else
-                            userRegistered = false;
+                        ArrayList<String> usernames = new ArrayList<>();
 
-                        dos.writeBoolean(userRegistered);
-                        dos.flush();
+                        for (User user : users) {
+                            usernames.add(user.getUsername());
+                        }
+
+                        if (usernames.contains(username)) {
+                            dos.writeBoolean(false);
+                            dos.flush();
+                        } else {
+
+                            if (users == null || !users.contains(user))
+                                userRegistered = DB_READER.addUser(user);
+                            else
+                                userRegistered = false;
+
+                            dos.writeBoolean(userRegistered);
+                            dos.flush();
+                        }
                     }
                     case "getMessages" -> {
                         if (user != null) { // Only get messages if user validated
