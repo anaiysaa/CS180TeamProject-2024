@@ -29,7 +29,6 @@ public class AuthPanel extends JPanel {
 
                 boolean loggedIn = client.login(userName, password);
                 if (loggedIn) {
-                    mainFrame.setSize(800, 800);
                     switchToMain();
                 }
                 if (!loggedIn) {
@@ -55,7 +54,6 @@ public class AuthPanel extends JPanel {
                 boolean registered = client.register(userName, password);
                 if (registered) {
                     client.login(userName, password);
-                    mainFrame.setSize(800, 800);
                     switchToMain();
                 }
                 if (!registered) {
