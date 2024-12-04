@@ -25,7 +25,6 @@ public class AuthPanel extends JPanel {
             } else {
                 userName = usernameField.getText();
                 password = String.valueOf(passwordField.getPassword());
-                System.out.println(password);
 
                 boolean loggedIn = client.login(userName, password);
                 if (loggedIn) {
@@ -58,7 +57,7 @@ public class AuthPanel extends JPanel {
                 }
                 if (!registered) {
                     JOptionPane.showMessageDialog(AuthPanel.this,
-                            "An account with that username already exits", "Error",
+                            "An account with that username already exists", "Error",
                             JOptionPane.ERROR_MESSAGE);
                 }
             }

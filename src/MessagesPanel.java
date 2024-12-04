@@ -79,10 +79,14 @@ public class MessagesPanel extends JPanel{
         JButton sendButton = new JButton("Send");
         sendButton.setForeground(Color.WHITE);
         sendButton.setBackground(new Color(0x040F1B));
+        sendButton.setBorderPainted(false);
+        sendButton.setOpaque(true);
 
-        JButton uploadButton = new JButton("Upload Photo");
+        JButton uploadButton = new JButton("Upload");
         uploadButton.setForeground(Color.WHITE);
         uploadButton.setBackground(new Color(0x040F1B));
+        uploadButton.setBorderPainted(false);
+        uploadButton.setOpaque(true);
         uploadButton.setPreferredSize(new Dimension(120, 30));  // Adjust as needed
 
 // Add the upload button to the input panel
