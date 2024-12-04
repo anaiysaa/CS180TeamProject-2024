@@ -50,6 +50,7 @@ public class MainFrame extends JFrame {
             }
             case MAIN -> {
                 System.out.println("Switched to Main");
+                mainPanel.makeBars("");
                 switchHelper(oldPanel, mainPanel);
             }
             case MESSAGE -> {
@@ -83,6 +84,10 @@ public class MainFrame extends JFrame {
         this.add(newPanel);
         this.revalidate();
         this.repaint();
+    }
+
+    public Client getClient() {
+        return client;
     }
 
     public static void main(String[] args) {

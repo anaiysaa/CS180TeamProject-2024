@@ -215,6 +215,7 @@ public class Server implements Runnable {
                     case "updateFriend" -> {
                         boolean add = dis.readBoolean();
                         String friend = dis.readUTF();
+                        System.out.println("Add is " + add);
                         if (add) {
                             user.addFriend(friend);
                         } else {

@@ -14,7 +14,7 @@ public class MainPanel extends JPanel implements ActionListener { // TODO: Profi
 
     private final MainFrame window;
     private final Client client;
-    private final User currentUser;
+    private User currentUser;
 
     private final JButton profileButton = new JButton("Profile");
     private final JButton xButton = new JButton("X");
@@ -66,7 +66,9 @@ public class MainPanel extends JPanel implements ActionListener { // TODO: Profi
         makeBars("");
     }
 
-    private void makeBars(String query) { // makes list of messages
+    public void makeBars(String query) { // makes list of messages
+        this.currentUser = client.getUser();
+        System.out.println(Arrays.toString(currentUser.getFriends()));
         for(MessageUserBar bar : bars) {
             mainContent.remove(bar);
         }
