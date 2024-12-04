@@ -3,8 +3,7 @@ import java.awt.*;
 
 import static java.lang.Thread.sleep;
 enum Menu {
-    LOGIN,
-    REGISTER,
+    AUTH,
     MAIN,
     MESSAGE,
     PROFILE,
@@ -19,6 +18,7 @@ public class MainFrame extends JFrame {
     private final ProfilePanel profileFrame = new ProfilePanel(client.getUser(), this);
     private FriendPanel friendFrame;
     private BlockPanel blockedFrame;
+    private final AuthPanel authPanel = new AuthPanel(this, client);
 
     public MainFrame() {
         super("BoilerChat");
@@ -27,7 +27,7 @@ public class MainFrame extends JFrame {
 
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        this.add(new MainPanel(this, client), BorderLayout.CENTER);
+        this.add(authPanel, BorderLayout.CENTER);
         this.setVisible(true);
 
     }
@@ -40,13 +40,9 @@ public class MainFrame extends JFrame {
 
     public void switchMenus(Menu menu, JPanel oldPanel, String userToMessage) { // Call this with an enum when switching to next menu
         switch (menu) {
-            case LOGIN -> {
-                System.out.println("Switched to Login");
-                switchHelper(oldPanel, null); //TODO: Replace with new LoginPanel()
-            }
-            case REGISTER -> {
-                System.out.println("Switched to Register");
-                switchHelper(oldPanel, null); //TODO: Replace with new RegisterPanel()
+            case AUTH -> {
+                System.out.println("Switched to Auth");
+                switchHelper(oldPanel, authPanel);
             }
             case MAIN -> {
                 System.out.println("Switched to Main");
