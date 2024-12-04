@@ -15,22 +15,20 @@ enum Menu {
 
 public class MainFrame extends JFrame {
     private final Client client = new Client();
-    private final MainPanel mainPanel = new MainPanel(this, client);
-    private final ProfilePanel profileFrame = new ProfilePanel(client.getUser(), this);
-    private FriendPanel friendFrame;
-    private BlockPanel blockedFrame;
+    private MainPanel mainPanel;
+    private ProfilePanel profilePanel;
+    private FriendPanel friendPanel;
+    private BlockPanel blockedPanel;
     private final AuthPanel authPanel = new AuthPanel(this, client);
 
     public MainFrame() {
         super("BoilerChat");
-        this.setSize(800, 800);
         this.setLayout(new BorderLayout());
-
+        this.setSize(800, 800);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         this.add(authPanel, BorderLayout.CENTER);
         this.setVisible(true);
-
     }
 
     public void switchMenus(Menu menu, JPanel oldPanel) {
@@ -47,7 +45,8 @@ public class MainFrame extends JFrame {
             }
             case MAIN -> {
                 System.out.println("Switched to Main");
-                mainPanel.makeBars("");
+                if (mainPanel == null)
+                    mainPanel = new MainPanel(this, client);
                 switchHelper(oldPanel, mainPanel);
             }
             case MESSAGE -> {
@@ -63,17 +62,19 @@ public class MainFrame extends JFrame {
                 switchHelper(oldPanel, new MessagesPanel(client.getUser(), recipient, client)); //TODO: Replace with new MessagePanel()
             }
             case PROFILE -> {
-                switchHelper(oldPanel, profileFrame);
+                if (profilePanel == null)
+                    profilePanel = new ProfilePanel(client.getUser(), this);
+                switchHelper(oldPanel, profilePanel);
             }
             case FRIEND -> {
-                if (friendFrame == null)
-                    friendFrame = new FriendPanel(client.getUser(), this);
-                switchHelper(oldPanel, friendFrame);
+                if (friendPanel == null)
+                    friendPanel = new FriendPanel(client.getUser(), this);
+                switchHelper(oldPanel, friendPanel);
             }
             case BLOCKED -> {
-                if (blockedFrame == null)
-                    blockedFrame = new BlockPanel(client.getUser(), this);
-                switchHelper(oldPanel, blockedFrame);
+                if (blockedPanel == null)
+                    blockedPanel = new BlockPanel(client.getUser(), this);
+                switchHelper(oldPanel, blockedPanel);
             }
             default -> throw new RuntimeException("Invalid Enum");
         }
