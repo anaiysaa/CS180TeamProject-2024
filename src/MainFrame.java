@@ -45,8 +45,7 @@ public class MainFrame extends JFrame {
             }
             case MAIN -> {
                 System.out.println("Switched to Main");
-                if (mainPanel == null)
-                    mainPanel = new MainPanel(this, client);
+                mainPanel = new MainPanel(this, client);
                 switchHelper(oldPanel, mainPanel);
             }
             case MESSAGE -> {
@@ -67,8 +66,8 @@ public class MainFrame extends JFrame {
                 switchHelper(oldPanel, profilePanel);
             }
             case FRIEND -> {
-                if (friendPanel == null)
-                    friendPanel = new FriendPanel(client.getUser(), this);
+//                if (friendPanel == null)
+                friendPanel = new FriendPanel(client.getUser(), this);
                 switchHelper(oldPanel, friendPanel);
             }
             case BLOCKED -> {

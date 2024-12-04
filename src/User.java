@@ -161,8 +161,12 @@ public class User implements UserInterface {
             return;
         }
         String[] newFriends = new String[this.friends.length + 1];
-        System.arraycopy(this.friends, 0, newFriends, 0, this.friends.length);
+        for (int i = 0; i < this.friends.length; i++) {
+            newFriends[i] = this.friends[i];
+        }
         newFriends[this.friends.length] = friendName;
+//        System.arraycopy(this.friends, 0, newFriends, 0, this.friends.length);
+//        newFriends[this.friends.length] = friendName;
         this.friends = newFriends;
     }
 
