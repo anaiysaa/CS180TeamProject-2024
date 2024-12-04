@@ -19,7 +19,8 @@ Based on commands sent from client, it searches, updates, and sends information 
 Client: 
 The client allows a user to connect and send information to the server. All commands have been coded as methods
 and will be implemented in the GUI phase, where a method will be called based on the button pressed. Currently
-only an exit method using scanner has been implemented as an example of how methods will be called but with the GUI.
+only an exit method using scanner has been implemented as an example of how methods will be called but with the GUI, 
+but methods are tested in client tests.
 Possible commands include:
 - registration (only unique usernames are allowed)
 - login

@@ -17,7 +17,7 @@ interface ClientInterface {
 
     ArrayList<Message>[] getMessages();
 
-    boolean sendMessage(Message m);
+    boolean sendMessage(String sender, String receiver, String message, byte[] photo);
 
     boolean deleteMessage(int id);
 

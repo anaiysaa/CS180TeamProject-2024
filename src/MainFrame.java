@@ -1,5 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
 import static java.lang.Thread.sleep;
 enum Menu {
@@ -51,7 +52,15 @@ public class MainFrame extends JFrame {
             }
             case MESSAGE -> {
                 System.out.println("Switched to Message | User is: " + userToMessage);
-                switchHelper(oldPanel, null); //TODO: Replace with new MessagePanel()
+                ArrayList<User> containsUsername = client.searchUser(userToMessage); //gets all users with username that contains userToMessage string
+                User recipient = null;
+                for (User user : containsUsername) { //find exact match
+                    if (user.getUsername().equals(userToMessage)) {
+                        recipient = user;
+                        break;
+                    }
+                }
+                switchHelper(oldPanel, new MessagesPanel(client.getUser(), recipient, client)); //TODO: Replace with new MessagePanel()
             }
             case PROFILE -> {
                 switchHelper(oldPanel, profileFrame);

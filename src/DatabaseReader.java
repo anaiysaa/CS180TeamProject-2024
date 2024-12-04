@@ -106,18 +106,22 @@ public class DatabaseReader implements DatabaseReaderInterface {
     public synchronized ArrayList<Message> readMessages() {
         readUsers();
         messages = new ArrayList<>();
-
+        int maxInteger = 0;
         try (BufferedReader bf = new BufferedReader(new FileReader(this.messageDatabasePath))) {
             String line;
 
             while ((line = bf.readLine()) != null) {
                 //int id;int sender;int receiver;String message
                 String[] messageData = line.split(";");
-                int id = messageId.incrementAndGet();
+                int id = Integer.parseInt(messageData[0]);
                 String sender = messageData[1];
                 String receiver = messageData[2];
                 String message = messageData[3];
                 String photo = messageData[4]; //database reading will only handle already encoded photos
+
+                if (id > maxInteger) {
+                    maxInteger = id;
+                }
 
                 //checks if message sender is blocked by receiver
                 User receiverUser = null;
@@ -135,6 +139,8 @@ public class DatabaseReader implements DatabaseReaderInterface {
                     messages.add(new Message(id, sender, receiver, message, photo));
                 }
             }
+
+            messageId.set(maxInteger);  //update next message id
 
         } catch (IOException e) {
             return null;
@@ -272,5 +278,9 @@ public class DatabaseReader implements DatabaseReaderInterface {
         users.remove(newUser);
         users.add(newUser);
         return true;
+    }
+
+    public ArrayList<Message> getMessages(){
+        return this.messages;
     }
 }

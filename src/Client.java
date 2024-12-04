@@ -125,7 +125,9 @@ public class Client implements ClientInterface {
             dos.writeUTF("getMessages");
             dos.flush();
             String data = dis.readUTF();
-            if (data.equals("false")) return null;
+            if (data.equals("false")) {
+                return null;
+            }
             ArrayList<Message> sentMessages = convertMessages(data);
             ArrayList<Message> receivedMessages = convertMessages(dis.readUTF());
             return new ArrayList[]{sentMessages, receivedMessages};
@@ -134,10 +136,18 @@ public class Client implements ClientInterface {
         }
     }
 
-    public boolean sendMessage(Message m) {
+    public boolean sendMessage(String sender, String receiver, String message, byte[] photo) {
         try {
             dos.writeUTF("sendMessage");
-            dos.writeUTF(m.toString());
+            String s = "%s;%s;%s";
+            dos.writeUTF(String.format(s, sender, receiver, message));
+
+            if (photo == null){
+                dos.writeInt(-1);
+            } else {
+                dos.writeInt(photo.length);
+                dos.write(photo);
+            }
             dos.flush();
             return dis.readBoolean();
         } catch (IOException e) {
@@ -244,12 +254,12 @@ public class Client implements ClientInterface {
 
         for (String m : splitData) {
             if (m.isEmpty()) continue;
-
+            int id = Integer.parseInt(m.split(";")[0]);
             String sender = m.split(";")[1];
             String receiver = m.split(";")[2];
             String content = m.split(";")[3];
             String photo = m.split(";")[4];
-            messages.add(new Message(sender, receiver, content, photo));
+            messages.add(new Message(id, sender, receiver, content, photo));
         }
         return messages;
     }

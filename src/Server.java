@@ -157,14 +157,21 @@ public class Server implements Runnable {
                     }
                     case "sendMessage" -> {
                         String message = dis.readUTF();
-                        //int id, String sender, String receiver, String message, String photo
+                        //String sender, String receiver, String message
                         String[] dataSplit = message.split(";");
-                        String sender = dataSplit[1];
-                        String receiver = dataSplit[2];
-                        String messageText = dataSplit[3];
-                        String photo = dataSplit[4];
-
-                        boolean messageAdded = DB_READER.addMessage(sender, receiver, messageText, photo);
+                        String sender = dataSplit[0];
+                        String receiver = dataSplit[1];
+                        String messageText = dataSplit[2];
+                        boolean messageAdded;
+                        int length = dis.readInt();
+                        if (length == -1){
+                            messageAdded = DB_READER.addMessage(sender, receiver, messageText);
+                        } else {
+                            byte[] image = new byte[length];
+                            dis.readFully(image);
+                            System.out.println("recieved photo bytes");
+                            messageAdded = DB_READER.addMessage(sender, receiver, messageText, image);
+                        }
 
                         dos.writeBoolean(messageAdded);
                         dos.flush();
