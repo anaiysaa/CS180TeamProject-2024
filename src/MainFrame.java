@@ -24,7 +24,7 @@ public class MainFrame extends JFrame {
     public MainFrame() {
         super("BoilerChat");
         this.setLayout(new BorderLayout());
-        this.setSize(800, 800);
+        this.setSize(350, 250);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         this.add(authPanel, BorderLayout.CENTER);
@@ -40,15 +40,18 @@ public class MainFrame extends JFrame {
     public void switchMenus(Menu menu, JPanel oldPanel, String userToMessage) { // Call this with an enum when switching to next menu
         switch (menu) {
             case AUTH -> {
+                this.setSize(800, 800);
                 System.out.println("Switched to Auth");
                 switchHelper(oldPanel, authPanel);
             }
             case MAIN -> {
+                this.setSize(800, 800);
                 System.out.println("Switched to Main");
                 mainPanel = new MainPanel(this, client);
                 switchHelper(oldPanel, mainPanel);
             }
             case MESSAGE -> {
+                this.setSize(800, 800);
                 System.out.println("Switched to Message | User is: " + userToMessage);
                 ArrayList<User> containsUsername = client.searchUser(userToMessage); //gets all users with username that contains userToMessage string
                 User recipient = null;
@@ -58,18 +61,22 @@ public class MainFrame extends JFrame {
                         break;
                     }
                 }
-                switchHelper(oldPanel, new MessagesPanel(client.getUser(), recipient, client)); //TODO: Replace with new MessagePanel()
+                switchHelper(oldPanel, new MessagesPanel(client.getUser(), recipient, client, this)); //TODO: Replace with new MessagePanel()
             }
             case PROFILE -> {
+                this.setSize(800, 800);
                 profilePanel = new ProfilePanel(client.getUser(), this);
                 switchHelper(oldPanel, profilePanel);
             }
             case FRIEND -> {
+                this.setSize(800, 800);
                 friendPanel = new FriendPanel(client.getUser(), this);
                 switchHelper(oldPanel, friendPanel);
             }
             case BLOCKED -> {
+                this.setSize(800, 800);
                 blockedPanel = new BlockPanel(client.getUser(), this);
+
                 switchHelper(oldPanel, blockedPanel);
             }
             default -> throw new RuntimeException("Invalid Enum");

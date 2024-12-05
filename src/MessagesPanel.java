@@ -1,7 +1,9 @@
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -9,7 +11,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 
 public class MessagesPanel extends JPanel{
-    //private MainFrame frame;
+    private MainFrame frame;
     private Client client;
     private User user;
     private User user2;
@@ -18,8 +20,8 @@ public class MessagesPanel extends JPanel{
     private JScrollPane messagePane;
     private ArrayList<Message> chatMessages;
 
-    public MessagesPanel(User user, User recipient, Client client ) {
-        //this.frame = frame;
+    public MessagesPanel(User user, User recipient, Client client, MainFrame frame ) {
+        this.frame = frame;
         this.client = client;
         this.user = user;
         this.user2 = recipient;
@@ -77,15 +79,19 @@ public class MessagesPanel extends JPanel{
         textMessageField = new JTextField();
 
         JButton sendButton = new JButton("Send");
+        sendButton.setOpaque(true);
+        sendButton.setBorderPainted(false);
         sendButton.setForeground(Color.WHITE);
         sendButton.setBackground(new Color(0x040F1B));
 
         JButton uploadButton = new JButton("Upload Photo");
+        uploadButton.setOpaque(true);
+        uploadButton.setBorderPainted(false);
         uploadButton.setForeground(Color.WHITE);
         uploadButton.setBackground(new Color(0x040F1B));
         uploadButton.setPreferredSize(new Dimension(120, 30));  // Adjust as needed
 
-// Add the upload button to the input panel
+    // Add the upload button to the input panel
         inputPanel.add(uploadButton, BorderLayout.WEST);
 
         inputPanel.add(textMessageField, BorderLayout.CENTER);
@@ -113,12 +119,90 @@ public class MessagesPanel extends JPanel{
             }
         });
 
+        backButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                goBack();
+            }
+        });
+
+        uploadButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                sendPhotoMessage();
+            }
+        });
+
         //start scroller at bottom
         SwingUtilities.invokeLater(() -> {
             messagePane.revalidate();
             JScrollBar verticalScrollBar = messagePane.getVerticalScrollBar();
             verticalScrollBar.setValue(verticalScrollBar.getMaximum());
         });
+    }
+
+    public void goBack (){
+        frame.switchMenus(Menu.MAIN, this, null);
+    }
+
+    public void sendPhotoMessage(){
+        JFileChooser fileChooser = new JFileChooser();
+        fileChooser.setDialogTitle("Select a photo");
+        fileChooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Image files", "jpg", "png", "gif", "bmp"));
+
+        int result = fileChooser.showOpenDialog(null);
+
+        if (result == JFileChooser.APPROVE_OPTION) {
+            File selectedFile = fileChooser.getSelectedFile();
+            try {
+                Image image = ImageIO.read(selectedFile);
+                int imageWidth = image.getWidth(null);
+                int imageHeight = image.getHeight(null);
+
+                // Scale image  if height or width greater than 500 pixels
+                if (imageHeight > 100 && imageWidth > 100) {
+                    imageHeight = (int) (imageHeight * 0.25);
+                    imageWidth = (int) (imageWidth * 0.25);
+                } else if (imageHeight > 100) {
+                    imageHeight = (int) (imageHeight * 0.25);
+                } else if (imageWidth > 100) {
+                    imageWidth = (int) (imageWidth * 0.25);
+                }
+
+                Image resizedImage = image.getScaledInstance(imageWidth, imageHeight, Image.SCALE_DEFAULT);
+
+                JPanel imagePanel = new JPanel() {
+                    @Override
+                    protected void paintComponent(Graphics g) {
+                        super.paintComponent(g);
+                        g.drawImage(resizedImage, 0, 0, null);
+                    }
+                };
+
+                imagePanel.setPreferredSize(new Dimension(resizedImage.getWidth(null), resizedImage.getHeight(null)));
+
+                // Create the confirmation dialog
+                int option = JOptionPane.showConfirmDialog(
+                        null,
+                        imagePanel,
+                        "Preview of Photo selected:",
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.PLAIN_MESSAGE
+                );
+
+                if (option == JOptionPane.YES_OPTION) {
+                    // User confirmed to send the photo
+                } else {
+                    // User cancelled the action
+                    JOptionPane.showMessageDialog(null, "Photo not sent.");
+                }
+
+            } catch (IOException e) {
+                e.printStackTrace();
+                JOptionPane.showMessageDialog(null, "Failed to load image.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+
+        }
     }
 
     public void updateMessageChanges(){
