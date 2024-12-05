@@ -95,7 +95,7 @@ public class MainPanel extends JPanel implements ActionListener { // TODO: Profi
             User u = contains(queriedUsers, m.getSender());
 
             if (!users.containsKey(m.getSender()) && u != null) {
-                if (Arrays.asList(currentUser.getBlocked()).contains(u.getUsername())) {
+                if (contains(currentUser.getBlocked(), m.getSender().trim()) != null) {
                     continue;
                 }
                 users.put(m.getSender(), u);

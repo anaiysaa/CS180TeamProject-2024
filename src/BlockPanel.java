@@ -38,7 +38,7 @@ public class BlockPanel extends JPanel {
 
     private void createBlocked() {
         for (int i = 0; i < blocked.length; i++) {
-            bars[i] = new UserBar(blocked[i], frame.getClient(), true);
+            bars[i] = new UserBar(blocked[i], frame.getClient(), false);
 //            if (i < 10)
             panel.add(bars[i]);
         }
