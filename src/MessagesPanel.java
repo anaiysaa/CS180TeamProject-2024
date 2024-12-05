@@ -77,10 +77,14 @@ public class MessagesPanel extends JPanel{
         textMessageField = new JTextField();
 
         JButton sendButton = new JButton("Send");
+        sendButton.setOpaque(true);
+        sendButton.setBorderPainted(false);
         sendButton.setForeground(Color.WHITE);
         sendButton.setBackground(new Color(0x040F1B));
 
-        JButton uploadButton = new JButton("Upload Photo");
+        JButton uploadButton = new JButton("Upload");
+        uploadButton.setOpaque(true);
+        uploadButton.setBorderPainted(false);
         uploadButton.setForeground(Color.WHITE);
         uploadButton.setBackground(new Color(0x040F1B));
         uploadButton.setPreferredSize(new Dimension(120, 30));  // Adjust as needed

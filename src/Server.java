@@ -79,7 +79,8 @@ public class Server implements Runnable {
 
                         User unconfirmedUser = new User(username, password);
 
-                        ArrayList<User> users = DB_READER.readUsers();
+                       DB_READER.readUsers();
+                       ArrayList<User> users = DB_READER.getUsers();
 
                         valid = users.contains(unconfirmedUser);
 
