@@ -1,7 +1,9 @@
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -82,7 +84,7 @@ public class MessagesPanel extends JPanel{
         sendButton.setForeground(Color.WHITE);
         sendButton.setBackground(new Color(0x040F1B));
 
-        JButton uploadButton = new JButton("Upload");
+        JButton uploadButton = new JButton("Upload Photo");
         uploadButton.setOpaque(true);
         uploadButton.setBorderPainted(false);
         uploadButton.setForeground(Color.WHITE);
@@ -124,6 +126,13 @@ public class MessagesPanel extends JPanel{
             }
         });
 
+        uploadButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                sendPhotoMessage();
+            }
+        });
+
         //start scroller at bottom
         SwingUtilities.invokeLater(() -> {
             messagePane.revalidate();
@@ -134,6 +143,51 @@ public class MessagesPanel extends JPanel{
 
     public void goBack (){
         frame.switchMenus(Menu.MAIN, this, null);
+    }
+
+    public void sendPhotoMessage(){
+        JFileChooser fileChooser = new JFileChooser();
+        fileChooser.setDialogTitle("Select a photo");
+        fileChooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Image files", "jpg", "png", "gif", "bmp"));
+
+        int result = fileChooser.showOpenDialog(null);
+
+        if (result == JFileChooser.APPROVE_OPTION) {
+            File selectedFile = fileChooser.getSelectedFile();
+            try {
+                Image image = ImageIO.read(selectedFile);
+                JPanel imagePanel = new JPanel() {
+                    @Override
+                    protected void paintComponent(Graphics g) {
+                        super.paintComponent(g);
+                        g.drawImage(image, 0, 0, null);
+                    }
+                };
+
+                imagePanel.setPreferredSize(new Dimension(image.getWidth(null), image.getHeight(null)));
+
+                // Create the confirmation dialog
+                int option = JOptionPane.showConfirmDialog(
+                        null,
+                        imagePanel,
+                        "Preview of Photo selected:",
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.PLAIN_MESSAGE
+                );
+
+                if (option == JOptionPane.YES_OPTION) {
+                    // User confirmed to send the photo
+                } else {
+                    // User cancelled the action
+                    JOptionPane.showMessageDialog(null, "Photo not sent.");
+                }
+
+            } catch (IOException e) {
+                e.printStackTrace();
+                JOptionPane.showMessageDialog(null, "Failed to load image.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+
+        }
     }
 
     public void updateMessageChanges(){
