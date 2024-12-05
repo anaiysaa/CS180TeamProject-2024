@@ -195,12 +195,13 @@ public class MessagesPanel extends JPanel{
 
                 if (option == JOptionPane.YES_OPTION) {
                     // User confirmed to send the photo
-                    BufferedImage bufferedImage = new BufferedImage(resizedImage.getWidth(null), resizedImage.getHeight(null), BufferedImage.TYPE_INT_ARGB);
+
+                    // Convert Image to BufferedImage
+                    BufferedImage bufferedImage = new BufferedImage(imageWidth, imageHeight, BufferedImage.TYPE_INT_ARGB);
                     Graphics2D g = bufferedImage.createGraphics();
                     g.drawImage(resizedImage, 0, 0, null);
                     g.dispose();
 
-                    bufferedImage.getGraphics().drawImage(bufferedImage, 0, 0, null);
                     ByteArrayOutputStream baos = new ByteArrayOutputStream();
                     ImageIO.write(bufferedImage, "jpg", baos); // Save as JPEG (adjust format if needed)
 
