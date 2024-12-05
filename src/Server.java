@@ -140,14 +140,10 @@ public class Server implements Runnable {
                             StringBuilder sMessages = new StringBuilder();
                             StringBuilder rMessages = new StringBuilder();
                             for (Message message : allMessages) {
-                                if (message.getPhoto() == "None") {
-                                    if (message.getSender().equals(user.getUsername())) {
-                                        sMessages.append(message).append("~~~");
-                                    } else if (message.getReceiver().equals(user.getUsername())) {
-                                        rMessages.append(message).append("~~~");
-                                    }
-                                } else {
-
+                                if (message.getSender().equals(user.getUsername())) {
+                                    sMessages.append(message).append("~~~");
+                                } else if (message.getReceiver().equals(user.getUsername())) {
+                                    rMessages.append(message).append("~~~");
                                 }
                             }
                             dos.writeUTF(sMessages.toString()); // First send user sent messages to client
@@ -165,16 +161,16 @@ public class Server implements Runnable {
                         String[] dataSplit = message.split(";");
                         String sender = dataSplit[0];
                         String receiver = dataSplit[1];
+                        String messageText = dataSplit[2];
                         boolean messageAdded;
                         int length = dis.readInt();
                         if (length == -1){
-                            String messageText = dataSplit[2];
                             messageAdded = DB_READER.addMessage(sender, receiver, messageText);
                         } else {
                             byte[] image = new byte[length];
                             dis.readFully(image);
                             System.out.println("recieved photo bytes");
-                            messageAdded = DB_READER.addMessage(sender, receiver, "", image);
+                            messageAdded = DB_READER.addMessage(sender, receiver, messageText, image);
                         }
 
                         dos.writeBoolean(messageAdded);

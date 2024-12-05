@@ -140,9 +140,6 @@ public class Client implements ClientInterface {
         try {
             dos.writeUTF("sendMessage");
             String s = "%s;%s;%s";
-            if (message == null){
-                message = "";
-            }
             dos.writeUTF(String.format(s, sender, receiver, message));
 
             if (photo == null){

@@ -2,7 +2,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -10,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 
 public class MessagesPanel extends JPanel{
-    private MainFrame frame;
+    //private MainFrame frame;
     private Client client;
     private User user;
     private User user2;
@@ -19,8 +18,8 @@ public class MessagesPanel extends JPanel{
     private JScrollPane messagePane;
     private ArrayList<Message> chatMessages;
 
-    public MessagesPanel(User user, User recipient, Client client, MainFrame frame) {
-        this.frame = frame;
+    public MessagesPanel(User user, User recipient, Client client ) {
+        //this.frame = frame;
         this.client = client;
         this.user = user;
         this.user2 = recipient;
@@ -90,6 +89,7 @@ public class MessagesPanel extends JPanel{
         uploadButton.setOpaque(true);
         uploadButton.setPreferredSize(new Dimension(120, 30));  // Adjust as needed
 
+// Add the upload button to the input panel
         inputPanel.add(uploadButton, BorderLayout.WEST);
 
         inputPanel.add(textMessageField, BorderLayout.CENTER);
@@ -117,57 +117,12 @@ public class MessagesPanel extends JPanel{
             }
         });
 
-        backButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                goBack();
-            }
-        });
-
-        uploadButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                JFileChooser fileChooser = new JFileChooser();
-                fileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
-                int returnValue = fileChooser.showOpenDialog(MessagesPanel.this);
-
-                if (returnValue == JFileChooser.APPROVE_OPTION) {
-                    File selectedFile = fileChooser.getSelectedFile();
-                    sendPhotoMessage(selectedFile);
-                }
-            }
-        });
-
         //start scroller at bottom
         SwingUtilities.invokeLater(() -> {
             messagePane.revalidate();
             JScrollBar verticalScrollBar = messagePane.getVerticalScrollBar();
             verticalScrollBar.setValue(verticalScrollBar.getMaximum());
         });
-    }
-
-    public void sendPhotoMessage(File selectedFile){
-        try {
-            byte[] imageData = Files.readAllBytes(selectedFile.toPath());
-            String sender = user.getUsername();
-            String receiver = user2.getUsername();
-
-            boolean success = client.sendMessage(sender, receiver, null, imageData);
-
-            if (success) {
-                JOptionPane.showMessageDialog(this, "Photo sent!");
-                displayMessages();
-            } else {
-                JOptionPane.showMessageDialog(this, "Error sending photo.");
-            }
-        } catch (IOException e) {
-            JOptionPane.showMessageDialog(this, "Error reading the image file.");
-            e.printStackTrace();
-        }
-    }
-
-    public void goBack (){
-        frame.switchMenus(Menu.MAIN, this, null);
     }
 
     public void updateMessageChanges(){
@@ -218,59 +173,51 @@ public class MessagesPanel extends JPanel{
         if (chatMessages != null) {
             for (Message message : chatMessages) {
                 String[] splitMessage = message.toString().split(";");
-                JLabel messageLabel = new JLabel(message.getMessage());
-                JPanel messagePanel = new JPanel();
 
                 if (splitMessage[4].equals("None")) { // if no photo
-                    messageLabel.setFont(new Font("Arial", Font.PLAIN, 15));
+                    JLabel messageLabel = new JLabel(message.getMessage());
+                    messageLabel.setFont(new Font("Arial", Font.PLAIN, 15)); // Set message text size
 
+                    JPanel messagePanel = new JPanel();
                     messagePanel.setBackground(new Color(0xFAF2DF));
                     messagePanel.setLayout(new FlowLayout());
                     messageLabel.setOpaque(true);
                     messageLabel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
 
-                } else {
-                    byte[] imageBytes = message.decodePhoto();
-                    ImageIcon imageIcon = new ImageIcon(imageBytes);
-                    Image scaledImage = imageIcon.getImage().getScaledInstance(200, 200, Image.SCALE_SMOOTH);
-                    JLabel imageLabel = new JLabel(new ImageIcon(scaledImage));
-                    messagePanel.add(imageLabel);
-                }
+                    JButton deleteButton = new JButton("x");
 
-                JButton deleteButton = new JButton("x");
+                    //make delete button less ugly
+                    deleteButton.setPreferredSize(new Dimension(15, 15));
+                    deleteButton.setFont(new Font("Arial", Font.BOLD, 12));
+                    deleteButton.setMargin(new Insets(0, 0, 0, 0));
+                    deleteButton.setBorderPainted(true);
+                    deleteButton.setFocusPainted(false);
+                    deleteButton.setOpaque(true);
+                    deleteButton.setBackground(Color.WHITE);
+                    deleteButton.setForeground(Color.lightGray);
 
-                //make delete button less ugly
-                deleteButton.setPreferredSize(new Dimension(15, 15));
-                deleteButton.setFont(new Font("Arial", Font.BOLD, 12));
-                deleteButton.setMargin(new Insets(0, 0, 0, 0));
-                deleteButton.setBorderPainted(true);
-                deleteButton.setFocusPainted(false);
-                deleteButton.setOpaque(true);
-                deleteButton.setBackground(Color.WHITE);
-                deleteButton.setForeground(Color.lightGray);
+                    // Add a listener to the delete button
+                    deleteButton.addActionListener(new ActionListener() {
+                        @Override
+                        public void actionPerformed(ActionEvent e) {
+                            deleteMessage(message.getId());
+                        }
+                    });
 
-                // Add a listener to the delete button
-                deleteButton.addActionListener(new ActionListener() {
-                    @Override
-                    public void actionPerformed(ActionEvent e) {
-                        deleteMessage(message.getId());
+                    if (splitMessage[2].equals(user2.getUsername())) { //sent by user
+                        messageLabel.setBackground(new Color(0x99BDBD));
+                        messagePanel.setLayout(new FlowLayout(FlowLayout.RIGHT)); // Align to the right
+                        messagePanel.add(messageLabel);
+                        messagePanel.add(deleteButton);
                     }
-                });
-
-                if (splitMessage[2].equals(user2.getUsername())) { //sent by user
-                    messageLabel.setBackground(new Color(0x99BDBD));
-                    messagePanel.setLayout(new FlowLayout(FlowLayout.RIGHT)); // Align to the right
-                    messagePanel.add(messageLabel);
-                    messagePanel.add(deleteButton);
+                    if (splitMessage[2].equals(user.getUsername())) { //received by user
+                        messageLabel.setBackground(new Color(0xF5BDC6));
+                        messagePanel.setLayout(new FlowLayout(FlowLayout.LEFT)); // Align to the right
+                        messagePanel.add(deleteButton);
+                        messagePanel.add(messageLabel);
+                    }
+                    chatPanel.add(messagePanel);
                 }
-                if (splitMessage[2].equals(user.getUsername())) { //received by user
-                    messageLabel.setBackground(new Color(0xF5BDC6));
-                    messagePanel.setLayout(new FlowLayout(FlowLayout.LEFT)); // Align to the right
-                    messagePanel.add(deleteButton);
-                    messagePanel.add(messageLabel);
-                }
-
-                chatPanel.add(messagePanel);
             }
         }
 
