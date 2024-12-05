@@ -1,16 +1,12 @@
-import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.image.BufferedImage;
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.Comparator;
 
 public class MessagesPanel extends JPanel{
@@ -152,22 +148,11 @@ public class MessagesPanel extends JPanel{
 
     public void sendPhotoMessage(File selectedFile){
         try {
-            BufferedImage originalImage = ImageIO.read(selectedFile);
-
-            // Scale the image
-            Image scaledImage = originalImage.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
-
-            // Convert back
-            BufferedImage resizedImage = new BufferedImage(100, 100, BufferedImage.TYPE_INT_RGB);
-            resizedImage.getGraphics().drawImage(scaledImage, 0, 0, null);
-
-            ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            ImageIO.write(resizedImage, "jpg", baos); // Save as JPEG (adjust format if needed)
-
+            byte[] imageData = Files.readAllBytes(selectedFile.toPath());
             String sender = user.getUsername();
             String receiver = user2.getUsername();
 
-            boolean success = client.sendMessage(sender, receiver, null, baos.toByteArray());
+            boolean success = client.sendMessage(sender, receiver, null, imageData);
 
             if (success) {
                 JOptionPane.showMessageDialog(this, "Photo sent!");
