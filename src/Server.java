@@ -169,7 +169,7 @@ public class Server implements Runnable {
                             messageAdded = DB_READER.addMessage(sender, receiver, messageText);
                         } else {
                             byte[] image = new byte[length];
-                            dis.readFully(image);
+                            image = dis.readNBytes(length);
                             System.out.println("recieved photo bytes");
                             messageAdded = DB_READER.addMessage(sender, receiver, messageText, image);
                         }
