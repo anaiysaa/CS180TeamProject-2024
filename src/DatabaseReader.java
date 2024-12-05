@@ -72,11 +72,8 @@ public class DatabaseReader implements DatabaseReaderInterface {
     public synchronized void writeUsers() {
         try (PrintWriter pw = new PrintWriter(new FileOutputStream(this.usersDatabasePath))) {
             for (User myUser : users) {
-                String friends = Arrays.toString(myUser.getFriends()).replace(", ", ",");
-                String blocked = Arrays.toString(myUser.getBlocked()).replace(", ", ",");
-
                 String userString = myUser.getUsername() + ";" + myUser.getPassword() + ";" + myUser.getImage() +
-                        ";" + friends + ";" + blocked;
+                        ";" + Arrays.toString(myUser.getFriends()) + ";" + Arrays.toString(myUser.getBlocked());
                 pw.println(userString);
                 pw.flush();
             }
@@ -252,7 +249,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
     }
 
     public String[] toStringArray(String data) {
-        return data.replace("[", "").replace("]", "").split(",");
+        return data.replace("[", "").replace("]", "").split(", ");
     }
 
     public String getUsersDatabasePath() {

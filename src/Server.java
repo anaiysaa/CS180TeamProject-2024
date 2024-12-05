@@ -222,6 +222,7 @@ public class Server implements Runnable {
                     case "updateFriend" -> {
                         boolean add = dis.readBoolean();
                         String friend = dis.readUTF();
+                        System.out.println("Add is " + add);
                         if (add) {
                             user.addFriend(friend);
                         } else {
@@ -229,6 +230,8 @@ public class Server implements Runnable {
                         }
                         DB_READER.updateUser(user);
                         DB_READER.writeUsers();
+//                        dos.writeBoolean(true);
+//                        dos.flush();
                     }
                     case "updateBlocked" -> {
                         boolean add = dis.readBoolean();
