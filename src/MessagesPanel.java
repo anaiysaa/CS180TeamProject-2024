@@ -197,7 +197,7 @@ public class MessagesPanel extends JPanel{
                     // User confirmed to send the photo
 
                     // Convert Image to BufferedImage
-                    BufferedImage bufferedImage = new BufferedImage(imageWidth, imageHeight, BufferedImage.TYPE_INT_ARGB);
+                    BufferedImage bufferedImage = new BufferedImage(imageWidth, imageHeight, BufferedImage.TYPE_INT_RGB);
                     Graphics2D g = bufferedImage.createGraphics();
                     g.drawImage(resizedImage, 0, 0, null);
                     g.dispose();
