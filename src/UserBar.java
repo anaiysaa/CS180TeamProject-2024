@@ -25,9 +25,9 @@ public class UserBar extends JPanel implements ActionListener {
         if (e.getSource().equals(removeUser)) {
             System.out.println(name.getText());
             if (this.friend)
-                client.updateFriend(name.getText(), false);
+                client.updateFriend(name.getText().trim(), false);
             else
-                client.updateBlocked(name.getText(), false);
+                client.updateBlocked(name.getText().trim(), false);
             this.hide();
         }
     }
