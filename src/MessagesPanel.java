@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 
 public class MessagesPanel extends JPanel{
-    //private MainFrame frame;
+    private MainFrame frame;
     private Client client;
     private User user;
     private User user2;
@@ -18,8 +18,8 @@ public class MessagesPanel extends JPanel{
     private JScrollPane messagePane;
     private ArrayList<Message> chatMessages;
 
-    public MessagesPanel(User user, User recipient, Client client ) {
-        //this.frame = frame;
+    public MessagesPanel(User user, User recipient, Client client, MainFrame frame ) {
+        this.frame = frame;
         this.client = client;
         this.user = user;
         this.user2 = recipient;
@@ -89,7 +89,7 @@ public class MessagesPanel extends JPanel{
         uploadButton.setBackground(new Color(0x040F1B));
         uploadButton.setPreferredSize(new Dimension(120, 30));  // Adjust as needed
 
-// Add the upload button to the input panel
+    // Add the upload button to the input panel
         inputPanel.add(uploadButton, BorderLayout.WEST);
 
         inputPanel.add(textMessageField, BorderLayout.CENTER);
@@ -117,12 +117,23 @@ public class MessagesPanel extends JPanel{
             }
         });
 
+        backButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                goBack();
+            }
+        });
+
         //start scroller at bottom
         SwingUtilities.invokeLater(() -> {
             messagePane.revalidate();
             JScrollBar verticalScrollBar = messagePane.getVerticalScrollBar();
             verticalScrollBar.setValue(verticalScrollBar.getMaximum());
         });
+    }
+
+    public void goBack (){
+        frame.switchMenus(Menu.MAIN, this, null);
     }
 
     public void updateMessageChanges(){

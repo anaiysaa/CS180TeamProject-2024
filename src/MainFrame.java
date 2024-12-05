@@ -62,7 +62,7 @@ public class MainFrame extends JFrame {
                         break;
                     }
                 }
-                switchHelper(oldPanel, new MessagesPanel(client.getUser(), recipient, client)); //TODO: Replace with new MessagePanel()
+                switchHelper(oldPanel, new MessagesPanel(client.getUser(), recipient, client, this)); //TODO: Replace with new MessagePanel()
             }
             case PROFILE -> {
                 this.setSize(800, 800);
