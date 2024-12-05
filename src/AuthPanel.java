@@ -70,12 +70,13 @@ public class AuthPanel extends JPanel {
         mainFrame = frame;
 
         this.setLayout(new BorderLayout());
-        this.setBackground(Color.WHITE);
+        this.setBackground(new Color(0xFAF2DF));
 
         JPanel titlePanel = new JPanel();
         titlePanel.setLayout(new FlowLayout());
-        Font bold = new Font(titleLabel.getFont().getName(), Font.BOLD, titleLabel.getFont().getSize() + 10);
-        titleLabel.setFont(bold);
+        titlePanel.setBackground(new Color(0x040F1B));
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        titleLabel.setForeground(Color.WHITE);
         titlePanel.add(titleLabel);
 
         JPanel panel = new JPanel();
@@ -90,15 +91,22 @@ public class AuthPanel extends JPanel {
         passwordField.setBounds(25, 100, 300, 25);
         panel.add(usernameField);
         panel.add(passwordField);
+        panel.setBackground(new Color(0xFAF2DF));
 
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new FlowLayout());
 
         loginButton.addActionListener(loginButtonListener);
+        loginButton.setBackground(new Color(0x99BDBD));
+        loginButton.setFont(new Font("Arial", Font.BOLD, 15));
         registerButton.addActionListener(registerButtonListener);
+        registerButton.setBackground(new Color(0xF5BDC6));
+        registerButton.setFont(new Font("Arial", Font.BOLD, 15));
 
         buttonPanel.add(loginButton);
         buttonPanel.add(registerButton);
+
+        buttonPanel.setBackground(new Color(0xFAF2DF));;
 
         this.add(titlePanel, BorderLayout.NORTH);
         this.add(panel, BorderLayout.CENTER);

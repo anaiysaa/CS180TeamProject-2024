@@ -42,21 +42,26 @@ public class MessageUserBar extends JPanel implements ActionListener{
         this.add(messageButton, BorderLayout.CENTER);
 
         if (friend) {
-            userButton.setForeground(Color.GREEN);
+            userButton.setBackground(new Color(0x99BDBD));
 
             friendBlockMenu.add(removeFriendButton, 0);
             removeFriendButton.addActionListener(this);
+            removeFriendButton.setBackground(new Color(0xF5BDC6));
         }
         else {
-            userButton.setForeground(Color.BLUE);
+            userButton.setBackground(new Color(0xF5BDC6));
             friendBlockMenu.add(addFriendButton, 0);
             addFriendButton.addActionListener(this);
+            addFriendButton.setBackground(new Color(0x99BDBD));
         }
         friendBlockMenu.add(blockButton, 1);
 
         userButton.addActionListener(this);
         messageButton.addActionListener(this);
+        messageButton.setBackground(new Color(0xFAF2DF));
         blockButton.addActionListener(this);
+        blockButton.setBackground(new Color(0x040F1B));
+        blockButton.setForeground(Color.WHITE);
     }
 
     public String getMessage() {
@@ -89,9 +94,11 @@ public class MessageUserBar extends JPanel implements ActionListener{
         originalUser.addBlocked(user.getUsername());
         panel.removeBar(this);
     }
-
+    public void setUserButtonColor (Color color) {
+        userButton.setBackground(color);
+    }
     private void addFriendHandler() {
-        userButton.setForeground(Color.GREEN);
+        userButton.setBackground(new Color(0x99BDBD));
 
         c.updateFriend(user.getUsername(), true);
         originalUser.addFriend(user.getUsername().trim());
@@ -101,7 +108,7 @@ public class MessageUserBar extends JPanel implements ActionListener{
     }
 
     private void removeFriendHandler() {
-        userButton.setForeground(Color.BLUE);
+        userButton.setBackground(new Color(0xF5BDC6));
         c.updateFriend(user.getUsername(), false);
         originalUser.removeFriend(user.getUsername().trim());
         friendBlockMenu.remove(removeFriendButton);

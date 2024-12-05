@@ -27,6 +27,7 @@ public class MainFrame extends JFrame {
         this.setSize(350, 250);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
+        this.setLocationRelativeTo(null); //center popup
         this.add(authPanel, BorderLayout.CENTER);
         this.setVisible(true);
     }
@@ -89,6 +90,7 @@ public class MainFrame extends JFrame {
     }
 
     private void switchHelper(JPanel oldPanel, JPanel newPanel) {
+        this.setLocationRelativeTo(null); //center popup
         this.remove(oldPanel);
         this.add(newPanel);
         this.revalidate();

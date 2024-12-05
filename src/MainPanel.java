@@ -40,21 +40,34 @@ public class MainPanel extends JPanel implements ActionListener { // TODO: Profi
         this.add(mainContentShell, BorderLayout.CENTER);
 
         menuBar.setLayout(new BorderLayout());
+        menuBar.setPreferredSize(new Dimension(800, 50));
         menuBar.add(profileButton, BorderLayout.WEST);
+        profileButton.setForeground(Color.WHITE);
+        profileButton.setBackground(new Color(0x040F1B));
+
 
         JPanel rightPanel = new JPanel();
         rightPanel.setLayout(new FlowLayout());
+        xButton.setForeground(Color.WHITE);
+        xButton.setBackground(new Color(0x040F1B));
         rightPanel.add(xButton);
+        rightPanel.setBackground(new Color(0x040F1B));
         menuBar.add(rightPanel, BorderLayout.EAST);
 
         JPanel centerPanel = new JPanel();
         centerPanel.setLayout(new FlowLayout());
-        centerPanel.add(new JLabel("Profile"));
+        JLabel title = new JLabel("BoilerChat");
+        title.setFont(new Font("Arial", Font.BOLD, 30));
+        title.setForeground(Color.WHITE);
+        centerPanel.add(title);
+        centerPanel.setForeground(Color.WHITE);
+        centerPanel.setBackground(new Color(0x040F1B));
         menuBar.add(centerPanel, BorderLayout.CENTER);
 
 
         mainContentShell.setLayout(new BorderLayout());
         mainContent.setLayout(new GridLayout(10,2));
+        mainContent.setBackground(new Color(0xFAF2DF));
 
         mainContentShell.add(mainContent, BorderLayout.CENTER);
         mainContentShell.add(searchBar, BorderLayout.NORTH);
@@ -87,10 +100,13 @@ public class MainPanel extends JPanel implements ActionListener { // TODO: Profi
                 }
                 users.put(m.getSender(), u);
                 boolean friend = contains(currentUser.getFriends(), m.getSender().trim()) != null;
-                if (friend)
-                    bars.addFirst(new MessageUserBar(currentUser, u, m.getMessage(), client, this, friend));
-                else
-                    bars.addLast(new MessageUserBar(currentUser, u, m.getMessage(), client, this, friend));
+                if (friend) {
+                    MessageUserBar bar = new MessageUserBar(currentUser, u, m.getMessage(), client, this, friend);
+                    bars.addFirst(bar);
+                } else {
+                    MessageUserBar bar = new MessageUserBar(currentUser, u, m.getMessage(), client, this, friend);
+                    bars.addLast(bar);
+                }
             }
         }
         for (MessageUserBar bar : bars) {
