@@ -156,15 +156,30 @@ public class MessagesPanel extends JPanel{
             File selectedFile = fileChooser.getSelectedFile();
             try {
                 Image image = ImageIO.read(selectedFile);
+                int imageWidth = image.getWidth(null);
+                int imageHeight = image.getHeight(null);
+
+                // Scale image  if height or width greater than 500 pixels
+                if (imageHeight > 100 && imageWidth > 100) {
+                    imageHeight = (int) (imageHeight * 0.25);
+                    imageWidth = (int) (imageWidth * 0.25);
+                } else if (imageHeight > 100) {
+                    imageHeight = (int) (imageHeight * 0.25);
+                } else if (imageWidth > 100) {
+                    imageWidth = (int) (imageWidth * 0.25);
+                }
+
+                Image resizedImage = image.getScaledInstance(imageWidth, imageHeight, Image.SCALE_DEFAULT);
+
                 JPanel imagePanel = new JPanel() {
                     @Override
                     protected void paintComponent(Graphics g) {
                         super.paintComponent(g);
-                        g.drawImage(image, 0, 0, null);
+                        g.drawImage(resizedImage, 0, 0, null);
                     }
                 };
 
-                imagePanel.setPreferredSize(new Dimension(image.getWidth(null), image.getHeight(null)));
+                imagePanel.setPreferredSize(new Dimension(resizedImage.getWidth(null), resizedImage.getHeight(null)));
 
                 // Create the confirmation dialog
                 int option = JOptionPane.showConfirmDialog(
