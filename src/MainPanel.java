@@ -20,7 +20,7 @@ public class MainPanel extends JPanel implements ActionListener { // TODO: Profi
     private final JButton xButton = new JButton("X");
     private final JTextField searchBar = new JTextField("Search Here:");
 
-    private final ArrayList<Message> receivedMessages;
+    private ArrayList<Message> receivedMessages;
     private ArrayList<MessageUserBar> bars = new ArrayList<>();
 
     public MainPanel(MainFrame window, Client client) {
@@ -67,7 +67,7 @@ public class MainPanel extends JPanel implements ActionListener { // TODO: Profi
 
     public void makeBars(String query) { // makes list of messages
         this.currentUser = client.getUser();
-        System.out.println(Arrays.toString(currentUser.getFriends()));
+        receivedMessages = client.getMessages()[1];
         for(MessageUserBar bar : bars) {
             mainContent.remove(bar);
         }
@@ -86,7 +86,7 @@ public class MainPanel extends JPanel implements ActionListener { // TODO: Profi
                     continue;
                 }
                 users.put(m.getSender(), u);
-                boolean friend = Arrays.asList(currentUser.getFriends()).contains(u.getUsername());
+                boolean friend = contains(currentUser.getFriends(), m.getSender().trim()) != null;
                 if (friend)
                     bars.addFirst(new MessageUserBar(currentUser, u, m.getMessage(), client, this, friend));
                 else
@@ -101,6 +101,14 @@ public class MainPanel extends JPanel implements ActionListener { // TODO: Profi
     private User contains(ArrayList<User> users, String user) {
         for (User u : users) {
             if (u.getUsername().equals(user) && !currentUser.getUsername().equals(user))
+                return u;
+        }
+        return null;
+    }
+
+    private String contains(String[] users, String user) {
+        for (String u : users) {
+            if (u.trim().equals(user) && !currentUser.getUsername().trim().equals(user))
                 return u;
         }
         return null;
@@ -124,14 +132,17 @@ public class MainPanel extends JPanel implements ActionListener { // TODO: Profi
         switchMenu(newMenu, null);
     }
 
-        @Override
+    @Override
     public void actionPerformed(ActionEvent e) {
+        this.currentUser = client.getUser();
+        makeBars("");
         if (e.getSource().equals(searchBar)) {
             searchHandler(e);
         } else if (e.getSource().equals(profileButton)) {
             profileButtonHandler();
         } else if (e.getSource().equals(xButton)) {
             client.exit();
+            window.dispose();
         }
         this.revalidate();
         this.repaint();

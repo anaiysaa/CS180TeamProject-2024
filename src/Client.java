@@ -244,7 +244,7 @@ public class Client implements ClientInterface {
 
 
     public String[] toStringArray(String data) {
-        return data.replace("[", "").replace("]", "").split(", ");
+        return data.replace("[", "").replace("]", "").split(",");
     }
 
     private ArrayList<Message> convertMessages(String data) {

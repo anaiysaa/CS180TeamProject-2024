@@ -128,7 +128,7 @@ public class User implements UserInterface {
     }
 
     public String getUsername() {
-        return username;
+        return username.trim();
     }
 
     public void setUsername(String newUsername) {
@@ -147,9 +147,9 @@ public class User implements UserInterface {
         String[] newBlocked = new String[n];
         String[] blocked = getBlocked();
         for (int i = 0; i < blocked.length; i++) {
-            newBlocked[i] = " " + blocked[i];
+            newBlocked[i] = blocked[i];
         }
-        newBlocked[n - 1] = " " + newUsername;
+        newBlocked[n - 1] =  newUsername;
         this.blocked = newBlocked;
     }
 
@@ -161,14 +161,18 @@ public class User implements UserInterface {
             return;
         }
         String[] newFriends = new String[this.friends.length + 1];
-        System.arraycopy(this.friends, 0, newFriends, 0, this.friends.length);
+        for (int i = 0; i < this.friends.length; i++) {
+            newFriends[i] = this.friends[i];
+        }
         newFriends[this.friends.length] = friendName;
         this.friends = newFriends;
     }
 
     public void removeFriend(String friendName) {
-        if (!Arrays.asList(friends).contains(friendName))
+        if (!Arrays.asList(friends).contains(friendName)) {
+            System.err.println("Could not find friend to remove");
             return;
+        }
         String[] newFriends = new String[this.friends.length - 1];
         int index = 0;
         for (String friend : friends) {

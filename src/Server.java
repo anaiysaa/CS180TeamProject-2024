@@ -190,7 +190,7 @@ public class Server implements Runnable {
                         String finalString = "[";
                         for (User user : users) {
                             if (user.getUsername().contains(query)) {
-                                finalString += user.toString() + "~~~";
+                                finalString += (user.toString() + "~~~");
                                 matches.add(user);
                             }
                         }
@@ -203,6 +203,7 @@ public class Server implements Runnable {
                     }
                     case "getUser" -> {
                         if (user != null) {
+                            this.user = getUser(DB_READER.getUsers(), this.user.getUsername());
                             dos.writeUTF(this.user.toString());
                         } else {
                             dos.writeBoolean(false);
@@ -223,7 +224,6 @@ public class Server implements Runnable {
                     case "updateFriend" -> {
                         boolean add = dis.readBoolean();
                         String friend = dis.readUTF();
-                        System.out.println("Add is " + add);
                         if (add) {
                             user.addFriend(friend);
                         } else {
@@ -268,6 +268,14 @@ public class Server implements Runnable {
         } catch (IOException e) {
             System.out.println("Could not close streams");
         }
+    }
+
+    private User getUser(ArrayList<User> users, String username) {
+        for (User u : users) {
+            if (u.getUsername().equals(username))
+                return u;
+        }
+        throw new RuntimeException("Could not find user");
     }
 }
 

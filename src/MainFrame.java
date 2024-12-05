@@ -47,8 +47,7 @@ public class MainFrame extends JFrame {
             case MAIN -> {
                 this.setSize(800, 800);
                 System.out.println("Switched to Main");
-                if (mainPanel == null)
-                    mainPanel = new MainPanel(this, client);
+                mainPanel = new MainPanel(this, client);
                 switchHelper(oldPanel, mainPanel);
             }
             case MESSAGE -> {
@@ -66,20 +65,18 @@ public class MainFrame extends JFrame {
             }
             case PROFILE -> {
                 this.setSize(800, 800);
-                if (profilePanel == null)
-                    profilePanel = new ProfilePanel(client.getUser(), this);
+                profilePanel = new ProfilePanel(client.getUser(), this);
                 switchHelper(oldPanel, profilePanel);
             }
             case FRIEND -> {
                 this.setSize(800, 800);
-                if (friendPanel == null)
-                    friendPanel = new FriendPanel(client.getUser(), this);
+                friendPanel = new FriendPanel(client.getUser(), this);
                 switchHelper(oldPanel, friendPanel);
             }
             case BLOCKED -> {
                 this.setSize(800, 800);
-                if (blockedPanel == null)
-                    blockedPanel = new BlockPanel(client.getUser(), this);
+                blockedPanel = new BlockPanel(client.getUser(), this);
+
                 switchHelper(oldPanel, blockedPanel);
             }
             default -> throw new RuntimeException("Invalid Enum");
