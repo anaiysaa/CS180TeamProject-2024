@@ -94,7 +94,7 @@ public class MessageUserBar extends JPanel implements ActionListener{
         userButton.setForeground(Color.GREEN);
 
         c.updateFriend(user.getUsername(), true);
-        originalUser.addFriend(user.getUsername());
+        originalUser.addFriend(user.getUsername().trim());
         friendBlockMenu.remove(addFriendButton);
         friendBlockMenu.add(removeFriendButton, 0);
         removeFriendButton.addActionListener(this);
@@ -103,7 +103,7 @@ public class MessageUserBar extends JPanel implements ActionListener{
     private void removeFriendHandler() {
         userButton.setForeground(Color.BLUE);
         c.updateFriend(user.getUsername(), false);
-        originalUser.removeFriend(user.getUsername());
+        originalUser.removeFriend(user.getUsername().trim());
         friendBlockMenu.remove(removeFriendButton);
         friendBlockMenu.add(addFriendButton, 0);
         addFriendButton.addActionListener(this);
