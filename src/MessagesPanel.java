@@ -3,6 +3,9 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.image.BufferedImage;
+import java.awt.image.RenderedImage;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -192,6 +195,30 @@ public class MessagesPanel extends JPanel{
 
                 if (option == JOptionPane.YES_OPTION) {
                     // User confirmed to send the photo
+
+                    // Convert Image to BufferedImage
+                    BufferedImage bufferedImage = new BufferedImage(imageWidth, imageHeight, BufferedImage.TYPE_INT_RGB);
+                    Graphics2D g = bufferedImage.createGraphics();
+                    g.drawImage(resizedImage, 0, 0, null);
+                    g.dispose();
+
+                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                    ImageIO.write(bufferedImage, "jpg", baos); // Save as JPEG (adjust format if needed)
+
+                    String sender = user.getUsername();
+                    String receiver = user2.getUsername();
+
+                    boolean success = client.sendMessage(sender, receiver, null, baos.toByteArray());
+
+                    if (success) {
+                        JOptionPane.showMessageDialog(this, "Photo sent!", null,
+                                JOptionPane.INFORMATION_MESSAGE);
+                        displayMessages();
+                    } else {
+                        JOptionPane.showMessageDialog(this, "Error sending photo.");
+                    }
+
+
                 } else {
                     // User cancelled the action
                     JOptionPane.showMessageDialog(null, "Photo not sent.");
