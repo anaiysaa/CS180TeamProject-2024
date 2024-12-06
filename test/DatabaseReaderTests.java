@@ -25,7 +25,7 @@ public class DatabaseReaderTests {
     @BeforeEach
     void setUp() throws IOException {
         dbReader = new DatabaseReader(usersTestFile, messagesTestFile);
-        byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_profile_pic.jpg"));
+        byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg"));
         String testProfilePic = dbReader.encodeData(testPhotoBytes);
 
         //test data setup
@@ -83,10 +83,10 @@ public class DatabaseReaderTests {
 
         try (BufferedReader reader = new BufferedReader(new FileReader(usersTestFile))) {
             String line = reader.readLine();
-            byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_profile_pic.jpg"));
+            byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg"));
             String testProfilePic = dbReader.encodeData(testPhotoBytes);
             assertEquals("JSmith123;123456;" + testProfilePic +
-                            ";[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22]", line,
+                            ";[AliceJ,CWhite99,DGreen456];[BBrown321,FBlack22]", line,
                     "Written user data should match the expected format");
 
             line = reader.readLine();
@@ -139,10 +139,10 @@ public class DatabaseReaderTests {
 
         try (BufferedReader reader = new BufferedReader(new FileReader(usersTestFile))) {
             String line = reader.readLine();
-            byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_profile_pic.jpg"));
+            byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg"));
             String testProfilePic = dbReader.encodeData(testPhotoBytes);
             assertEquals("JSmith123;123456;" + testProfilePic +
-                            ";[AliceJ, CWhite99, DGreen456];[BBrown321, FBlack22]", line,
+                            ";[AliceJ,CWhite99,DGreen456];[BBrown321,FBlack22]", line,
                     "Written user data should match the expected format");
             line = reader.readLine();
             assertEquals("JDoe456;password;None;[];[]", line,
@@ -154,7 +154,7 @@ public class DatabaseReaderTests {
             assertEquals("Christina;randomPassword;None;[];[]", line,
                     "Written user data should match the expected format");
             line = reader.readLine();
-            assertEquals("Gojo;1800Test;None;[Christina, AnaJones];[Geto]", line,
+            assertEquals("Gojo;1800Test;None;[Christina,AnaJones];[Geto]", line,
                     "Written user data should match the expected format");
 
         }

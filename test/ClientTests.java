@@ -1,5 +1,4 @@
 import org.junit.jupiter.api.*;
-
 import java.io.*;
 import java.net.Socket;
 import java.nio.file.Files;
@@ -20,14 +19,16 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
  * @version November 17 2024
  */
+
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class ClientTests {
 
     private static Thread serverThread;
     private static final int SERVER_PORT = 9999;
     private final Client c = new Client();
-    private static final DatabaseReader DB_READER = new DatabaseReader(null, null);
-
+    private static DatabaseReader DB_READER = new DatabaseReader("Files/test_users.txt", "Files/test_messages.txt");
+    private final String userPath = "Files/test_users.txt";
+    private final String messagePath = "Files/test_messages.txt";
     @BeforeAll
     static void startServer() {
         serverThread = new Thread(() -> {
@@ -50,9 +51,9 @@ public class ClientTests {
     @Test
     @Order(1)
     void testUserRegistration() {
-        DatabaseReader db = new DatabaseReader(null, null);
+        DatabaseReader db = new DatabaseReader(userPath, messagePath);
         User user = new User("JohnDoe", "123456", "None");
-        db.addUser(user);
+        //db.addUser(user);
         assertTrue(c.register(user.getUsername(), user.getPassword()), "Register should pass");
 
         assertTrue(c.login(user.getUsername(), user.getPassword()), "Login should pass");
@@ -64,7 +65,7 @@ public class ClientTests {
     @Test
     @Order(2)
     void testUserRegistrationPhoto() throws IOException {
-        byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_profile_pic.jpg"));
+        byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg"));
         User user = new User("JohnDoeII", "123456", testPhotoBytes);
         //DB_READER.addUser(user);
         assertTrue(c.register(user.getUsername(), user.getPassword(), testPhotoBytes), "Register should pass");
@@ -81,7 +82,7 @@ public class ClientTests {
 
         Message m = new Message("JohnDoe", "Jimmy", "Hey! How are you?");
         System.out.println("Creates message");
-        c.sendMessage(m);
+        c.sendMessage("JohnDoe", "Jimmy", "Hey! How are you?", null);
         System.out.println("Sent message");
 
         ArrayList<Message> messages = c.getMessages()[0];
@@ -152,7 +153,7 @@ public class ClientTests {
     @Order(6)
     void testSetProfilePicture() throws IOException {
         c.login("JohnDoe", "123456");
-        byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/sample_profile_pic.jpg"));
+        byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg"));
         c.setProfilePicture(testPhotoBytes);
         User user = c.getUser();
         byte[] profilePhoto = c.decodePhoto(user.getImage());

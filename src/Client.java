@@ -102,7 +102,8 @@ public class Client implements ClientInterface {
             dos.writeUTF(password);
             dos.writeBoolean(false);
             dos.flush();
-            return dis.readBoolean();
+            boolean result = dis.readBoolean();
+            return result;
         } catch (IOException e) {
             return false;
         }
