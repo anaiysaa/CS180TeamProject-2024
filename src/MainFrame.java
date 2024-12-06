@@ -41,7 +41,7 @@ public class MainFrame extends JFrame {
     public void switchMenus(Menu menu, JPanel oldPanel, String userToMessage) { // Call this with an enum when switching to next menu
         switch (menu) {
             case AUTH -> {
-                this.setSize(800, 800);
+                this.setSize(350, 250);
                 System.out.println("Switched to Auth");
                 authPanel = new AuthPanel(this, client);
                 switchHelper(oldPanel, authPanel);
