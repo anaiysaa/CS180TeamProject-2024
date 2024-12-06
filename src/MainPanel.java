@@ -7,7 +7,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 
-public class MainPanel extends JPanel implements ActionListener { // TODO: Profile button, Search bar, Messages
+public class MainPanel extends JPanel implements ActionListener {
     private final JPanel menuBar = new JPanel(); // Top menu bar
     private final JPanel mainContentShell = new JPanel(); // Contains Search and mainContent
     private final JPanel mainContent = new JPanel(); // For messages

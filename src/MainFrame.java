@@ -19,7 +19,7 @@ public class MainFrame extends JFrame {
     private ProfilePanel profilePanel;
     private FriendPanel friendPanel;
     private BlockPanel blockedPanel;
-    private final AuthPanel authPanel = new AuthPanel(this, client);
+    private AuthPanel authPanel = new AuthPanel(this, client);
 
     public MainFrame() {
         super("BoilerChat");
@@ -43,6 +43,7 @@ public class MainFrame extends JFrame {
             case AUTH -> {
                 this.setSize(800, 800);
                 System.out.println("Switched to Auth");
+                authPanel = new AuthPanel(this, client);
                 switchHelper(oldPanel, authPanel);
             }
             case MAIN -> {

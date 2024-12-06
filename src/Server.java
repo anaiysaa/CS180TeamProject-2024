@@ -247,6 +247,9 @@ public class Server implements Runnable {
 //                        dos.writeBoolean(true);
 //                        dos.flush();
                     }
+                    case "logout" -> {
+                        user = null;
+                    }
                     default -> {
                         System.out.println("Invalid Command: " + command);
                         dos.writeUTF("Invalid command");
