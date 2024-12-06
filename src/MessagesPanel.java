@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 
 public class MessagesPanel extends JPanel{
@@ -164,12 +165,12 @@ public class MessagesPanel extends JPanel{
 
                 // Scale image  if height or width greater than 500 pixels
                 if (imageHeight > 100 && imageWidth > 100) {
-                    imageHeight = (int) (imageHeight * 0.25);
-                    imageWidth = (int) (imageWidth * 0.25);
+                    imageHeight = (int) (imageHeight * 0.1);
+                    imageWidth = (int) (imageWidth * 0.1);
                 } else if (imageHeight > 100) {
-                    imageHeight = (int) (imageHeight * 0.25);
+                    imageHeight = (int) (imageHeight * 0.1);
                 } else if (imageWidth > 100) {
-                    imageWidth = (int) (imageWidth * 0.25);
+                    imageWidth = (int) (imageWidth * 0.1);
                 }
 
                 Image resizedImage = image.getScaledInstance(imageWidth, imageHeight, Image.SCALE_DEFAULT);
@@ -280,16 +281,21 @@ public class MessagesPanel extends JPanel{
         if (chatMessages != null) {
             for (Message message : chatMessages) {
                 String[] splitMessage = message.toString().split(";");
-
+                JLabel messageLabel;
                 if (splitMessage[4].equals("None")) { // if no photo
-                    JLabel messageLabel = new JLabel(message.getMessage());
+                    messageLabel = new JLabel(message.getMessage());
                     messageLabel.setFont(new Font("Arial", Font.PLAIN, 15)); // Set message text size
-
+                    messageLabel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+                } else {
+                    byte[] imageBytes = message.decodePhoto();
+                    ImageIcon ImageIcon = new ImageIcon(imageBytes);
+                    messageLabel = new JLabel(ImageIcon);
+                }
                     JPanel messagePanel = new JPanel();
                     messagePanel.setBackground(new Color(0xFAF2DF));
                     messagePanel.setLayout(new FlowLayout());
                     messageLabel.setOpaque(true);
-                    messageLabel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+                    //messageLabel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
 
                     JButton deleteButton = new JButton("x");
 
@@ -324,7 +330,6 @@ public class MessagesPanel extends JPanel{
                         messagePanel.add(messageLabel);
                     }
                     chatPanel.add(messagePanel);
-                }
             }
         }
 
