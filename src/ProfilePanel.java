@@ -22,69 +22,42 @@ public class ProfilePanel extends JPanel {
     private JPanel topMenu;
     private JButton back = new JButton("<-");
     private JButton close = new JButton("X");
+    private JButton logoutButton = new JButton("logout");
+    private JLabel username;
+    private JLabel blocked;
+    private JLabel friends;
     private MainFrame frame;
 
 
     public ProfilePanel(User user, MainFrame frame) {
         this.frame = frame;
 
-
-        panel = new JPanel();
         this.setLayout(new BorderLayout());
+        current = user;
+        initializePanels();
+
+        loadImage();
+
+        setActionListeners();
+
+        this.add(finalPanel, BorderLayout.CENTER);
+        this.add(topMenu, BorderLayout.NORTH);
+        revalidate();
+        repaint();
+    }
+
+    private void initializePanels() {
+        panel = new JPanel();
         panelTwo = new JPanel();
         topMenu = new JPanel();
         topMenu.setBackground(Color.lightGray);
-        current = user;
-
 
         panelTwo.setLayout(new BoxLayout(panelTwo, BoxLayout.Y_AXIS));
         bigPanel.setLayout(new BoxLayout(bigPanel, BoxLayout.X_AXIS));
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         topMenu.setLayout(new BorderLayout());
 
-        friendButton.setFont(new Font("Arial", Font.PLAIN, 18));
-        blockButton.setFont(new Font("Arial", Font.PLAIN, 18));
-
-        // Panel Dimensions
-        panel.setBorder(BorderFactory.createEmptyBorder(50, 0, 120, 0));
-        panelTwo.setBorder(BorderFactory.createEmptyBorder(77, 0, 112, 0));
-        bigPanel.setBorder(BorderFactory.createEmptyBorder(50, 100, 0, 100));
-        //Sets Labels
-
-        JLabel blocked = new JLabel("Blocked Users");
-        JLabel friends = new JLabel("Friends");
-        friends.setFont(new Font("Arial", Font.PLAIN, 18));
-        blocked.setFont(new Font("Arial", Font.PLAIN, 18));
-        showPassword.setFont(new Font("Arial", Font.PLAIN, 18));
-        showPassword.setMinimumSize(new Dimension(0, (int) friends.getSize().getHeight()));
-
-        // Password abstracted to protect it
-        JLabel username = new JLabel("Username: " + user.getUsername());
-        username.setFont(new Font("Arial", Font.PLAIN, 18));
-        for (int i = 0; i < user.getPassword().length(); i++) {
-            abstractPass.append("*");
-        }
-        password = new JLabel(String.valueOf("Password: " + abstractPass));
-        password.setFont(new Font("Arial", Font.PLAIN, 18));
-
-
-        // Adds Image
-        loadImage();
-
-        //Button Creation
-        topMenu.add(back, BorderLayout.WEST);
-        topMenu.add(close, BorderLayout.EAST);
-
-        //ActionListeners
-        setActionListeners();
-
-        // Adds Panel Two
-        panelTwo.add(showPassword);
-        panelTwo.add(Box.createVerticalGlue());
-        panelTwo.add(friendButton);
-        panelTwo.add(Box.createVerticalGlue());
-        panelTwo.add(blockButton);
-
+        formatComponents();
 
         // Adds to Panel
         panel.add(username);
@@ -104,21 +77,55 @@ public class ProfilePanel extends JPanel {
         JPanel imagePanel = new JPanel();
         imagePanel.setLayout(new BorderLayout());
         imagePanel.add(new JLabel(icon), BorderLayout.CENTER);
+
         finalPanel.setLayout(new BoxLayout(finalPanel, BoxLayout.Y_AXIS));
         finalPanel.add(Box.createRigidArea(new Dimension(50, 50)));
         finalPanel.add(imagePanel);
         finalPanel.add(bigPanel);
 
-        this.add(finalPanel, BorderLayout.CENTER);
-        this.add(topMenu, BorderLayout.NORTH);
-        revalidate();
-        repaint();
+        topMenu.add(back, BorderLayout.WEST);
+        topMenu.add(close, BorderLayout.EAST);
+        panelTwo.add(logoutButton);
+        panelTwo.add(Box.createVerticalGlue());
+        panelTwo.add(showPassword);
+        panelTwo.add(Box.createVerticalGlue());
+        panelTwo.add(friendButton);
+        panelTwo.add(Box.createVerticalGlue());
+        panelTwo.add(blockButton);
+    }
+
+    private void formatComponents() {
+        friendButton.setFont(new Font("Arial", Font.PLAIN, 18));
+        blockButton.setFont(new Font("Arial", Font.PLAIN, 18));
+        logoutButton.setFont(new Font("Arial", Font.PLAIN, 18));
+
+        // Panel Dimensions
+        panel.setBorder(BorderFactory.createEmptyBorder(50, 0, 120, 0));
+        panelTwo.setBorder(BorderFactory.createEmptyBorder(77, 0, 112, 0));
+        bigPanel.setBorder(BorderFactory.createEmptyBorder(50, 100, 0, 100));
+        //Sets Labels
+
+        blocked = new JLabel("Blocked Users");
+        friends = new JLabel("Friends");
+        friends.setFont(new Font("Arial", Font.PLAIN, 18));
+        blocked.setFont(new Font("Arial", Font.PLAIN, 18));
+        showPassword.setFont(new Font("Arial", Font.PLAIN, 18));
+        showPassword.setMinimumSize(new Dimension(0, (int) friends.getSize().getHeight()));
+
+        // Password abstracted to protect it
+        username = new JLabel("Username: " + this.current.getUsername());
+        username.setFont(new Font("Arial", Font.PLAIN, 18));
+
+        abstractPass.append("*".repeat(this.current.getPassword().length()));
+        password = new JLabel("Password: " + abstractPass);
+        password.setFont(new Font("Arial", Font.PLAIN, 18));
     }
 
     private void setActionListeners() {
         showPassword.addActionListener(action);
         friendButton.addActionListener(action);
         blockButton.addActionListener(action);
+        logoutButton.addActionListener(action);
         back.addActionListener(action);
         close.addActionListener(action);
     }
@@ -164,17 +171,20 @@ public class ProfilePanel extends JPanel {
                 handleFriends();
             } else if (e.getSource() == blockButton) {
                 handleBlocked();
-            }
-            // Goes to Main Page
-            if (e.getSource() == back) {
+            } else if (e.getSource() == back) {
                 handleBack();
-            }
-            // Closes GUI
-            if (e.getSource() == close) {
+            } else if (e.getSource() == close) {
                 frame.exit();
+            } else if (e.getSource() == logoutButton) {
+                logoutHandler();
             }
         }
     };
+
+    private void logoutHandler() {
+        frame.getClient().logout();
+        SwingUtilities.invokeLater(() -> frame.switchMenus(Menu.AUTH, this, null));
+    }
 
     private void handleBack() {
         SwingUtilities.invokeLater(() -> frame.switchMenus(Menu.MAIN, this, null));

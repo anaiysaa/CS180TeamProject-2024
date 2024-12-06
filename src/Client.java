@@ -218,6 +218,16 @@ public class Client implements ClientInterface {
         return user;
     }
 
+    public boolean logout() {
+        try {
+            dos.writeUTF("logout");
+            dos.flush();
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
     public boolean updateFriend(String friend, boolean add) {
         try {
             dos.writeUTF("updateFriend");
