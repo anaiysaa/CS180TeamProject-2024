@@ -143,6 +143,11 @@ public class MessagesPanel extends JPanel{
             JScrollBar verticalScrollBar = messagePane.getVerticalScrollBar();
             verticalScrollBar.setValue(verticalScrollBar.getMaximum());
         });
+
+        System.out.println("Messages Found:" + chatMessages.size());
+        for (int i = 0; i < chatMessages.size(); i++) {
+            System.out.println(chatMessages.get(i));
+        }
     }
 
     public void goBack (){
@@ -352,7 +357,7 @@ public class MessagesPanel extends JPanel{
     }
 
     public ArrayList<Message> getChatHistory(String senderUsername, String receiverUsername) {
-        ArrayList<Message>[] messages = client.getMessages();
+        ArrayList<Message>[] messages = client.getMessages();  // returns all messages sent to this user
         ArrayList<Message> allMessages = new ArrayList<>();
         allMessages.addAll(messages[0]);
         allMessages.addAll(messages[1]);
@@ -360,19 +365,18 @@ public class MessagesPanel extends JPanel{
             return null;
         }
 
-        /* Filter Messages
-        ArrayList<Message> chatMessages = new ArrayList<>();
+        // filter Messages for only this sender and receiver
+        ArrayList<Message> Messages = new ArrayList<>();
 
         for (Message message : allMessages) {
             if ((message.getSender().equals(senderUsername) && message.getReceiver().equals(receiverUsername)) ||
                     (message.getSender().equals(receiverUsername) && message.getReceiver().equals(senderUsername))) {
-                chatMessages.add(message);
+                Messages.add(message);
             }
         }
 
-        chatMessages.sort(Comparator.comparingInt(Message::getId));*/
-        allMessages.sort(Comparator.comparingInt(Message::getId));
-        return allMessages;
+        Messages.sort(Comparator.comparingInt(Message::getId));
+        return Messages;
     }
 
     public void deleteMessage(int messageID) {
