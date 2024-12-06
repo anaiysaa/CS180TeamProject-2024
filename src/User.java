@@ -169,7 +169,7 @@ public class User implements UserInterface {
     }
 
     public void removeFriend(String friendName) {
-        if (!Arrays.asList(friends).contains(friendName)) {
+        if (!Arrays.asList(friends).contains(friendName.trim())) {
             System.err.println("Could not find friend to remove");
             return;
         }

@@ -3,22 +3,30 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.util.Arrays;
 
 
 public class ProfilePanel extends JPanel {
     private User current;
     private JButton showPassword = new JButton("Show Password");
     private JLabel password = new JLabel();
-    private JPanel panel = new JPanel();
-    private JPanel panelTwo = new JPanel();
-    private JPanel bigPanel = new JPanel();
+    private JPanel leftLabelPanel = new JPanel();
+    private JPanel rightButtonPanel = new JPanel();
+    private JPanel buttonsPanel = new JPanel();
     private JPanel finalPanel = new JPanel();
+    private JPanel imagePanel = new JPanel();
     private ImageIcon icon = new ImageIcon();
+    private JLabel iconLabel;
     private JButton friendButton = new JButton("+");
     private StringBuilder abstractPass = new StringBuilder();
     private JButton blockButton = new JButton("+");
+    private JButton uploadPhoto = new JButton("Upload Photo");
     private JPanel topMenu;
     private JButton back = new JButton("<-");
     private JButton close = new JButton("X");
@@ -47,51 +55,61 @@ public class ProfilePanel extends JPanel {
     }
 
     private void initializePanels() {
-        panel = new JPanel();
-        panelTwo = new JPanel();
+        leftLabelPanel = new JPanel();
+        rightButtonPanel = new JPanel();
         topMenu = new JPanel();
         topMenu.setBackground(Color.lightGray);
 
-        panelTwo.setLayout(new BoxLayout(panelTwo, BoxLayout.Y_AXIS));
-        bigPanel.setLayout(new BoxLayout(bigPanel, BoxLayout.X_AXIS));
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        rightButtonPanel.setLayout(new BoxLayout(rightButtonPanel, BoxLayout.Y_AXIS));
+        buttonsPanel.setLayout(new BoxLayout(buttonsPanel, BoxLayout.X_AXIS));
+        leftLabelPanel.setLayout(new BoxLayout(leftLabelPanel, BoxLayout.Y_AXIS));
         topMenu.setLayout(new BorderLayout());
 
         formatComponents();
 
         // Adds to Panel
-        panel.add(username);
-        panel.add(Box.createVerticalGlue());
-        panel.add(password);
-        panel.add(Box.createVerticalGlue());
-        panel.add(friends);
-        panel.add(Box.createVerticalGlue());
-        panel.add(blocked);
+        leftLabelPanel.add(username);
+        leftLabelPanel.add(Box.createVerticalGlue());
+        leftLabelPanel.add(password);
+        leftLabelPanel.add(Box.createVerticalGlue());
+        leftLabelPanel.add(friends);
+        leftLabelPanel.add(Box.createVerticalGlue());
+        leftLabelPanel.add(blocked);
 
         //Add panels to bigPanel
-        bigPanel.add(panel);
-        bigPanel.add(Box.createHorizontalGlue());
-        bigPanel.add(panelTwo);
-
+        buttonsPanel.add(leftLabelPanel);
+        buttonsPanel.add(Box.createHorizontalGlue());
+        buttonsPanel.add(rightButtonPanel);
+        JPanel contentPanel = new JPanel();
+        contentPanel.setLayout(new BorderLayout());
+        contentPanel.add(uploadPhoto, BorderLayout.SOUTH);
+        contentPanel.add(buttonsPanel, BorderLayout.CENTER);
         //Adds to main page
-        JPanel imagePanel = new JPanel();
         imagePanel.setLayout(new BorderLayout());
-        imagePanel.add(new JLabel(icon), BorderLayout.CENTER);
+        iconLabel = new JLabel(icon);
+        imagePanel.add(iconLabel, BorderLayout.CENTER);
 
         finalPanel.setLayout(new BoxLayout(finalPanel, BoxLayout.Y_AXIS));
         finalPanel.add(Box.createRigidArea(new Dimension(50, 50)));
         finalPanel.add(imagePanel);
-        finalPanel.add(bigPanel);
+        finalPanel.add(contentPanel);
 
         topMenu.add(back, BorderLayout.WEST);
         topMenu.add(close, BorderLayout.EAST);
-        panelTwo.add(logoutButton);
-        panelTwo.add(Box.createVerticalGlue());
-        panelTwo.add(showPassword);
-        panelTwo.add(Box.createVerticalGlue());
-        panelTwo.add(friendButton);
-        panelTwo.add(Box.createVerticalGlue());
-        panelTwo.add(blockButton);
+        int dimension = 25;
+        rightButtonPanel.add(logoutButton);
+        rightButtonPanel.add(Box.createVerticalGlue());
+        rightButtonPanel.add(Box.createRigidArea(new Dimension(dimension, dimension)));
+        rightButtonPanel.add(Box.createVerticalGlue());
+        rightButtonPanel.add(showPassword);
+        rightButtonPanel.add(Box.createVerticalGlue());
+        rightButtonPanel.add(Box.createRigidArea(new Dimension(dimension, dimension)));
+        rightButtonPanel.add(Box.createVerticalGlue());
+        rightButtonPanel.add(friendButton);
+        rightButtonPanel.add(Box.createVerticalGlue());
+        rightButtonPanel.add(Box.createRigidArea(new Dimension(dimension, dimension)));
+        rightButtonPanel.add(Box.createVerticalGlue());
+        rightButtonPanel.add(blockButton);
     }
 
     private void formatComponents() {
@@ -100,9 +118,9 @@ public class ProfilePanel extends JPanel {
         logoutButton.setFont(new Font("Arial", Font.PLAIN, 18));
 
         // Panel Dimensions
-        panel.setBorder(BorderFactory.createEmptyBorder(50, 0, 120, 0));
-        panelTwo.setBorder(BorderFactory.createEmptyBorder(77, 0, 112, 0));
-        bigPanel.setBorder(BorderFactory.createEmptyBorder(50, 100, 0, 100));
+        leftLabelPanel.setBorder(BorderFactory.createEmptyBorder(50, 0, 120, 0));
+        rightButtonPanel.setBorder(BorderFactory.createEmptyBorder(77, 0, 112, 0));
+        buttonsPanel.setBorder(BorderFactory.createEmptyBorder(50, 150, 0, 150));
         //Sets Labels
 
         blocked = new JLabel("Blocked Users");
@@ -126,22 +144,38 @@ public class ProfilePanel extends JPanel {
         friendButton.addActionListener(action);
         blockButton.addActionListener(action);
         logoutButton.addActionListener(action);
+        uploadPhoto.addActionListener(action);
         back.addActionListener(action);
         close.addActionListener(action);
     }
 
     private void loadImage() {
-        if (current.decodeImage() == null) {
+        imagePanel.remove(iconLabel);
+        if (current.decodeImage() != null) {
 //          icon = new ImageIcon("noPic.png");
             try { // Not sure why image wasn't working for me, replaced with this for testing
-                icon = new ImageIcon(ImageIO.read(new URL("https://static.vecteezy.com/system/resources/thumbnails/024/983/914/small/simple-user-default-icon-free-png.png")));
+                BufferedImage bufImg = ImageIO.read(new ByteArrayInputStream(current.decodeImage()));
+                if (bufImg != null) {
+                    Image scaledImage = bufImg.getScaledInstance(250, 250, Image.SCALE_SMOOTH);
+                    icon = new ImageIcon(scaledImage);
+                    System.out.println(Arrays.toString(current.decodeImage()));
+                } else {
+                    BufferedImage image = ImageIO.read(new URL("https://i0.wp.com/picjumbo.com/wp-content/uploads/beautiful-nature-mountain-scenery-with-flowers-free-photo.jpg?w=600&quality=80"));
+                    icon = new ImageIcon(image.getScaledInstance(250, 250, Image.SCALE_SMOOTH));
+                }
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         } else {
-            icon = new ImageIcon(current.decodeImage());
+            try {
+                BufferedImage image = ImageIO.read(new URL("https://i0.wp.com/picjumbo.com/wp-content/uploads/beautiful-nature-mountain-scenery-with-flowers-free-photo.jpg?w=600&quality=80"));
+                icon = new ImageIcon(image.getScaledInstance(250, 250, Image.SCALE_SMOOTH));
+            } catch (RuntimeException | IOException e) {
+                throw new RuntimeException(e);
+            }
         }
-        icon = new ImageIcon(icon.getImage().getScaledInstance(250, 250, Image.SCALE_DEFAULT));
+        iconLabel = new JLabel(icon);
+        imagePanel.add(iconLabel);
     }
 
 
@@ -167,19 +201,105 @@ public class ProfilePanel extends JPanel {
                 count++;
             }
             // Goes to Friend Page
-            if (e.getSource() == friendButton) {
+            if (e.getSource().equals(friendButton)) {
                 handleFriends();
-            } else if (e.getSource() == blockButton) {
+            } else if (e.getSource().equals(blockButton)) {
                 handleBlocked();
-            } else if (e.getSource() == back) {
+            } else if (e.getSource().equals(back)) {
                 handleBack();
-            } else if (e.getSource() == close) {
+            } else if (e.getSource().equals(close)) {
                 frame.exit();
-            } else if (e.getSource() == logoutButton) {
+            } else if (e.getSource().equals(logoutButton)) {
                 logoutHandler();
+            } else if (e.getSource().equals(uploadPhoto)) {
+                uploadPhotoHandler();
             }
         }
     };
+
+    private void uploadPhotoHandler() {
+        JFileChooser fileChooser = new JFileChooser();
+        fileChooser.setDialogTitle("Select a photo");
+        fileChooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Image files", "jpg", "png", "gif", "bmp"));
+
+        int result = fileChooser.showOpenDialog(null);
+
+        if (result == JFileChooser.APPROVE_OPTION) {
+            File selectedFile = fileChooser.getSelectedFile();
+            try {
+                Image image = ImageIO.read(selectedFile);
+                int imageWidth = image.getWidth(null);
+                int imageHeight = image.getHeight(null);
+
+                // Scale image  if height or width greater than 500 pixels
+                if (imageHeight > 100 && imageWidth > 100) {
+                    imageHeight = (int) (imageHeight * 0.1);
+                    imageWidth = (int) (imageWidth * 0.1);
+                } else if (imageHeight > 100) {
+                    imageHeight = (int) (imageHeight * 0.1);
+                } else if (imageWidth > 100) {
+                    imageWidth = (int) (imageWidth * 0.1);
+                }
+
+                Image resizedImage = image.getScaledInstance(imageWidth, imageHeight, Image.SCALE_DEFAULT);
+
+                JPanel imagePanel = new JPanel() {
+                    @Override
+                    protected void paintComponent(Graphics g) {
+                        super.paintComponent(g);
+                        g.drawImage(resizedImage, 0, 0, null);
+                    }
+                };
+
+                imagePanel.setPreferredSize(new Dimension(resizedImage.getWidth(null), resizedImage.getHeight(null)));
+
+                // Create the confirmation dialog
+                int option = JOptionPane.showConfirmDialog(
+                        null,
+                        imagePanel,
+                        "Preview of Photo selected:",
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.PLAIN_MESSAGE
+                );
+
+                if (option == JOptionPane.YES_OPTION) {
+                    // User confirmed to send the photo
+
+                    // Convert Image to BufferedImage
+                    BufferedImage bufferedImage = new BufferedImage(imageWidth, imageHeight, BufferedImage.TYPE_INT_RGB);
+                    Graphics2D g = bufferedImage.createGraphics();
+                    g.drawImage(resizedImage, 0, 0, null);
+                    g.dispose();
+
+                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                    ImageIO.write(bufferedImage, "jpg", baos); // Save as JPEG (adjust format if needed)
+
+                    Client client = frame.getClient();
+
+                    boolean success = client.setProfilePicture(baos.toByteArray());
+                    this.current = client.getUser();
+
+                    if (success) {
+                        JOptionPane.showMessageDialog(this, "Photo uploaded!", null,
+                                JOptionPane.INFORMATION_MESSAGE);
+                        loadImage();
+                        revalidate();
+                        repaint();
+                    } else {
+                        JOptionPane.showMessageDialog(this, "Error sending photo.");
+                    }
+
+                } else {
+                    // User cancelled the action
+                    JOptionPane.showMessageDialog(null, "Photo not sent.");
+                }
+
+            } catch (IOException e) {
+                e.printStackTrace();
+                JOptionPane.showMessageDialog(null, "Failed to load image.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
 
     private void logoutHandler() {
         frame.getClient().logout();

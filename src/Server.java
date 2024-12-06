@@ -216,10 +216,10 @@ public class Server implements Runnable {
                         System.out.println("got length");
                         byte[] profilePhoto = new byte[length];
                         dis.readFully(profilePhoto);
-                        System.out.println("recieved byte");
                         user.setImage(profilePhoto);
                         dos.writeBoolean(true);
-
+                        dos.flush();
+                        DB_READER.writeUsers();
                     }
                     case "updateFriend" -> {
                         boolean add = dis.readBoolean();
