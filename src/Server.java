@@ -155,9 +155,9 @@ public class Server implements Runnable {
                             StringBuilder rMessages = new StringBuilder();
                             for (Message message : allMessages) {
                                 if (message.getSender().equals(user.getUsername())) {
-                                    sMessages.append(message).append("~~~");
+                                    sMessages.append(message).append("␝");
                                 } else if (message.getReceiver().equals(user.getUsername())) {
-                                    rMessages.append(message).append("~~~");
+                                    rMessages.append(message).append("␝");
                                 }
                             }
                             dos.writeUTF(sMessages.toString()); // First send user sent messages to client
@@ -205,12 +205,12 @@ public class Server implements Runnable {
                         //changes query and username to lowercase to display all matching letters regardless of lower/uppercase
                         for (User user : users) {
                             if (user.getUsername().toLowerCase().contains(query.toLowerCase())) {
-                                finalString += (user + "~~~");
+                                finalString += (user + "␝");
                                 matches.add(user);
                             }
                         }
                         try {
-                            dos.writeUTF(finalString.substring(0, finalString.length() - 3) + "]");
+                            dos.writeUTF(finalString.substring(0, finalString.length() - 1) + "]");
                         } catch (StringIndexOutOfBoundsException e) {
                             dos.writeUTF("[]");
                         }

@@ -32,8 +32,6 @@ public interface UserInterface {
 
     void setUsername(String username);
 
-    void blockUser(String username);
-
     void addFriend(String username);
 
     void addBlocked(String username);
