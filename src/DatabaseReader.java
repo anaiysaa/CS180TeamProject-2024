@@ -28,13 +28,13 @@ public class DatabaseReader implements DatabaseReaderInterface {
     public DatabaseReader(String usersDatabasePath, String messageDatabasePath) {
         // If no path then defaults
         if (usersDatabasePath == null) {
-            this.usersDatabasePath = "Files/users.txt";
+            this.usersDatabasePath = Constant.USER_DB_FILEPATH;
         } else {
             this.usersDatabasePath = usersDatabasePath;
         }
 
         if (messageDatabasePath == null) {
-        this.messageDatabasePath = Constant.MESSAGE_DB_FILEPATH;
+            this.messageDatabasePath = Constant.MESSAGE_DB_FILEPATH;
         } else {
             this.messageDatabasePath = messageDatabasePath;
         }
@@ -77,7 +77,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         try (PrintWriter pw = new PrintWriter(new FileOutputStream(this.usersDatabasePath))) {
             for (User myUser : users) {
                 String friends = Arrays.toString(myUser.getFriends()).replace(", ", Constant.ARRAY_SPLITTER);
-                if (friends.charAt(0) == ',')
+                if (friends.charAt(0) == Constant.ARRAY_SPLITTER.toCharArray()[0])
                     friends = friends.substring(1);
                 String blocked = Arrays.toString(myUser.getBlocked()).replace(", ", Constant.ARRAY_SPLITTER);
                 String userString = myUser.getUsername() + Constant.SPLITTER + myUser.getPassword() + Constant.SPLITTER + myUser.getImage() +

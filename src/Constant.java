@@ -44,7 +44,7 @@ public class Constant {
     }
 
     public static void main(String[] args) {
-//        Constant.replaceUserCharacter(USER_DB_FILEPATH, '~', '␞');
-//        Constant.replaceUserCharacter(MESSAGE_DB_FILEPATH, '~', '␞');
+        Constant.replaceUserCharacter(USER_DB_FILEPATH, ',', '~');
+        Constant.replaceUserCharacter(MESSAGE_DB_FILEPATH, ';', '␞');
     }
 }

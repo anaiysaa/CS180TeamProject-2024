@@ -24,6 +24,8 @@ public class FriendPanel extends JPanel {
     private final JPanel optionPanel = new JPanel();
     private final JButton back = new JButton("<-");
     private final JButton close = new JButton("X");
+    private final JTextField searchBar = new JTextField("");
+    private final JButton searchButton = new JButton("Search");
 
 
     public FriendPanel(User user, MainFrame frame) {
@@ -41,11 +43,19 @@ public class FriendPanel extends JPanel {
         // ActionListening
         close.addActionListener(action);
         back.addActionListener(action);
+        searchButton.addActionListener(action);
+        searchBar.addActionListener(action);
         createFriends();
         menu.add(close, BorderLayout.EAST);
         menu.add(back, BorderLayout.WEST);
         this.add(menu, BorderLayout.NORTH);
         this.add(panel);
+
+        JPanel lowerPanel = new JPanel();
+        lowerPanel.setLayout(new BoxLayout(lowerPanel, BoxLayout.X_AXIS));
+        lowerPanel.add(searchBar);
+        lowerPanel.add(searchButton);
+        this.add(lowerPanel, BorderLayout.SOUTH);
     }
 
     private void createFriends() {
@@ -60,17 +70,21 @@ public class FriendPanel extends JPanel {
         @Override
         public void actionPerformed(ActionEvent e) {
             //Closes GUI
-            if (e.getSource() == close) {
+            if (e.getSource().equals(close)) {
                 frame.exit();
-            }
-            // Goes to Friend Frame
-            if (e.getSource() == back) {
+            } else if (e.getSource().equals(back)) {
                 backHandler();
+            } else if (e.getSource().equals(searchButton)) {
+                searchHandler(searchBar.getText());
             }
             panel.revalidate();
-            handler();
         }
     };
+
+    private void searchHandler(String query) {
+        User user = frame.getClient().getUser();
+        new UserSearchFrame(frame.getClient(), frame.getClient().searchUser(query),  user.getUsername(), user.getFriends(), true);
+    }
 
     private void handler() {
         this.friends = this.frame.getClient().getUser().getFriends();

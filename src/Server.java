@@ -21,7 +21,7 @@ import java.util.ArrayList;
 public class Server implements Runnable {
     private static String USERS_DATABASE_PATH;
     private static String MESSAGES_DATABASE_PATH;
-    private static DatabaseReader DB_READER;
+    private static DatabaseReader DB_READER = new DatabaseReader(Constant.USER_DB_FILEPATH, Constant.MESSAGE_DB_FILEPATH);
     private DataInputStream dis;
     private DataOutputStream dos;
     private User user;

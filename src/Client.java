@@ -259,21 +259,25 @@ public class Client implements ClientInterface {
 
 
     public String[] toStringArray(String data) {
-        return data.replace("[", "").replace("]", "").split(",");
+        String cleanedData = data.replace("[", "").replace("]", "").trim();
+        if (cleanedData.isEmpty()) {
+            return new String[0]; // return empty array if no data
+        }
+        return cleanedData.split(Constant.ARRAY_SPLITTER);
     }
 
     private ArrayList<Message> convertMessages(String data) {
         data = data.replace("[", "").replace("]", "");
         String[] splitData = data.split("~~~");
         ArrayList<Message> messages = new ArrayList<>();
-
         for (String m : splitData) {
             if (m.isEmpty()) continue;
-            int id = Integer.parseInt(m.split(Constant.SPLITTER)[0]);
-            String sender = m.split(Constant.SPLITTER)[1];
-            String receiver = m.split(Constant.SPLITTER)[2];
-            String content = m.split(Constant.SPLITTER)[3];
-            String photo = m.split(Constant.SPLITTER)[4];
+            String[] moreSplitData = m.split(";");
+            int id = Integer.parseInt(moreSplitData[0]);
+            String sender = moreSplitData[1];
+            String receiver = moreSplitData[2];
+            String content = moreSplitData[3];
+            String photo = moreSplitData[4];
             messages.add(new Message(id, sender, receiver, content, photo));
         }
         return messages;
