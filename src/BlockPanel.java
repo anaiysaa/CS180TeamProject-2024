@@ -10,7 +10,6 @@ public class BlockPanel extends JPanel {
     private final String[] blocked;
     private UserBar[] bars;
     private final JPanel menu = new JPanel();
-    private final JPanel optionPanel = new JPanel();
     private final JButton back = new JButton("<-");
     private final JButton close = new JButton("X");
 
@@ -34,12 +33,12 @@ public class BlockPanel extends JPanel {
         menu.add(back, BorderLayout.WEST);
         this.add(menu, BorderLayout.NORTH);
         this.add(panel);
+        this.add(searchBar, BorderLayout.SOUTH);
     }
 
     private void createBlocked() {
         for (int i = 0; i < blocked.length; i++) {
             bars[i] = new UserBar(blocked[i], frame.getClient(), false);
-//            if (i < 10)
             panel.add(bars[i]);
         }
     }
@@ -48,15 +47,20 @@ public class BlockPanel extends JPanel {
         @Override
         public void actionPerformed(ActionEvent e) {
             //Closes GUI
-            if (e.getSource() == close) {
+            if (e.getSource().equals(close)) {
                 frame.exit();
-            }
-            if (e.getSource() == back) {
+            } else if (e.getSource().equals(back)) {
                 backHandler();
+            } else if (e.getSource().equals(searchBar)) {
+
             }
             panel.revalidate();
         }
     };
+
+    private void searchHandler(String query) {
+
+    }
 
     private void backHandler() {
         frame.switchMenus(Menu.PROFILE, this, null);

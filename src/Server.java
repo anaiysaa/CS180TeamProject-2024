@@ -17,9 +17,9 @@ import java.util.ArrayList;
  * @version November 17 2024
  */
 public class Server implements Runnable {
-    private static final String USERS_DATABASE_PATH = "Files/users.txt";
-    private static final String MESSAGES_DATABASE_PATH = "Files/messages.txt";
-    private static final DatabaseReader DB_READER = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
+    private static String USERS_DATABASE_PATH;
+    private static String MESSAGES_DATABASE_PATH;
+    private static DatabaseReader DB_READER;
     private DataInputStream dis;
     private DataOutputStream dos;
     private User user;

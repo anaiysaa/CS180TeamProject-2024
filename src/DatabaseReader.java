@@ -30,7 +30,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         }
 
         if (messageDatabasePath == null) {
-            this.messageDatabasePath = "Files/messages.txt";
+        this.messageDatabasePath = Constant.MESSAGE_DB_FILEPATH;
         } else {
             this.messageDatabasePath = messageDatabasePath;
         }
@@ -46,7 +46,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         try (BufferedReader bf = new BufferedReader(new FileReader(this.usersDatabasePath))) {
             String line;
             while ((line = bf.readLine()) != null) {
-                String[] data = line.split(";");
+                String[] data = line.split(Constant.SPLITTER);
                 String username = data[0];
                 String password = data[1];
 
@@ -72,12 +72,12 @@ public class DatabaseReader implements DatabaseReaderInterface {
     public synchronized void writeUsers() {
         try (PrintWriter pw = new PrintWriter(new FileOutputStream(this.usersDatabasePath))) {
             for (User myUser : users) {
-                String friends = Arrays.toString(myUser.getFriends()).replace(", ", ",");
+                String friends = Arrays.toString(myUser.getFriends()).replace(", ", Constant.ARRAY_SPLITTER);
                 if (friends.charAt(0) == ',')
                     friends = friends.substring(1);
                 String blocked = Arrays.toString(myUser.getBlocked()).replace(", ", ",");
-                String userString = myUser.getUsername() + ";" + myUser.getPassword() + ";" + myUser.getImage() +
-                        ";" + friends + ";" + blocked;
+                String userString = myUser.getUsername() + Constant.SPLITTER + myUser.getPassword() + Constant.SPLITTER + myUser.getImage() +
+                        Constant.SPLITTER + friends + Constant.SPLITTER + blocked;
                 pw.println(userString);
                 pw.flush();
             }
@@ -116,7 +116,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
 
             while ((line = bf.readLine()) != null) {
                 //int id;int sender;int receiver;String message
-                String[] messageData = line.split(";");
+                String[] messageData = line.split(Constant.SPLITTER);
                 int id = Integer.parseInt(messageData[0]);
                 String sender = messageData[1];
                 String receiver = messageData[2];
@@ -155,8 +155,8 @@ public class DatabaseReader implements DatabaseReaderInterface {
     public synchronized void writeMessages() {
         try (PrintWriter pw = new PrintWriter(new FileOutputStream(this.messageDatabasePath))) {
             for (Message message : messages) {
-                String messageString = message.getId() + ";" + message.getSender() + ";"
-                        + message.getReceiver() + ";" + message.getMessage() + ";" + message.getPhoto();
+                String messageString = message.getId() + Constant.SPLITTER + message.getSender() + Constant.SPLITTER
+                        + message.getReceiver() + Constant.SPLITTER + message.getMessage() + Constant.SPLITTER + message.getPhoto();
                 pw.println(messageString);
                 pw.flush();
             }
