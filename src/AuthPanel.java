@@ -2,7 +2,16 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
+/**
+ * AuthPanel
+ * Has user either login or register
+ *
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
+ */
 public class AuthPanel extends JPanel {
     private final Client client;
     private final MainFrame mainFrame;

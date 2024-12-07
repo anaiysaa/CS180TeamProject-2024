@@ -3,7 +3,17 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-
+/**
+ * FriendPanel
+ * Displays friend list and allows users to
+ * search and friend users
+ *
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
+ */
 public class FriendPanel extends JPanel {
     private final MainFrame frame;
     private final JPanel panel = new JPanel();

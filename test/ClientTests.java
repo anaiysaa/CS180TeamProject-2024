@@ -1,4 +1,5 @@
 import org.junit.jupiter.api.*;
+
 import java.io.*;
 import java.net.Socket;
 import java.nio.file.Files;
@@ -11,13 +12,16 @@ import static java.lang.Thread.sleep;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Client tests to ensure that Client.java works and includes login, register and sending messages
- * <p>
+ * ClientTests
+ * Tests server connection and all client/server
+ * methods to send data across. Ensures that data is being written
+ * to the proper files
+ *
  * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 17 2024
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
  */
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
@@ -27,12 +31,12 @@ public class ClientTests {
     private static final int SERVER_PORT = 9999;
     private final Client c = new Client();
     private static DatabaseReader DB_READER = new DatabaseReader("Files/test_users.txt", "Files/test_messages.txt");
-    private final String userPath = "Files/test_users.txt";
-    private final String messagePath = "Files/test_messages.txt";
+    private static final String userPath = "Files/test_users.txt";
+    private static final String messagePath = "Files/test_messages.txt";
     @BeforeAll
     static void startServer() {
         serverThread = new Thread(() -> {
-            Server.main(new String[0]);
+            Server.main(new String[]{userPath, messagePath});
         });
         serverThread.start();
 
@@ -41,6 +45,23 @@ public class ClientTests {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
+    }
+
+    @BeforeAll
+    static void resetTestFiles(){
+        try {
+            // Clear the user test file
+            Files.write(Paths.get(userPath), new byte[0], StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.CREATE);
+            System.out.println("User file cleared");
+
+            // Clear the message test file
+            Files.write(Paths.get(messagePath), new byte[0], StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.CREATE);
+            System.out.println("Message file cleared");
+        } catch (IOException e) {
+            e.printStackTrace();
+            fail("Failed to reset test files: " + e.getMessage());
+        }
+
     }
 
     @AfterAll
@@ -92,23 +113,8 @@ public class ClientTests {
     @Test
     @Order(4)
     void testMessageCreation() throws IOException {
-        createTestUser("sender", "password");
-        createTestUser("receiver", "password");
-        Socket socket = new Socket("localhost", SERVER_PORT);
+        c.sendMessage("sender","receiver", "Hello, this is a test message.", null);
 
-        DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
-        DataInputStream dis = new DataInputStream(socket.getInputStream());
-
-        dos.writeUTF("login");
-        dos.writeUTF("sender");
-        dos.writeUTF("password");
-
-        boolean loginSuccess = dis.readBoolean();
-        assertTrue(loginSuccess, "User login should succeed");
-
-        dos.writeUTF("sendMessage");
-        dos.writeUTF("1;sender;receiver;Hello, this is a test message.;None");
-        dos.flush();
         try {
             sleep(500);
         } catch (InterruptedException e) {
@@ -119,8 +125,6 @@ public class ClientTests {
         Message exMessage = new Message("sender", "receiver",
                 "Hello, this is a test message.", "None");
         assertTrue(messages.contains(exMessage), "Message should exist in the database");
-
-        socket.close();
     }
 
     @Test

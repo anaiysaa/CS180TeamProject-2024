@@ -5,12 +5,16 @@ import java.util.Base64;
 import java.util.Scanner;
 
 /**
- * An interface for our Message class
+ * Client
+ * Sets up client connection to server and creates
+ * methods to send and get information from server based on
+ * client input. Used by GUI to connect to server and display info.
+ *
  * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 17 2024
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
  */
 
 public class Client implements ClientInterface {

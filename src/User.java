@@ -2,13 +2,16 @@ import java.util.Arrays;
 import java.util.Base64;
 
 /**
- * This is our user class this makes our User object contain the necessary data that can be derived from data files
- * Getter and setter methods have also been implemented.
+ * User
+ * Class that stores and can edit user information including profile pictures,
+ * username, password, and lists of friends/blocked. Formats user toString according
+ * to database reader standards.
+ *
  * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 17 2024
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
  */
 public class User implements UserInterface {
     private String image;

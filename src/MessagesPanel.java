@@ -13,7 +13,19 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
-
+/**
+ * MessagePanel
+ * Displays all chat messages with another user and user information,
+ * including profile pictures and username. Also allows for users
+ * to send messages and photos. Users can also delete chat history.
+ * Updates every 2 second to display incoming messages.
+ *
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
+ */
 public class MessagesPanel extends JPanel{
     private MainFrame frame;
     private Client client;

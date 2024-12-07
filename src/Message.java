@@ -1,13 +1,16 @@
 import java.util.Base64;
 
 /**
- * A class for our message object in contains all the info of what our user wants to write and then is attributed to the
- * user
+ * Message
+ * Class that stores message information, has methods to encode
+ * and decode photo information, and formats message information
+ * according to database reader standards
+ *
  * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 17 2024
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
  */
 public class Message implements MessageInterface {
     private int id;

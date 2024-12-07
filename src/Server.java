@@ -7,14 +7,16 @@ import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 
 /**
- * Client object handles any new connections to server after Main.java establishes socket. It
- * contains edge cases in case a problem arises.
- * <p>
+ * Server
+ * Sets up and runs the server by creating a database reader
+ * and setting up file connections for information storage and reading.
+ * Creates methods to send information to client based on inputs received
+ *
  * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 17 2024
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
  */
 public class Server implements Runnable {
     private static String USERS_DATABASE_PATH;
