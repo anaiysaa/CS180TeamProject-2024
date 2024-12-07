@@ -201,7 +201,6 @@ public class ProfilePanel extends JPanel {
                 if (bufImg != null) {
                     Image scaledImage = bufImg.getScaledInstance(250, 250, Image.SCALE_SMOOTH);
                     icon = new ImageIcon(scaledImage);
-                    System.out.println(Arrays.toString(current.decodeImage()));
                 } else {
                     byte[] imageBytes = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg"));
                     BufferedImage image = ImageIO.read(new ByteArrayInputStream(imageBytes));
