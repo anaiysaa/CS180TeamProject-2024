@@ -17,7 +17,7 @@ import java.util.ArrayList;
 
 public class Constant {
     public static final String SPLITTER = "␞";
-    public static final String ARRAY_SPLITTER = "~";
+    public static final String ARRAY_SPLITTER = "␟";
     public static final String USER_DB_FILEPATH = "Files/users.txt";
     public static final String MESSAGE_DB_FILEPATH = "Files/messages.txt";
     public static final String EMPTY_MESSAGE = "No Message History";
@@ -46,7 +46,7 @@ public class Constant {
     }
 
     public static void main(String[] args) {
-        Constant.replaceUserCharacter(USER_DB_FILEPATH, ',', '~');
+        Constant.replaceUserCharacter(USER_DB_FILEPATH, ',', '␟');
         Constant.replaceUserCharacter(MESSAGE_DB_FILEPATH, ';', '␞');
     }
 }

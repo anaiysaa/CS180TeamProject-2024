@@ -90,7 +90,7 @@ public class DatabaseReaderTests {
             byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg"));
             String testProfilePic = dbReader.encodeData(testPhotoBytes);
             assertEquals("JSmith123␞123456␞" + testProfilePic +
-                            "␞[AliceJ~CWhite99~DGreen456]␞[BBrown321~FBlack22]", line,
+                            "␞[AliceJ␟CWhite99␟DGreen456]␞[BBrown321␟FBlack22]", line,
                     "Written user data should match the expected format");
 
             line = reader.readLine();
@@ -146,7 +146,7 @@ public class DatabaseReaderTests {
             byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg"));
             String testProfilePic = dbReader.encodeData(testPhotoBytes);
             assertEquals("JSmith123␞123456␞" + testProfilePic +
-                            "␞[AliceJ~CWhite99~DGreen456]␞[BBrown321~FBlack22]", line,
+                            "␞[AliceJ␟CWhite99␟DGreen456]␞[BBrown321␟FBlack22]", line,
                     "Written user data should match the expected format");
             line = reader.readLine();
             assertEquals("JDoe456␞password␞None␞[]␞[]", line,
@@ -158,7 +158,7 @@ public class DatabaseReaderTests {
             assertEquals("Christina␞randomPassword␞None␞[]␞[]", line,
                     "Written user data should match the expected format");
             line = reader.readLine();
-            assertEquals("Gojo␞1800Test␞None␞[Christina~AnaJones]␞[Geto]", line,
+            assertEquals("Gojo␞1800Test␞None␞[Christina␟AnaJones]␞[Geto]", line,
                     "Written user data should match the expected format");
 
         }

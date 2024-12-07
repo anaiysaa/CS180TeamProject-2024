@@ -195,7 +195,7 @@ public class Client implements ClientInterface {
 
     public ArrayList<User> convertUsers(String rawData) {
         rawData = rawData.substring(1, rawData.length() - 1);
-        String[] splitData = rawData.split("~~~");
+        String[] splitData = rawData.split("␝");
         ArrayList<User> users = new ArrayList<>();
 
         for (String u : splitData) {
@@ -268,7 +268,7 @@ public class Client implements ClientInterface {
 
     private ArrayList<Message> convertMessages(String data) {
         data = data.replace("[", "").replace("]", "");
-        String[] splitData = data.split("~~~");
+        String[] splitData = data.split("␝");
         ArrayList<Message> messages = new ArrayList<>();
         for (String m : splitData) {
             if (m.isEmpty()) continue;
