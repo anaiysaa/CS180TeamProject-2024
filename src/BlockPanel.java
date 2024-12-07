@@ -33,7 +33,6 @@ public class BlockPanel extends JPanel {
         menu.add(back, BorderLayout.WEST);
         this.add(menu, BorderLayout.NORTH);
         this.add(panel);
-        this.add(searchBar, BorderLayout.SOUTH);
     }
 
     private void createBlocked() {
@@ -51,8 +50,6 @@ public class BlockPanel extends JPanel {
                 frame.exit();
             } else if (e.getSource().equals(back)) {
                 backHandler();
-            } else if (e.getSource().equals(searchBar)) {
-
             }
             panel.revalidate();
         }

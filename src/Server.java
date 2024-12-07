@@ -37,6 +37,16 @@ public class Server implements Runnable {
     }
 
     public static void main(String[] args) {
+        try {
+            USERS_DATABASE_PATH = args[0];
+            MESSAGES_DATABASE_PATH = args[1];
+        } catch (Exception e) {
+            USERS_DATABASE_PATH = "Files/users.txt";
+            MESSAGES_DATABASE_PATH = "Files/messages.txt";
+        }
+
+        DB_READER = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
+
         boolean running = true;
         try (ServerSocket server = new ServerSocket(9999)) {
             System.out.println("Server running on " + server.getLocalPort());
@@ -159,7 +169,7 @@ public class Server implements Runnable {
                     case "sendMessage" -> {
                         String message = dis.readUTF();
                         //String sender, String receiver, String message
-                        String[] dataSplit = message.split(";");
+                        String[] dataSplit = message.split("␞");
                         String sender = dataSplit[0];
                         String receiver = dataSplit[1];
                         String messageText = dataSplit[2];

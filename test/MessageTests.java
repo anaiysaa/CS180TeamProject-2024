@@ -63,7 +63,7 @@ class MessageTests {
 
     @Test
     void testToString() {
-        String expected = "0;JSmith123;AliceJ;Hey! How are you doing?;None";
+        String expected = "0␞JSmith123␞AliceJ␞Hey! How are you doing?␞None";
         assertEquals(expected, message.toString(), "toString should match the expected format");
     }
 
