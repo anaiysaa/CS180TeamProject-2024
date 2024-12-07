@@ -37,7 +37,7 @@ public class ProfilePanel extends JPanel {
     private final JButton blockButton = new JButton("+");
     private final JButton uploadPhoto = new JButton("Upload Photo");
     private JPanel topMenu;
-    private final JButton back = new JButton("<-");
+    private final JButton back = new JButton("←");
     private final JButton close = new JButton("X");
     private final JButton logoutButton = new JButton("logout");
     private JLabel username;
@@ -49,7 +49,9 @@ public class ProfilePanel extends JPanel {
     public ProfilePanel(User user, MainFrame frame) {
         this.frame = frame;
 
+
         this.setLayout(new BorderLayout());
+
         current = user;
         initializePanels();
 
@@ -102,6 +104,35 @@ public class ProfilePanel extends JPanel {
         finalPanel.add(Box.createRigidArea(new Dimension(50, 50)));
         finalPanel.add(imagePanel);
         finalPanel.add(contentPanel);
+        // Coloring
+        topMenu.setBackground(new Color(0x040F1B));
+        leftLabelPanel.setBackground(new Color(0xFAF2DF));
+        rightButtonPanel.setBackground(new Color(0xFAF2DF));
+        imagePanel.setBackground(new Color(0xFAF2DF));
+        finalPanel.setBackground(new Color(0xFAF2DF));
+        buttonsPanel.setBackground(new Color(0xFAF2DF));
+        uploadPhoto.setBackground(new Color(0x040F1B));
+        uploadPhoto.setForeground(Color.white);
+        uploadPhoto.setOpaque(true);
+        uploadPhoto.setBorderPainted(false);
+        close.setBackground(Color.red);
+        close.setForeground(Color.white);
+        close.setOpaque(true);
+        close.setBorderPainted(false);
+
+        
+        
+        // Back Button
+        back.setFont(new Font("Arial", Font.BOLD, 40));
+        back.setMargin(new Insets(0, 0, 0, 0));
+        back.setForeground(Color.WHITE);
+        back.setBackground(Color.WHITE);
+        back.setOpaque(false);
+        back.setBorder(BorderFactory.createEmptyBorder());
+        back.setPreferredSize(new Dimension(70, 30));
+
+
+
 
         topMenu.add(back, BorderLayout.WEST);
         topMenu.add(close, BorderLayout.EAST);
@@ -127,8 +158,8 @@ public class ProfilePanel extends JPanel {
         logoutButton.setFont(new Font("Arial", Font.PLAIN, 18));
 
         // Panel Dimensions
-        leftLabelPanel.setBorder(BorderFactory.createEmptyBorder(50, 0, 120, 0));
-        rightButtonPanel.setBorder(BorderFactory.createEmptyBorder(77, 0, 112, 0));
+        leftLabelPanel.setBorder(BorderFactory.createEmptyBorder(50, 110, 112, 0));
+        rightButtonPanel.setBorder(BorderFactory.createEmptyBorder(50, 0, 112, 20));
         buttonsPanel.setBorder(BorderFactory.createEmptyBorder(50, 150, 0, 150));
         //Sets Labels
 
@@ -137,7 +168,7 @@ public class ProfilePanel extends JPanel {
         friends.setFont(new Font("Arial", Font.PLAIN, 18));
         blocked.setFont(new Font("Arial", Font.PLAIN, 18));
         showPassword.setFont(new Font("Arial", Font.PLAIN, 18));
-        showPassword.setMinimumSize(new Dimension(0, (int) friends.getSize().getHeight()));
+
 
         // Password abstracted to protect it
         username = new JLabel("Username: " + this.current.getUsername());
