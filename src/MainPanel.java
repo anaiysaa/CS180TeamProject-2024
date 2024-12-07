@@ -44,12 +44,16 @@ public class MainPanel extends JPanel implements ActionListener {
         menuBar.add(profileButton, BorderLayout.WEST);
         profileButton.setForeground(Color.WHITE);
         profileButton.setBackground(new Color(0x040F1B));
+        profileButton.setOpaque(true);
+        profileButton.setBorderPainted(false);
 
 
         JPanel rightPanel = new JPanel();
         rightPanel.setLayout(new FlowLayout());
         xButton.setForeground(Color.WHITE);
         xButton.setBackground(new Color(0x040F1B));
+        xButton.setOpaque(true);
+        xButton.setBorderPainted(false);
         rightPanel.add(xButton);
         rightPanel.setBackground(new Color(0x040F1B));
         menuBar.add(rightPanel, BorderLayout.EAST);
