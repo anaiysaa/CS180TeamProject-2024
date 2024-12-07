@@ -1,5 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
+import java.io.IOException;
+import java.net.Socket;
 import java.util.ArrayList;
 
 import static java.lang.Thread.sleep;
@@ -22,7 +24,8 @@ enum Menu {
     MESSAGE,
     PROFILE,
     FRIEND,
-    BLOCKED
+    BLOCKED,
+    VIEWPROFILE,
 }
 
 
@@ -33,6 +36,7 @@ public class MainFrame extends JFrame {
     private FriendPanel friendPanel;
     private BlockPanel blockedPanel;
     private AuthPanel authPanel = new AuthPanel(this, client);
+    private ViewUser viewUser;
 
     public MainFrame() {
         super("BoilerChat");
@@ -93,6 +97,12 @@ public class MainFrame extends JFrame {
                 blockedPanel = new BlockPanel(client.getUser(), this);
 
                 switchHelper(oldPanel, blockedPanel);
+            }
+            case VIEWPROFILE -> {
+                this.setSize(800, 800);
+                System.out.println("Switched to ViewProfile");
+                viewUser = new ViewUser(client.searchUser(userToMessage).getFirst(), this);
+                switchHelper(oldPanel, viewUser);
             }
             default -> throw new RuntimeException("Invalid Enum");
         }

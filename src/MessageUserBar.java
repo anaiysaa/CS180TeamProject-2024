@@ -61,6 +61,7 @@ public class MessageUserBar extends JPanel implements ActionListener {
             removeFriendButton.addActionListener(this);
             removeFriendButton.setBackground(new Color(0xF5BDC6));
             removeFriendButton.setOpaque(true);
+            addFriendButton.setBackground(new Color(0x99BDBD));
             removeFriendButton.setBorderPainted(false);
         } else {
             userButton.setBackground(new Color(0xF5BDC6));
@@ -68,6 +69,7 @@ public class MessageUserBar extends JPanel implements ActionListener {
             userButton.setBorderPainted(false);
             friendBlockMenu.add(addFriendButton, 0);
             addFriendButton.addActionListener(this);
+            removeFriendButton.setBackground(new Color(0xF5BDC6));
             addFriendButton.setBackground(new Color(0x99BDBD));
             addFriendButton.setOpaque(true);
             addFriendButton.setBorderPainted(false);
@@ -98,9 +100,9 @@ public class MessageUserBar extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource().equals(userButton)) {
-            panel.switchMenu(Menu.MESSAGE, user.getUsername());
+            panel.switchMenu(Menu.VIEWPROFILE, user.getUsername());
         } else if (e.getSource().equals(messageButton)) {
-            // Add some functionality for this
+            panel.switchMenu(Menu.MESSAGE, user.getUsername());
         } else if (e.getSource().equals(addFriendButton)) {
             addFriendHandler();
         } else if (e.getSource().equals(removeFriendButton)) {
@@ -110,6 +112,8 @@ public class MessageUserBar extends JPanel implements ActionListener {
         }
         this.revalidate();
         this.repaint();
+        panel.revalidate();
+        panel.repaint();
     }
 
     private void blockHandler() {

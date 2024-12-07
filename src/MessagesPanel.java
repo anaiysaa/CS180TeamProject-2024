@@ -4,14 +4,12 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
-import java.awt.image.RenderedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 
 /**
@@ -58,13 +56,21 @@ public class MessagesPanel extends JPanel {
         userLabel.setFont(new Font("Arial", Font.BOLD, 35));
 
         JButton backButton = new JButton("←");
+        JButton xButton = new JButton("X");
         backButton.setFont(new Font("Arial", Font.BOLD, 40));
+        xButton.setFont(new Font("Arial", Font.BOLD, 40));
         backButton.setMargin(new Insets(0, 0, 0, 0));
+        xButton.setMargin(new Insets(0, 0, 0, 0));
         backButton.setForeground(Color.WHITE);
+        xButton.setForeground(Color.WHITE);
         backButton.setBackground(Color.WHITE);
+        xButton.setBackground(Color.WHITE);
         backButton.setOpaque(false);
+        xButton.setOpaque(false);
         backButton.setBorder(BorderFactory.createEmptyBorder());
+        xButton.setBorder(BorderFactory.createEmptyBorder());
         backButton.setPreferredSize(new Dimension(70, 30));
+        xButton.setPreferredSize(new Dimension(70, 30));
 
         byte[] image = user2.decodeImage();
         if (image == null) { //set pfp to default pic
@@ -88,6 +94,7 @@ public class MessagesPanel extends JPanel {
         centerPanel.add(userLabel);
 
         headerPanel.add(backButton, BorderLayout.WEST);
+        headerPanel.add(xButton, BorderLayout.EAST);
         headerPanel.add(centerPanel, BorderLayout.CENTER);
 
         // Text input panel
@@ -143,6 +150,13 @@ public class MessagesPanel extends JPanel {
             }
         });
 
+        xButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                exit();
+            }
+        });
+
         uploadButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -160,6 +174,10 @@ public class MessagesPanel extends JPanel {
 
     public void goBack() {
         frame.switchMenus(Menu.MAIN, this, null);
+    }
+
+    public void exit() {
+        frame.exit();
     }
 
     public void sendPhotoMessage() {
@@ -425,26 +443,32 @@ public class MessagesPanel extends JPanel {
     }
 
 
-    //Used for testing
-    /*public static void main(String[] args) {
+    // Used for testing
+    // Tested with database as constructor variable
+    // (tabbed view changed now to instead connect with main frame)
+    /*
+    public static void main(String[] args) {
+        Thread  serverThread = new Thread(() -> {
+            Server.main(new String[]{"Files/users.txt", "Files/messages.txt"});
+        });
+        serverThread.start();
+
         User user = new User("JSmith123", "123456", new String[]{"TESTUSER", "CWhite99", "DGreen456"},
                 new String[]{"BBrown321", "FBlack22"});
         User user2 = new User("JDoe456", "123457", new String[]{"JSmith123", "CWhite99", "DGreen456"},
                 new String[]{"BBrown321", "FBlack22"});
 
         Client client = new Client();
-
+        MainFrame frame = new MainFrame();
         // test frame
         JFrame testFrame = new JFrame("MessagesPanel Test");
         testFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         testFrame.setSize(600, 800);
 
-        //Test one sides messaging view
-        //MessagesPanel messagesPanel = new MessagesPanel(user, user2, dbReader);
-        //testFrame.add(messagesPanel);
-
         //Two tabs to test message sending from both sides
         JTabbedPane tabbedPane = new JTabbedPane();
+
+
         MessagesPanel messagesPanelForUser1 = new MessagesPanel(user, user2, client);
         MessagesPanel messagesPanelForUser2 = new MessagesPanel(user2, user, client);
 
@@ -453,6 +477,10 @@ public class MessagesPanel extends JPanel {
 
         testFrame.add(tabbedPane);
         testFrame.setVisible(true);
-    }*/
 
+        //Test one sides messaging view
+        //MessagesPanel messagesPanel = new MessagesPanel(user, user2, dbReader);
+        //testFrame.add(messagesPanel);
+    }
+    */
 }
