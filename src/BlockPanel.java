@@ -2,6 +2,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
 /**
  * BlockPanel
  * Displays blocked users list and allows you
@@ -18,7 +19,7 @@ public class BlockPanel extends JPanel {
     private final JPanel panel = new JPanel();
     private final User current;
     private final String[] blocked;
-    private UserBar[] bars;
+    private final UserBar[] bars;
     private final JPanel menu = new JPanel();
     private final JButton back = new JButton("<-");
     private final JButton close = new JButton("X");

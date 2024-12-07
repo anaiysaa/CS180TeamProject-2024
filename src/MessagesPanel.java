@@ -13,6 +13,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+
 /**
  * MessagePanel
  * Displays all chat messages with another user and user information,
@@ -26,17 +27,17 @@ import java.util.Comparator;
  * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
  * @version December 6 2024
  */
-public class MessagesPanel extends JPanel{
-    private MainFrame frame;
-    private Client client;
-    private User user;
-    private User user2;
+public class MessagesPanel extends JPanel {
+    private final MainFrame frame;
+    private final Client client;
+    private final User user;
+    private final User user2;
     private DatabaseReader DB_READER;
-    private JTextField textMessageField;
+    private final JTextField textMessageField;
     private JScrollPane messagePane;
     private ArrayList<Message> chatMessages;
 
-    public MessagesPanel(User user, User recipient, Client client, MainFrame frame ) {
+    public MessagesPanel(User user, User recipient, Client client, MainFrame frame) {
         this.frame = frame;
         this.client = client;
         this.user = user;
@@ -107,7 +108,7 @@ public class MessagesPanel extends JPanel{
         uploadButton.setBackground(new Color(0x040F1B));
         uploadButton.setPreferredSize(new Dimension(120, 30));  // Adjust as needed
 
-    // Add the upload button to the input panel
+        // Add the upload button to the input panel
         inputPanel.add(uploadButton, BorderLayout.WEST);
 
         inputPanel.add(textMessageField, BorderLayout.CENTER);
@@ -157,11 +158,11 @@ public class MessagesPanel extends JPanel{
         });
     }
 
-    public void goBack (){
+    public void goBack() {
         frame.switchMenus(Menu.MAIN, this, null);
     }
 
-    public void sendPhotoMessage(){
+    public void sendPhotoMessage() {
         JFileChooser fileChooser = new JFileChooser();
         fileChooser.setDialogTitle("Select a photo");
         fileChooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Image files", "jpg", "png", "gif", "bmp"));
@@ -245,9 +246,9 @@ public class MessagesPanel extends JPanel{
         }
     }
 
-    public void updateMessageChanges(){
+    public void updateMessageChanges() {
         ArrayList<Message> updatedChatHistory = getChatHistory(user.getUsername(), user2.getUsername());
-        if (updatedChatHistory.size() != chatMessages.size()){ //redisplay messages if message log has changed
+        if (updatedChatHistory.size() != chatMessages.size()) { //redisplay messages if message log has changed
             displayMessages();
 
             SwingUtilities.invokeLater(() -> {
@@ -266,6 +267,7 @@ public class MessagesPanel extends JPanel{
                     int messageID = chatMessages.get(j).getId();
                     if (messageID == updatedMessageID) {
                         messageMatched = true;
+                        break;
                     }
                 }
                 if (!messageMatched) { //couldn't find same message in old chat history
@@ -284,7 +286,7 @@ public class MessagesPanel extends JPanel{
     }
 
 
-    public void displayMessages(){
+    public void displayMessages() {
         chatMessages = getChatHistory(user.getUsername(), user2.getUsername());
 
         JPanel chatPanel = new JPanel();
@@ -303,45 +305,45 @@ public class MessagesPanel extends JPanel{
                     ImageIcon ImageIcon = new ImageIcon(imageBytes);
                     messageLabel = new JLabel(ImageIcon);
                 }
-                    JPanel messagePanel = new JPanel();
-                    messagePanel.setBackground(new Color(0xFAF2DF));
-                    messagePanel.setLayout(new FlowLayout());
-                    messageLabel.setOpaque(true);
-                    //messageLabel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+                JPanel messagePanel = new JPanel();
+                messagePanel.setBackground(new Color(0xFAF2DF));
+                messagePanel.setLayout(new FlowLayout());
+                messageLabel.setOpaque(true);
+                //messageLabel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
 
-                    JButton deleteButton = new JButton("x");
+                JButton deleteButton = new JButton("x");
 
-                    //make delete button less ugly
-                    deleteButton.setPreferredSize(new Dimension(15, 15));
-                    deleteButton.setFont(new Font("Arial", Font.BOLD, 12));
-                    deleteButton.setMargin(new Insets(0, 0, 0, 0));
-                    deleteButton.setBorderPainted(true);
-                    deleteButton.setFocusPainted(false);
-                    deleteButton.setOpaque(true);
-                    deleteButton.setBackground(Color.WHITE);
-                    deleteButton.setForeground(Color.lightGray);
+                //make delete button less ugly
+                deleteButton.setPreferredSize(new Dimension(15, 15));
+                deleteButton.setFont(new Font("Arial", Font.BOLD, 12));
+                deleteButton.setMargin(new Insets(0, 0, 0, 0));
+                deleteButton.setBorderPainted(true);
+                deleteButton.setFocusPainted(false);
+                deleteButton.setOpaque(true);
+                deleteButton.setBackground(Color.WHITE);
+                deleteButton.setForeground(Color.lightGray);
 
-                    // Add a listener to the delete button
-                    deleteButton.addActionListener(new ActionListener() {
-                        @Override
-                        public void actionPerformed(ActionEvent e) {
-                            deleteMessage(message.getId());
-                        }
-                    });
-
-                    if (splitMessage[2].equals(user2.getUsername())) { //sent by user
-                        messageLabel.setBackground(new Color(0x99BDBD));
-                        messagePanel.setLayout(new FlowLayout(FlowLayout.RIGHT)); // Align to the right
-                        messagePanel.add(messageLabel);
-                        messagePanel.add(deleteButton);
+                // Add a listener to the delete button
+                deleteButton.addActionListener(new ActionListener() {
+                    @Override
+                    public void actionPerformed(ActionEvent e) {
+                        deleteMessage(message.getId());
                     }
-                    if (splitMessage[2].equals(user.getUsername())) { //received by user
-                        messageLabel.setBackground(new Color(0xF5BDC6));
-                        messagePanel.setLayout(new FlowLayout(FlowLayout.LEFT)); // Align to the right
-                        messagePanel.add(deleteButton);
-                        messagePanel.add(messageLabel);
-                    }
-                    chatPanel.add(messagePanel);
+                });
+
+                if (splitMessage[2].equals(user2.getUsername())) { //sent by user
+                    messageLabel.setBackground(new Color(0x99BDBD));
+                    messagePanel.setLayout(new FlowLayout(FlowLayout.RIGHT)); // Align to the right
+                    messagePanel.add(messageLabel);
+                    messagePanel.add(deleteButton);
+                }
+                if (splitMessage[2].equals(user.getUsername())) { //received by user
+                    messageLabel.setBackground(new Color(0xF5BDC6));
+                    messagePanel.setLayout(new FlowLayout(FlowLayout.LEFT)); // Align to the right
+                    messagePanel.add(deleteButton);
+                    messagePanel.add(messageLabel);
+                }
+                chatPanel.add(messagePanel);
             }
         }
 
@@ -368,7 +370,7 @@ public class MessagesPanel extends JPanel{
         ArrayList<Message> allMessages = new ArrayList<>();
         allMessages.addAll(messages[0]);
         allMessages.addAll(messages[1]);
-        if (allMessages == null){
+        if (allMessages == null) {
             return null;
         }
 

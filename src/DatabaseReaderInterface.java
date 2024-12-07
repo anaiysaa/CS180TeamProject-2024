@@ -45,5 +45,5 @@ public interface DatabaseReaderInterface {
 
     String encodeData(byte[] photoBytes);
 
-    public byte[] decodePhoto(String photo);
+    byte[] decodePhoto(String photo);
 }

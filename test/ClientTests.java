@@ -30,9 +30,10 @@ public class ClientTests {
     private static Thread serverThread;
     private static final int SERVER_PORT = 9999;
     private final Client c = new Client();
-    private static DatabaseReader DB_READER = new DatabaseReader("Files/test_users.txt", "Files/test_messages.txt");
+    private static final DatabaseReader DB_READER = new DatabaseReader("Files/test_users.txt", "Files/test_messages.txt");
     private static final String userPath = "Files/test_users.txt";
     private static final String messagePath = "Files/test_messages.txt";
+
     @BeforeAll
     static void startServer() {
         serverThread = new Thread(() -> {
@@ -48,7 +49,7 @@ public class ClientTests {
     }
 
     @BeforeAll
-    static void resetTestFiles(){
+    static void resetTestFiles() {
         try {
             // Clear the user test file
             Files.write(Paths.get(userPath), new byte[0], StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.CREATE);
@@ -113,7 +114,7 @@ public class ClientTests {
     @Test
     @Order(4)
     void testMessageCreation() throws IOException {
-        c.sendMessage("sender","receiver", "Hello, this is a test message.", null);
+        c.sendMessage("sender", "receiver", "Hello, this is a test message.", null);
 
         try {
             sleep(500);

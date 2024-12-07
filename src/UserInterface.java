@@ -10,7 +10,7 @@
  */
 public interface UserInterface {
     @Override
-    public String toString();
+    String toString();
 
     String[] getBlocked();
 

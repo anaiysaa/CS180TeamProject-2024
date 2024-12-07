@@ -83,7 +83,8 @@ public class Server implements Runnable {
                         DB_READER.writeUsers();
                         DB_READER.writeMessages();
                         System.out.println("Disconnecting Client");
-                        running = false;}
+                        running = false;
+                    }
                     case "login" -> {
                         String username = dis.readUTF();
                         String password = dis.readUTF();
@@ -91,8 +92,8 @@ public class Server implements Runnable {
 
                         User unconfirmedUser = new User(username, password);
 
-                       DB_READER.readUsers();
-                       ArrayList<User> users = DB_READER.getUsers();
+                        DB_READER.readUsers();
+                        ArrayList<User> users = DB_READER.getUsers();
 
                         valid = users.contains(unconfirmedUser);
 
@@ -177,7 +178,7 @@ public class Server implements Runnable {
                         String messageText = dataSplit[2];
                         boolean messageAdded;
                         int length = dis.readInt();
-                        if (length == -1){
+                        if (length == -1) {
                             messageAdded = DB_READER.addMessage(sender, receiver, messageText);
                         } else {
                             byte[] image = new byte[length];
@@ -202,7 +203,7 @@ public class Server implements Runnable {
                         String finalString = "[";
                         for (User user : users) {
                             if (user.getUsername().contains(query)) {
-                                finalString += (user.toString() + "~~~");
+                                finalString += (user + "~~~");
                                 matches.add(user);
                             }
                         }

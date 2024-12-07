@@ -28,7 +28,7 @@ interface ClientInterface {
 
     User getUser();
 
-    public User stringToUserHelper(String rawUserData);
+    User stringToUserHelper(String rawUserData);
 
     ArrayList<User> convertUsers(String rawData);
 
