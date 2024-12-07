@@ -90,3 +90,13 @@ All classes have a connected interface that established expected fields and meth
 - UserInterface
 - Server Interface
 - ClientInterface
+
+GUI Info:
+Our GUI operates in on the Main Frame starts on the AuthPanel which then allows a login or a register.
+Login finds the user in the database while register adds a new user to the database. One that field is completed 
+the Main Panel is displayed. From the main panel, made up of UserBars,  you can add and block which updates the arrays of the 
+corresponding value  and removes the user or changes them to green. You can click on the message and that leads to the
+MessagePanel. This uses  message bars display each message in the users message database with that other user. All 
+these GUIs have back arrows and x button that behave as expected. Going back to the mainframe you can go to the profile
+panel which displays profile information. From this the friend and block panels are accessibility listing out users in those
+arrays and allowing for unblocking and unfriending.
