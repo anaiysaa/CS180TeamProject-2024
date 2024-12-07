@@ -23,8 +23,6 @@ public class BlockPanel extends JPanel {
     private final JPanel menu = new JPanel();
     private final JButton back = new JButton("<-");
     private final JButton close = new JButton("X");
-    private final JTextField searchBar = new JTextField("Add Friend");
-    private final JButton searchButton = new JButton("Search");
 
 
     public BlockPanel(User user, MainFrame frame) {
@@ -41,8 +39,6 @@ public class BlockPanel extends JPanel {
         // ActionListening
         close.addActionListener(action);
         back.addActionListener(action);
-        searchButton.addActionListener(action);
-        searchBar.addActionListener(action);
         createBlocked();
         menu.add(close, BorderLayout.EAST);
         menu.add(back, BorderLayout.WEST);
@@ -50,8 +46,6 @@ public class BlockPanel extends JPanel {
         this.add(panel);
         JPanel lowerPanel = new JPanel();
         lowerPanel.setLayout(new BoxLayout(lowerPanel, BoxLayout.X_AXIS));
-        lowerPanel.add(searchBar);
-        lowerPanel.add(searchButton);
         this.add(lowerPanel, BorderLayout.SOUTH);
     }
 

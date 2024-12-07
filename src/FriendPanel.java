@@ -22,7 +22,6 @@ public class FriendPanel extends JPanel {
     private String[] friends;
     private final UserBar[] bars;
     private final JPanel menu = new JPanel();
-    private final JPanel optionPanel = new JPanel();
     private final JButton back = new JButton("<-");
     private final JButton close = new JButton("X");
 
