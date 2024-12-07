@@ -201,8 +201,10 @@ public class Server implements Runnable {
                         ArrayList<User> users = DB_READER.readUsers();
                         ArrayList<User> matches = new ArrayList<>();
                         String finalString = "[";
+
+                        //changes query and username to lowercase to display all matching letters regardless of lower/uppercase
                         for (User user : users) {
-                            if (user.getUsername().contains(query)) {
+                            if (user.getUsername().toLowerCase().contains(query.toLowerCase())) {
                                 finalString += (user + "~~~");
                                 matches.add(user);
                             }
