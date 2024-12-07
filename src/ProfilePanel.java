@@ -39,7 +39,7 @@ public class ProfilePanel extends JPanel {
     private JPanel topMenu;
     private final JButton back = new JButton("←");
     private final JButton close = new JButton("X");
-    private final JButton logoutButton = new JButton("logout");
+    private final JButton logoutButton = new JButton("Logout");
     private JLabel username;
     private JLabel blocked;
     private JLabel friends;
