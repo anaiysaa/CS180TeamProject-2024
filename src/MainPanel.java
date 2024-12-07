@@ -32,6 +32,8 @@ public class MainPanel extends JPanel implements ActionListener {
     private final JButton profileButton = new JButton("Profile");
     private final JButton xButton = new JButton("X");
     private final JTextField searchBar = new JTextField("Search Here:");
+    private JButton friendsOnly;
+    private boolean friendsOnlyDisplay;
 
     private ArrayList<Message> receivedMessages;
     private ArrayList<MessageUserBar> bars = new ArrayList<>();
@@ -49,17 +51,34 @@ public class MainPanel extends JPanel implements ActionListener {
 
     private void initializeComponents() {
         Collections.reverse(receivedMessages);
+        friendsOnlyDisplay = true;
 
         this.add(menuBar, BorderLayout.NORTH);
         this.add(mainContentShell, BorderLayout.CENTER);
 
         menuBar.setLayout(new BorderLayout());
         menuBar.setPreferredSize(new Dimension(800, 50));
-        menuBar.add(profileButton, BorderLayout.WEST);
+        friendsOnly = new JButton("");
+        friendsOnly.setText(!friendsOnlyDisplay ? "Friends Only" : "Show Everyone");
+        JPanel leftPanel = new JPanel();
+        leftPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
+        leftPanel.setBackground(new Color(0x040F1B));
+        leftPanel.add(profileButton);
+        leftPanel.add(friendsOnly);
+
+
         profileButton.setForeground(Color.WHITE);
         profileButton.setBackground(new Color(0x040F1B));
         profileButton.setOpaque(true);
         profileButton.setBorderPainted(false);
+
+        friendsOnly.setForeground(Color.WHITE);
+        friendsOnly.setBackground(new Color(0x040F1B));
+        friendsOnly.setOpaque(true);
+        friendsOnly.setBorderPainted(false);
+
+        // Add left panel to the menu bar
+        menuBar.add(leftPanel, BorderLayout.WEST);
 
         JPanel rightPanel = new JPanel();
         rightPanel.setLayout(new FlowLayout());
@@ -97,6 +116,8 @@ public class MainPanel extends JPanel implements ActionListener {
         profileButton.addActionListener(this);
         searchBar.addActionListener(this);
         xButton.addActionListener(this);
+        friendsOnly.addActionListener(this);
+
 
         makeBars("");
 
@@ -164,10 +185,14 @@ public class MainPanel extends JPanel implements ActionListener {
 
         bars.addAll(friendMessageBar);
         bars.addAll(friendEmptyBar);
-        bars.addAll(unknownMessageBar);
-        if (!query.isEmpty()) {
-            bars.addAll(unknownEmptyBar);
+
+        if (!friendsOnlyDisplay) {
+            bars.addAll(unknownMessageBar);
+            if (!query.isEmpty()) {
+                bars.addAll(unknownEmptyBar);
+            }
         }
+
 
         for (MessageUserBar bar : bars) {
             mainContent.add(bar);
@@ -208,6 +233,8 @@ public class MainPanel extends JPanel implements ActionListener {
         this.bars.remove(bar);
         this.repaint();
         this.revalidate();
+        mainContent.revalidate();
+        mainContent.repaint();
     }
 
     public void switchMenu(Menu newMenu, String userToMessage) {
@@ -232,9 +259,17 @@ public class MainPanel extends JPanel implements ActionListener {
         } else if (e.getSource().equals(xButton)) {
             client.exit();
             window.dispose();
+        }  else if (e.getSource().equals(friendsOnly)) {
+            toggleFriendsOnly();
         }
         this.revalidate();
         this.repaint();
+    }
+
+    private void toggleFriendsOnly() {
+        friendsOnlyDisplay = !friendsOnlyDisplay;
+        friendsOnly.setText(!friendsOnlyDisplay ? "Friends Only" : "Show Everyone");
+        makeBars("");
     }
 
     private void searchHandler(ActionEvent e) {

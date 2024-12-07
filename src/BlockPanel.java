@@ -21,10 +21,10 @@ public class BlockPanel extends JPanel {
     private final String[] blocked;
     private final UserBar[] bars;
     private final JPanel menu = new JPanel();
-    private final JButton back = new JButton("<-");
+    private final JButton back = new JButton("←");
     private final JButton close = new JButton("X");
-    private final JTextField searchBar = new JTextField("Add Friend");
-    private final JButton searchButton = new JButton("Search");
+    private final JLabel title = new JLabel("Blocked");
+
 
 
     public BlockPanel(User user, MainFrame frame) {
@@ -41,18 +41,35 @@ public class BlockPanel extends JPanel {
         // ActionListening
         close.addActionListener(action);
         back.addActionListener(action);
-        searchButton.addActionListener(action);
-        searchBar.addActionListener(action);
         createBlocked();
         menu.add(close, BorderLayout.EAST);
         menu.add(back, BorderLayout.WEST);
+        menu.add(title, BorderLayout.CENTER);
+
         this.add(menu, BorderLayout.NORTH);
         this.add(panel);
         JPanel lowerPanel = new JPanel();
         lowerPanel.setLayout(new BoxLayout(lowerPanel, BoxLayout.X_AXIS));
-        lowerPanel.add(searchBar);
-        lowerPanel.add(searchButton);
         this.add(lowerPanel, BorderLayout.SOUTH);
+
+        //Color Stuff
+        back.setFont(new Font("Arial", Font.BOLD, 40));
+        back.setMargin(new Insets(0, 0, 0, 0));
+        back.setForeground(Color.WHITE);
+        back.setBackground(Color.WHITE);
+        back.setOpaque(false);
+        back.setBorder(BorderFactory.createEmptyBorder());
+        back.setPreferredSize(new Dimension(70, 30));
+
+        title.setForeground(Color.WHITE);
+
+        close.setBackground(new Color(0x040F1B));
+        close.setForeground(Color.white);
+        close.setOpaque(true);
+        close.setBorderPainted(false);
+
+        menu.setBackground(new Color(0x040F1B));
+        panel.setBackground(new Color(0xFAF2DF));
     }
 
     private void createBlocked() {

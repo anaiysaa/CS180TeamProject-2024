@@ -42,8 +42,8 @@ public class Client implements ClientInterface {
         System.out.println("Connected to server");
         while (running) {
             Scanner scanner = new Scanner(System.in);
-            System.out.println("Select Command");
-            System.out.println("1. Exit");
+            //System.out.println("Select Command");
+            //System.out.println("1. Exit");
             int command = scanner.nextInt();
 
             if (command == 1) {
