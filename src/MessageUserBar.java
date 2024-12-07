@@ -61,6 +61,7 @@ public class MessageUserBar extends JPanel implements ActionListener {
             removeFriendButton.addActionListener(this);
             removeFriendButton.setBackground(new Color(0xF5BDC6));
             removeFriendButton.setOpaque(true);
+            addFriendButton.setBackground(new Color(0x99BDBD));
             removeFriendButton.setBorderPainted(false);
         } else {
             userButton.setBackground(new Color(0xF5BDC6));
@@ -68,6 +69,7 @@ public class MessageUserBar extends JPanel implements ActionListener {
             userButton.setBorderPainted(false);
             friendBlockMenu.add(addFriendButton, 0);
             addFriendButton.addActionListener(this);
+            removeFriendButton.setBackground(new Color(0xF5BDC6));
             addFriendButton.setBackground(new Color(0x99BDBD));
             addFriendButton.setOpaque(true);
             addFriendButton.setBorderPainted(false);
