@@ -138,22 +138,6 @@ public class User implements UserInterface {
         this.username = newUsername;
     }
 
-    public void blockUser(String newUsername) {
-        if (blocked.length == 0) {
-            blocked = new String[]{newUsername};
-            return;
-        }
-        if (newUsername == null || newUsername.isEmpty()) {
-            return;
-        }
-        int n = this.getBlocked().length + 1;
-        String[] newBlocked = new String[n];
-        String[] blocked = getBlocked();
-        System.arraycopy(blocked, 0, newBlocked, 0, blocked.length);
-        newBlocked[n - 1] = newUsername;
-        this.blocked = newBlocked;
-    }
-
     public void addFriend(String friendName) {
         if (Arrays.asList(friends).contains(friendName))
             return;
@@ -200,6 +184,7 @@ public class User implements UserInterface {
     }
 
     public void addBlocked(String blockedName) {
+        removeFriend(blockedName);
         String[] newBlocked = new String[this.blocked.length + 1];
         System.arraycopy(this.blocked, 0, newBlocked, 0, this.blocked.length);
         newBlocked[this.blocked.length] = blockedName;
