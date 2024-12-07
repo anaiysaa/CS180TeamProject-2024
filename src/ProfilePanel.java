@@ -95,6 +95,7 @@ public class ProfilePanel extends JPanel {
         JPanel contentPanel = new JPanel();
         contentPanel.setLayout(new BorderLayout());
         contentPanel.add(uploadPhoto, BorderLayout.SOUTH);
+        uploadPhoto.setPreferredSize(new Dimension(BoxLayout.X_AXIS, 50));
         contentPanel.add(buttonsPanel, BorderLayout.CENTER);
         //Adds to main page
         imagePanel.setLayout(new BorderLayout());
@@ -138,25 +139,20 @@ public class ProfilePanel extends JPanel {
 
         topMenu.add(back, BorderLayout.WEST);
         topMenu.add(close, BorderLayout.EAST);
-        topMenu.setForeground(Color.lightGray);
         int dimension = 25;
         rightButtonPanel.add(logoutButton);
         rightButtonPanel.add(Box.createVerticalGlue());
         rightButtonPanel.add(Box.createRigidArea(new Dimension(dimension, dimension)));
         rightButtonPanel.add(Box.createVerticalGlue());
-        logoutButton.setForeground(Color.lightGray);
         rightButtonPanel.add(showPassword);
-        showPassword.setForeground(Color.lightGray);
         rightButtonPanel.add(Box.createVerticalGlue());
         rightButtonPanel.add(Box.createRigidArea(new Dimension(dimension, dimension)));
         rightButtonPanel.add(Box.createVerticalGlue());
         rightButtonPanel.add(friendButton);
-        friendButton.setForeground(Color.lightGray);
         rightButtonPanel.add(Box.createVerticalGlue());
         rightButtonPanel.add(Box.createRigidArea(new Dimension(dimension, dimension)));
         rightButtonPanel.add(Box.createVerticalGlue());
         rightButtonPanel.add(blockButton);
-        blockButton.setForeground(Color.lightGray);
     }
 
     private void formatComponents() {
@@ -281,14 +277,14 @@ public class ProfilePanel extends JPanel {
                 int imageHeight = image.getHeight(null);
 
                 // Scale image  if height or width greater than 500 pixels
-                if (imageHeight > 100 && imageWidth > 100) {
-                    imageHeight = (int) (imageHeight * 0.1);
-                    imageWidth = (int) (imageWidth * 0.1);
+                /*if (imageHeight > 100 && imageWidth > 100) {
+                    imageHeight = (int) (imageHeight * 0.5);
+                    imageWidth = (int) (imageWidth * 0.5);
                 } else if (imageHeight > 100) {
-                    imageHeight = (int) (imageHeight * 0.1);
+                    imageHeight = (int) (imageHeight * 0.5);
                 } else if (imageWidth > 100) {
-                    imageWidth = (int) (imageWidth * 0.1);
-                }
+                    imageWidth = (int) (imageWidth * 0.5);
+                }*/
 
                 Image resizedImage = image.getScaledInstance(imageWidth, imageHeight, Image.SCALE_DEFAULT);
 

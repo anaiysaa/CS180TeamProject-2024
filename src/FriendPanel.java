@@ -25,8 +25,6 @@ public class FriendPanel extends JPanel {
     private final JPanel optionPanel = new JPanel();
     private final JButton back = new JButton("<-");
     private final JButton close = new JButton("X");
-    private final JTextField searchBar = new JTextField("");
-    private final JButton searchButton = new JButton("Search");
 
 
     public FriendPanel(User user, MainFrame frame) {
@@ -44,8 +42,6 @@ public class FriendPanel extends JPanel {
         // ActionListening
         close.addActionListener(action);
         back.addActionListener(action);
-        searchButton.addActionListener(action);
-        searchBar.addActionListener(action);
         createFriends();
         menu.add(close, BorderLayout.EAST);
         menu.add(back, BorderLayout.WEST);
@@ -54,8 +50,6 @@ public class FriendPanel extends JPanel {
 
         JPanel lowerPanel = new JPanel();
         lowerPanel.setLayout(new BoxLayout(lowerPanel, BoxLayout.X_AXIS));
-        lowerPanel.add(searchBar);
-        lowerPanel.add(searchButton);
         this.add(lowerPanel, BorderLayout.SOUTH);
     }
 
@@ -75,17 +69,10 @@ public class FriendPanel extends JPanel {
                 frame.exit();
             } else if (e.getSource().equals(back)) {
                 backHandler();
-            } else if (e.getSource().equals(searchButton)) {
-                searchHandler(searchBar.getText());
             }
             panel.revalidate();
         }
     };
-
-    private void searchHandler(String query) {
-        User user = frame.getClient().getUser();
-        new UserSearchFrame(frame.getClient(), frame.getClient().searchUser(query), user.getUsername(), user.getFriends(), true);
-    }
 
     private void handler() {
         this.friends = this.frame.getClient().getUser().getFriends();

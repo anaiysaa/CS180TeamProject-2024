@@ -87,7 +87,7 @@ public class User implements UserInterface {
         } else {
             imageOut = image;
         }
-        return String.format(s, username, password, imageOut, Arrays.toString(friends), Arrays.toString(blocked));
+        return String.format(s, username, password, imageOut, Arrays.toString(friends).replace(", ", Constant.ARRAY_SPLITTER), Arrays.toString(blocked).replace(", ", Constant.ARRAY_SPLITTER));
     }
 
     public String[] getBlocked() {
@@ -184,7 +184,8 @@ public class User implements UserInterface {
     }
 
     public void removeBlocked(String blockedName) {
-        removeFriend(blockedName.strip());
+//        removeFriend(blockedName.strip());
+//        blocked = blocked[0].split(Constant.ARRAY_SPLITTER);
         if (!Arrays.asList(blocked).contains(blockedName))
             return;
         String[] newBlocked = new String[this.blocked.length - 1];
