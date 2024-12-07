@@ -96,9 +96,6 @@ public class FriendPanel extends JPanel {
         }
     };
 
-    private void handler() {
-        this.friends = this.frame.getClient().getUser().getFriends();
-    }
 
     private void backHandler() {
         frame.switchMenus(Menu.PROFILE, this, null);

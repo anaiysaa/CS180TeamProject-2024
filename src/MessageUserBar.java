@@ -98,9 +98,9 @@ public class MessageUserBar extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource().equals(userButton)) {
-            panel.switchMenu(Menu.MESSAGE, user.getUsername());
+            panel.switchMenu(Menu.VIEWPROFILE, user.getUsername());
         } else if (e.getSource().equals(messageButton)) {
-            // Add some functionality for this
+            panel.switchMenu(Menu.MESSAGE, user.getUsername());
         } else if (e.getSource().equals(addFriendButton)) {
             addFriendHandler();
         } else if (e.getSource().equals(removeFriendButton)) {
@@ -110,6 +110,8 @@ public class MessageUserBar extends JPanel implements ActionListener {
         }
         this.revalidate();
         this.repaint();
+        panel.revalidate();
+        panel.repaint();
     }
 
     private void blockHandler() {

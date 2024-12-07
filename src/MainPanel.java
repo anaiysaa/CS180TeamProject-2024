@@ -208,6 +208,8 @@ public class MainPanel extends JPanel implements ActionListener {
         this.bars.remove(bar);
         this.repaint();
         this.revalidate();
+        mainContent.revalidate();
+        mainContent.repaint();
     }
 
     public void switchMenu(Menu newMenu, String userToMessage) {
