@@ -12,13 +12,16 @@ import static java.lang.Thread.sleep;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Client tests to ensure that Client.java works and includes login, register and sending messages
- * <p>
+ * ClientTests
+ * Tests server connection and all client/server
+ * methods to send data across. Ensures that data is being written
+ * to the proper files
+ *
  * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 17 2024
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
  */
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

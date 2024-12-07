@@ -5,12 +5,16 @@ import java.util.Base64;
 import java.util.Scanner;
 
 /**
- * An interface for our Message class
+ * Client
+ * Sets up client connection to server and creates
+ * methods to send and get information from server based on
+ * client input. Used by GUI to connect to server and display info.
+ *
  * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 17 2024
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
  */
 
 public class Client implements ClientInterface {
@@ -255,21 +259,25 @@ public class Client implements ClientInterface {
 
 
     public String[] toStringArray(String data) {
-        return data.replace("[", "").replace("]", "").split(",");
+        String cleanedData = data.replace("[", "").replace("]", "").trim();
+        if (cleanedData.isEmpty()) {
+            return new String[0]; // return empty array if no data
+        }
+        return cleanedData.split(Constant.ARRAY_SPLITTER);
     }
 
     private ArrayList<Message> convertMessages(String data) {
         data = data.replace("[", "").replace("]", "");
         String[] splitData = data.split("~~~");
         ArrayList<Message> messages = new ArrayList<>();
-
         for (String m : splitData) {
             if (m.isEmpty()) continue;
-            int id = Integer.parseInt(m.split(Constant.SPLITTER)[0]);
-            String sender = m.split(Constant.SPLITTER)[1];
-            String receiver = m.split(Constant.SPLITTER)[2];
-            String content = m.split(Constant.SPLITTER)[3];
-            String photo = m.split(Constant.SPLITTER)[4];
+            String[] moreSplitData = m.split(";");
+            int id = Integer.parseInt(moreSplitData[0]);
+            String sender = moreSplitData[1];
+            String receiver = moreSplitData[2];
+            String content = moreSplitData[3];
+            String photo = moreSplitData[4];
             messages.add(new Message(id, sender, receiver, content, photo));
         }
         return messages;

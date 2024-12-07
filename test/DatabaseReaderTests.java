@@ -9,12 +9,16 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Database reader test cases
+ * DatabaseReaderTests
+ * Tests all database storage and reading methods. Makes sure user and message
+ * data is being written to and stored in files properly. Also ensures photo encoding
+ * and decoding methods don't lose data.
+ *
  * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 17 2024
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
  */
 
 public class DatabaseReaderTests {
@@ -86,7 +90,7 @@ public class DatabaseReaderTests {
             byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg"));
             String testProfilePic = dbReader.encodeData(testPhotoBytes);
             assertEquals("JSmith123␞123456␞" + testProfilePic +
-                            "␞[AliceJ,CWhite99,DGreen456]␞[BBrown321,FBlack22]", line,
+                            "␞[AliceJ~CWhite99~DGreen456]␞[BBrown321~FBlack22]", line,
                     "Written user data should match the expected format");
 
             line = reader.readLine();
@@ -142,7 +146,7 @@ public class DatabaseReaderTests {
             byte[] testPhotoBytes = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg"));
             String testProfilePic = dbReader.encodeData(testPhotoBytes);
             assertEquals("JSmith123␞123456␞" + testProfilePic +
-                            "␞[AliceJ,CWhite99,DGreen456]␞[BBrown321,FBlack22]", line,
+                            "␞[AliceJ~CWhite99~DGreen456]␞[BBrown321~FBlack22]", line,
                     "Written user data should match the expected format");
             line = reader.readLine();
             assertEquals("JDoe456␞password␞None␞[]␞[]", line,
@@ -154,7 +158,7 @@ public class DatabaseReaderTests {
             assertEquals("Christina␞randomPassword␞None␞[]␞[]", line,
                     "Written user data should match the expected format");
             line = reader.readLine();
-            assertEquals("Gojo␞1800Test␞None␞[Christina,AnaJones]␞[Geto]", line,
+            assertEquals("Gojo␞1800Test␞None␞[Christina~AnaJones]␞[Geto]", line,
                     "Written user data should match the expected format");
 
         }
