@@ -17,6 +17,7 @@ public class AuthPanel extends JPanel {
     private final Client client;
     private final MainFrame mainFrame;
     private final JLabel titleLabel = new JLabel("BoilerChat");
+    private final JButton xButton = new JButton("X");
     private final JLabel usernameLabel = new JLabel("Username: ");
     private final JLabel passwordLabel = new JLabel("Password: ");
     private final JTextField usernameField = new JTextField("");
@@ -75,6 +76,12 @@ public class AuthPanel extends JPanel {
         }
     };
 
+    ActionListener xButtonListener = new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+            mainFrame.exit();
+        }
+    };
+
     public AuthPanel(MainFrame frame, Client client) {
         this.client = client;
         mainFrame = frame;
@@ -83,12 +90,22 @@ public class AuthPanel extends JPanel {
         this.setBackground(new Color(0xFAF2DF));
 
         JPanel titlePanel = new JPanel();
-        titlePanel.setLayout(new FlowLayout());
+        titlePanel.setLayout(new BorderLayout());
         titlePanel.setBackground(new Color(0x040F1B));
         titleLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        xButton.setFont(new Font("Arial", Font.BOLD, 20));
+        xButton.setMargin(new Insets(0, 0, 0, 20));
+        xButton.setBorder(BorderFactory.createEmptyBorder());
         titleLabel.setForeground(Color.WHITE);
-        titlePanel.add(titleLabel);
-
+        xButton.setForeground(Color.WHITE);
+        xButton.setOpaque(false);
+        JPanel p = new JPanel();
+        p.add(titleLabel, BorderLayout.CENTER);
+        p.setBackground(Color.BLACK);
+        titlePanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 10));
+        titlePanel.add(p, BorderLayout.CENTER);
+        titlePanel.add(xButton, BorderLayout.EAST);
+        titlePanel.add(new JLabel("A"), BorderLayout.WEST); // Dummy
         JPanel panel = new JPanel();
         panel.setLayout(null);
 
@@ -112,6 +129,8 @@ public class AuthPanel extends JPanel {
         registerButton.addActionListener(registerButtonListener);
         registerButton.setBackground(new Color(0xF5BDC6));
         registerButton.setFont(new Font("Arial", Font.BOLD, 15));
+
+        xButton.addActionListener(xButtonListener);
 
         loginButton.setOpaque(true);
         loginButton.setBorderPainted(false);
