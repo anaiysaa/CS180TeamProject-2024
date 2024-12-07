@@ -140,5 +140,8 @@ public class MessageUserBar extends JPanel implements ActionListener{
         friendBlockMenu.remove(removeFriendButton);
         friendBlockMenu.add(addFriendButton, 0);
         addFriendButton.addActionListener(this);
+        if (addFriendButton.getActionListeners().length == 0) {
+            addFriendButton.addActionListener(this);
+        }
     }
 }
