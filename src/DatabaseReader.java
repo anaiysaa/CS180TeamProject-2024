@@ -75,7 +75,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
                 String friends = Arrays.toString(myUser.getFriends()).replace(", ", Constant.ARRAY_SPLITTER);
                 if (friends.charAt(0) == ',')
                     friends = friends.substring(1);
-                String blocked = Arrays.toString(myUser.getBlocked()).replace(", ", ",");
+                String blocked = Arrays.toString(myUser.getBlocked()).replace(", ", Constant.ARRAY_SPLITTER);
                 String userString = myUser.getUsername() + Constant.SPLITTER + myUser.getPassword() + Constant.SPLITTER + myUser.getImage() +
                         Constant.SPLITTER + friends + Constant.SPLITTER + blocked;
                 pw.println(userString);

@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 public class Constant {
     public static final String SPLITTER = "␞";
-    public static final String ARRAY_SPLITTER = "␞";
+    public static final String ARRAY_SPLITTER = "~";
     public static final String USER_DB_FILEPATH = "Files/users.txt";
     public static final String MESSAGE_DB_FILEPATH = "Files/messages.txt";
 
