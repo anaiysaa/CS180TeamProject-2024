@@ -1,12 +1,14 @@
 import java.util.ArrayList;
 
 /**
- * An interface for our Database that contains reader and write methods
+ * DatabaseReaderInterface
+ * Sets up interface for database reader.
+ *
  * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Dewswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 17 2024
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
  */
 public interface DatabaseReaderInterface {
     ArrayList<User> readUsers();
@@ -43,5 +45,5 @@ public interface DatabaseReaderInterface {
 
     String encodeData(byte[] photoBytes);
 
-    public byte[] decodePhoto(String photo);
+    byte[] decodePhoto(String photo);
 }

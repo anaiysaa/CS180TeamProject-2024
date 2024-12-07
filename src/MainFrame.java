@@ -3,6 +3,19 @@ import java.awt.*;
 import java.util.ArrayList;
 
 import static java.lang.Thread.sleep;
+
+/**
+ * MainFrame
+ * Main frame that starts the GUI, handles panel
+ * switching, and creates client that connects to server
+ *
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
+ */
+
 enum Menu {
     AUTH,
     MAIN,

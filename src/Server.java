@@ -7,19 +7,21 @@ import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 
 /**
- * Client object handles any new connections to server after Main.java establishes socket. It
- * contains edge cases in case a problem arises.
- * <p>
+ * Server
+ * Sets up and runs the server by creating a database reader
+ * and setting up file connections for information storage and reading.
+ * Creates methods to send information to client based on inputs received
+ *
  * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 17 2024
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
  */
 public class Server implements Runnable {
     private static String USERS_DATABASE_PATH;
     private static String MESSAGES_DATABASE_PATH;
-    private static DatabaseReader DB_READER;
+    private static DatabaseReader DB_READER = new DatabaseReader(Constant.USER_DB_FILEPATH, Constant.MESSAGE_DB_FILEPATH);
     private DataInputStream dis;
     private DataOutputStream dos;
     private User user;
@@ -81,7 +83,8 @@ public class Server implements Runnable {
                         DB_READER.writeUsers();
                         DB_READER.writeMessages();
                         System.out.println("Disconnecting Client");
-                        running = false;}
+                        running = false;
+                    }
                     case "login" -> {
                         String username = dis.readUTF();
                         String password = dis.readUTF();
@@ -89,8 +92,8 @@ public class Server implements Runnable {
 
                         User unconfirmedUser = new User(username, password);
 
-                       DB_READER.readUsers();
-                       ArrayList<User> users = DB_READER.getUsers();
+                        DB_READER.readUsers();
+                        ArrayList<User> users = DB_READER.getUsers();
 
                         valid = users.contains(unconfirmedUser);
 
@@ -175,7 +178,7 @@ public class Server implements Runnable {
                         String messageText = dataSplit[2];
                         boolean messageAdded;
                         int length = dis.readInt();
-                        if (length == -1){
+                        if (length == -1) {
                             messageAdded = DB_READER.addMessage(sender, receiver, messageText);
                         } else {
                             byte[] image = new byte[length];
@@ -198,9 +201,11 @@ public class Server implements Runnable {
                         ArrayList<User> users = DB_READER.readUsers();
                         ArrayList<User> matches = new ArrayList<>();
                         String finalString = "[";
+
+                        //changes query and username to lowercase to display all matching letters regardless of lower/uppercase
                         for (User user : users) {
-                            if (user.getUsername().contains(query)) {
-                                finalString += (user.toString() + "~~~");
+                            if (user.getUsername().toLowerCase().contains(query.toLowerCase())) {
+                                finalString += (user + "~~~");
                                 matches.add(user);
                             }
                         }

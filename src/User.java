@@ -2,13 +2,16 @@ import java.util.Arrays;
 import java.util.Base64;
 
 /**
- * This is our user class this makes our User object contain the necessary data that can be derived from data files
- * Getter and setter methods have also been implemented.
+ * User
+ * Class that stores and can edit user information including profile pictures,
+ * username, password, and lists of friends/blocked. Formats user toString according
+ * to database reader standards.
+ *
  * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 17 2024
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
  */
 public class User implements UserInterface {
     private String image;
@@ -146,10 +149,8 @@ public class User implements UserInterface {
         int n = this.getBlocked().length + 1;
         String[] newBlocked = new String[n];
         String[] blocked = getBlocked();
-        for (int i = 0; i < blocked.length; i++) {
-            newBlocked[i] = blocked[i];
-        }
-        newBlocked[n - 1] =  newUsername;
+        System.arraycopy(blocked, 0, newBlocked, 0, blocked.length);
+        newBlocked[n - 1] = newUsername;
         this.blocked = newBlocked;
     }
 
@@ -161,9 +162,7 @@ public class User implements UserInterface {
             return;
         }
         String[] newFriends = new String[this.friends.length + 1];
-        for (int i = 0; i < this.friends.length; i++) {
-            newFriends[i] = this.friends[i];
-        }
+        System.arraycopy(this.friends, 0, newFriends, 0, this.friends.length);
         newFriends[this.friends.length] = friendName;
         this.friends = newFriends;
     }
@@ -208,10 +207,9 @@ public class User implements UserInterface {
 
 
     public boolean equals(Object o) {
-        if (!(o instanceof User)) {
+        if (!(o instanceof User user)) {
             return false;
         }
-        User user = (User) o;
 
         return user.getUsername().equals(this.getUsername()) && user.getPassword().equals(this.getPassword());
     }

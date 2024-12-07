@@ -3,6 +3,16 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+/**
+ * AuthPanel
+ * Has user either login or register
+ *
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
+ */
 public class AuthPanel extends JPanel {
     private final Client client;
     private final MainFrame mainFrame;
@@ -33,7 +43,7 @@ public class AuthPanel extends JPanel {
                 }
                 if (!loggedIn) {
                     JOptionPane.showMessageDialog(AuthPanel.this,
-                            "Invalid username or password", "Error", JOptionPane.ERROR_MESSAGE);
+                            "Invalid username or password - please try again \n      Don't have an account? Register! ", "Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
         }
@@ -112,7 +122,7 @@ public class AuthPanel extends JPanel {
         buttonPanel.add(loginButton);
         buttonPanel.add(registerButton);
 
-        buttonPanel.setBackground(new Color(0xFAF2DF));;
+        buttonPanel.setBackground(new Color(0xFAF2DF));
 
         this.add(titlePanel, BorderLayout.NORTH);
         this.add(panel, BorderLayout.CENTER);

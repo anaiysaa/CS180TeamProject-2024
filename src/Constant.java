@@ -3,11 +3,24 @@ import java.io.FileReader;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 
+/**
+ * Constant
+ * stores constants and changed ; and , use
+ * to better handle all message cases
+ *
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
+ */
+
 public class Constant {
     public static final String SPLITTER = "␞";
     public static final String ARRAY_SPLITTER = "~";
     public static final String USER_DB_FILEPATH = "Files/users.txt";
     public static final String MESSAGE_DB_FILEPATH = "Files/messages.txt";
+    public static final String EMPTY_MESSAGE = "No Message History";
 
     // To replace delimiter in DB
     public static void replaceUserCharacter(String path, char oldCharacter, char newCharacter) {
@@ -33,7 +46,7 @@ public class Constant {
     }
 
     public static void main(String[] args) {
-//        Constant.replaceUserCharacter(USER_DB_FILEPATH, '~', '␞');
-//        Constant.replaceUserCharacter(MESSAGE_DB_FILEPATH, '~', '␞');
+        Constant.replaceUserCharacter(USER_DB_FILEPATH, ',', '~');
+        Constant.replaceUserCharacter(MESSAGE_DB_FILEPATH, ';', '␞');
     }
 }

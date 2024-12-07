@@ -1,212 +1,363 @@
 1␞JSmith123␞JDoe456␞Not yet, almost done. Need help?␞None
-2␞JDoe456␞JSmith123␞No, just checking in. Let me know if you need anything.␞None
-3␞JSmith123␞JDoe456␞Thanks, I will!␞None
-4␞LWilson234␞NGarcia789␞Are we still on for the meeting tomorrow?␞None
-5␞NGarcia789␞LWilson234␞Yes, 10 AM as planned.␞None
-6␞LWilson234␞NGarcia789␞Perfect. See you then.␞None
-7␞MTaylor456␞KMartinez321␞Did you review the new project plan?␞None
-8␞KMartinez321␞MTaylor456␞Not yet, I’ll look at it tonight.␞None
-9␞MTaylor456␞KMartinez321␞Great, let me know your thoughts.␞None
-10␞RHernandez567␞DFlores890␞Can you send me the updated file?␞None
-11␞DFlores890␞RHernandez567␞I just emailed it to you.␞None
-12␞RHernandez567␞DFlores890␞Got it. Thanks!␞None
-13␞AGomez234␞JJackson567␞Did you get the presentation slides?␞None
-14␞JJackson567␞AGomez234␞Yes, they look good. Thanks!␞None
-15␞AGomez234␞JJackson567␞Glad to hear. Let me know if you need changes.␞None
-16␞BHarris123␞MWalker890␞Is the server maintenance done?␞None
-17␞MWalker890␞BHarris123␞Yes, it’s all set now.␞None
-18␞BHarris123␞MWalker890␞Awesome. Thanks for the update!␞None
-19␞MWalker890␞BHarris123␞No problem!␞None
-20␞JDoe456␞JSmith123␞What time is the team meeting?␞None
-21␞JSmith123␞JDoe456␞3 PM today. Don’t forget!␞None
-22␞JDoe456␞JSmith123␞Got it. Thanks for the reminder.␞None
-23␞LWilson234␞MTaylor456␞Have you talked to the client yet?␞None
-24␞MTaylor456␞LWilson234␞Not yet, planning to call this afternoon.␞None
-25␞LWilson234␞MTaylor456␞Okay, let me know how it goes.␞None
-26␞NGarcia789␞RHernandez567␞Are the reports finalized?␞None
-27␞RHernandez567␞NGarcia789␞Almost, I’m wrapping up the last section.␞None
-28␞NGarcia789␞RHernandez567␞Let me know when you’re done.␞None
-29␞DFlores890␞AGomez234␞Is the network issue fixed?␞None
-30␞AGomez234␞DFlores890␞Yes, it’s resolved now.␞None
-31␞DFlores890␞AGomez234␞Great, thanks for the update!␞None
-32␞JJackson567␞BHarris123␞Can you review my code changes?␞None
-33␞BHarris123␞JJackson567␞Sure, send them over.␞None
-34␞JJackson567␞BHarris123␞Just emailed it to you.␞None
-35␞MWalker890␞JDoe456␞Did you finish the documentation?␞None
-36␞JDoe456␞MWalker890␞Yes, sent it this morning.␞None
-37␞MWalker890␞JDoe456␞Thanks!␞None
-38␞KMartinez321␞LWilson234␞How’s the new hire settling in?␞None
-39␞LWilson234␞KMartinez321␞They’re doing well so far.␞None
-40␞KMartinez321␞LWilson234␞Good to hear!␞None
-41␞RHernandez567␞JJackson567␞Are you free to help with testing?␞None
-42␞JJackson567␞RHernandez567␞Yes, let’s start at 2 PM.␞None
-43␞RHernandez567␞JJackson567␞Sounds good, see you then.␞None
-44␞AGomez234␞MWalker890␞Did the shipment arrive?␞None
-45␞MWalker890␞AGomez234␞Not yet, still waiting.␞None
-46␞AGomez234␞MWalker890␞Okay, let me know when it does.␞None
-47␞BHarris123␞NGarcia789␞Have you updated the database?␞None
-48␞NGarcia789␞BHarris123␞I’m working on it now.␞None
-49␞BHarris123␞NGarcia789␞Let me know when you’re done.␞None
-50␞DFlores890␞JDoe456␞Any updates on the project timeline?␞None
-51␞JDoe456␞DFlores890␞We’re still on track.␞None
-52␞DFlores890␞JDoe456␞Good to know!␞None
-53␞JSmith123␞MTaylor456␞Are you attending the webinar today?␞None
-54␞MTaylor456␞JSmith123␞Yes, I’ll be there.␞None
-55␞JSmith123␞MTaylor456␞Great, see you then.␞None
-56␞LWilson234␞RHernandez567␞Did you get approval for the budget?␞None
-57␞RHernandez567␞LWilson234␞Yes, it’s approved.␞None
-58␞LWilson234␞RHernandez567␞Perfect, thanks!␞None
-59␞AGomez234␞KMartinez321␞Can you share the report link?␞None
-60␞KMartinez321␞AGomez234␞Just sent it to you.␞None
-61␞AGomez234␞KMartinez321␞Thanks!␞None
-62␞BHarris123␞DFlores890␞Are you joining the call?␞None
-63␞DFlores890␞BHarris123␞Yes, I’ll be on in 5 minutes.␞None
-64␞BHarris123␞DFlores890␞Okay, see you there.␞None
-65␞NGarcia789␞MWalker890␞Do we need more supplies?␞None
-66␞MWalker890␞NGarcia789␞Yes, I’ll order them today.␞None
-67␞NGarcia789␞MWalker890␞Thanks!␞None
-68␞JDoe456␞LWilson234␞Is the server update complete?␞None
-69␞LWilson234␞JDoe456␞Yes, everything’s back online.␞None
-70␞JDoe456␞LWilson234␞Great work, thanks!␞None
-71␞JJackson567␞NGarcia789␞Are you working on the new feature?␞None
-72␞NGarcia789␞JJackson567␞Yes, I’ll finish by tomorrow.␞None
-73␞JJackson567␞NGarcia789␞Awesome, let me know when it’s ready.␞None
-74␞MTaylor456␞DFlores890␞Did you check the logs?␞None
-75␞DFlores890␞MTaylor456␞Yes, no issues found.␞None
-76␞MTaylor456␞DFlores890␞Good to hear!␞None
-77␞RHernandez567␞AGomez234␞Can we reschedule our meeting?␞None
-78␞AGomez234␞RHernandez567␞Sure, what time works for you?␞None
-79␞RHernandez567␞AGomez234␞Tomorrow at 2 PM?␞None
-80␞AGomez234␞RHernandez567␞That works.␞None
-81␞KMartinez321␞BHarris123␞Did you test the new module?␞None
-82␞BHarris123␞KMartinez321␞Yes, it’s working fine.␞None
-83␞KMartinez321␞BHarris123␞Great!␞None
-84␞JDoe456␞MWalker890␞How’s the new software performing?␞None
-85␞MWalker890␞JDoe456␞No issues so far.␞None
-86␞JDoe456␞MWalker890␞Good to know, thanks!␞None
-87␞JSmith123␞AGomez234␞Are you joining the team lunch?␞None
-88␞AGomez234␞JSmith123␞Yes, looking forward to it!␞None
-89␞JSmith123␞AGomez234␞See you there.␞None
-90␞DFlores890␞JJackson567␞Is the document finalized?␞None
-91␞JJackson567␞DFlores890␞Almost done.␞None
-92␞DFlores890␞JJackson567␞Let me know when it’s ready.␞None
-93␞NGarcia789␞MTaylor456␞Did you send the email?␞None
-94␞MTaylor456␞NGarcia789␞Yes, just now.␞None
-95␞NGarcia789␞MTaylor456␞Thanks!␞None
-96␞BHarris123␞JDoe456␞Are the backups complete?␞None
-97␞JDoe456␞BHarris123␞Yes, all set.␞None
-98␞BHarris123␞JDoe456␞Good, thanks!␞None
-99␞MWalker890␞RHernandez567␞Is the team ready for the presentation?␞None
-100␞RHernandez567␞MWalker890␞Yes, we’ve prepared everything.␞None
-101␞JDoe456␞JSmith123␞Did you review the proposal?␞None
-102␞JSmith123␞JDoe456␞Yes, I sent my feedback.␞None
-103␞JDoe456␞JSmith123␞I’ll check it now.␞None
-104␞LWilson234␞NGarcia789␞Can you share the updated schedule?␞None
-105␞NGarcia789␞LWilson234␞Just emailed it to you.␞None
-106␞LWilson234␞NGarcia789␞Got it, thanks!␞None
-107␞DFlores890␞MTaylor456␞Is the training session tomorrow?␞None
-108␞MTaylor456␞DFlores890␞Yes, 10 AM sharp.␞None
-109␞DFlores890␞MTaylor456␞I’ll be there.␞None
-110␞AGomez234␞RHernandez567␞How’s the audit going?␞None
-111␞RHernandez567␞AGomez234␞Almost finished.␞None
-112␞AGomez234␞RHernandez567␞Let me know if you need help.␞None
-113␞JJackson567␞KMartinez321␞Can you resend the report?␞None
-114␞KMartinez321␞JJackson567␞Sure, sending it now.␞None
-115␞JJackson567␞KMartinez321␞Thanks!␞None
-116␞BHarris123␞LWilson234␞Do we have a meeting today?␞None
-117␞LWilson234␞BHarris123␞Yes, at 4 PM.␞None
-118␞BHarris123␞LWilson234␞Got it, see you then.␞None
-119␞MWalker890␞DFlores890␞Is the bug fix deployed?␞None
-120␞DFlores890␞MWalker890␞Yes, it’s live now.␞None
-121␞MWalker890␞DFlores890␞Great job!␞None
-122␞JSmith123␞RHernandez567␞Are the minutes ready?␞None
-123␞RHernandez567␞JSmith123␞Yes, I’ll share them shortly.␞None
-124␞JSmith123␞RHernandez567␞Thanks!␞None
-125␞NGarcia789␞JDoe456␞Did you see my email?␞None
-126␞JDoe456␞NGarcia789␞Just replied.␞None
-127␞NGarcia789␞JDoe456␞Perfect, thanks!␞None
-128␞MTaylor456␞BHarris123␞Do you need help with the presentation?␞None
-129␞BHarris123␞MTaylor456␞I think I’ve got it, but I’ll let you know.␞None
-130␞MTaylor456␞BHarris123␞Sounds good.␞None
-131␞AGomez234␞MWalker890␞Can we reschedule our call?␞None
-132␞MWalker890␞AGomez234␞Sure, what time?␞None
-133␞AGomez234␞MWalker890␞Tomorrow at 11 AM?␞None
-134␞MWalker890␞AGomez234␞Works for me.␞None
-135␞JDoe456␞DFlores890␞Is the report finished?␞None
-136␞DFlores890␞JDoe456␞Almost, I’ll send it soon.␞None
-137␞JDoe456␞DFlores890␞Okay, thanks.␞None
-138␞KMartinez321␞NGarcia789␞Do we have approval?␞None
-139␞NGarcia789␞KMartinez321␞Not yet, still waiting.␞None
-140␞KMartinez321␞NGarcia789␞Let me know when you hear back.␞None
-141␞RHernandez567␞JJackson567␞Are you ready for the demo?␞None
-142␞JJackson567␞RHernandez567␞Yes, all set.␞None
-143␞RHernandez567␞JJackson567␞Great!␞None
-144␞LWilson234␞AGomez234␞Do you need the files today?␞None
-145␞AGomez234␞LWilson234␞Yes, if possible.␞None
-146␞LWilson234␞AGomez234␞I’ll send them soon.␞None
-147␞BHarris123␞JDoe456␞Is the server backup running?␞None
-148␞JDoe456␞BHarris123␞Yes, it’s in progress.␞None
-149␞BHarris123␞JDoe456␞Good, thanks!␞None
-150␞MWalker890␞NGarcia789␞Can you check the logs?␞None
-151␞NGarcia789␞MWalker890␞On it.␞None
-152␞MWalker890␞NGarcia789␞Let me know what you find.␞None
-153␞JSmith123␞DFlores890␞Did you get my message?␞None
-154␞DFlores890␞JSmith123␞Yes, I’ll follow up today.␞None
-155␞JSmith123␞DFlores890␞Thanks!␞None
-156␞MTaylor456␞JDoe456␞Is the client meeting confirmed?␞None
-157␞JDoe456␞MTaylor456␞Yes, for tomorrow at 3 PM.␞None
-158␞MTaylor456␞JDoe456␞Got it.␞None
-159␞JJackson567␞AGomez234␞Did you review the document?␞None
-160␞AGomez234␞JJackson567␞Yes, looks good to me.␞None
-161␞JJackson567␞AGomez234␞Thanks for checking.␞None
-162␞KMartinez321␞MWalker890␞Can you help with testing?␞None
-163␞MWalker890␞KMartinez321␞Yes, I’ll start this afternoon.␞None
-164␞KMartinez321␞MWalker890␞Great, thanks!␞None
-165␞RHernandez567␞LWilson234␞Are the updates live?␞None
-166␞LWilson234␞RHernandez567␞Yes, deployed this morning.␞None
-167␞RHernandez567␞LWilson234␞Awesome!␞None
-168␞DFlores890␞BHarris123␞Is the database updated?␞None
-169␞BHarris123␞DFlores890␞Yes, all set.␞None
-170␞DFlores890␞BHarris123␞Thanks!␞None
-171␞NGarcia789␞RHernandez567␞Did you check the data?␞None
-172␞RHernandez567␞NGarcia789␞Yes, everything looks good.␞None
-173␞NGarcia789␞RHernandez567␞Perfect.␞None
-174␞JDoe456␞KMartinez321␞Can you join the meeting?␞None
-175␞KMartinez321␞JDoe456␞Yes, I’ll be there.␞None
-176␞JDoe456␞KMartinez321␞See you then.␞None
-177␞LWilson234␞MTaylor456␞Did you test the patch?␞None
-178␞MTaylor456␞LWilson234␞Yes, it’s working fine.␞None
-179␞LWilson234␞MTaylor456␞Great!␞None
-180␞AGomez234␞JJackson567␞Is the documentation complete?␞None
-181␞JJackson567␞AGomez234␞Almost, finishing it up.␞None
-182␞AGomez234␞JJackson567␞Let me know when it’s done.␞None
-183␞MWalker890␞BHarris123␞Are we ready for the launch?␞None
-184␞BHarris123␞MWalker890␞Yes, everything’s set.␞None
-185␞MWalker890␞BHarris123␞Exciting!␞None
-186␞JSmith123␞LWilson234␞Did you update the presentation?␞None
-187␞LWilson234␞JSmith123␞Yes, it’s ready.␞None
-188␞JSmith123␞LWilson234␞Thanks!␞None
-189␞NGarcia789␞DFlores890␞Can you confirm the schedule?␞None
-190␞DFlores890␞NGarcia789␞Just did, all good.␞None
-191␞NGarcia789␞DFlores890␞Thanks!␞None
-192␞KMartinez321␞RHernandez567␞Did you check the email?␞None
-193␞RHernandez567␞KMartinez321␞Yes, all good.␞None
-194␞KMartinez321␞RHernandez567␞Perfect.␞None
-195␞JDoe456␞NGarcia789␞Can we meet at 2 PM?␞None
-196␞NGarcia789␞JDoe456␞Sure, see you then.␞None
-197␞JDoe456␞NGarcia789␞Thanks!␞None
-198␞MTaylor456␞JSmith123␞Are the slides ready?␞None
-199␞JSmith123␞MTaylor456␞Yes, just sent them over.␞None
-200␞MTaylor456␞JSmith123␞Got it, thanks!␞None
-201␞JSmith123␞MTaylor456␞hi␞None
-202␞JSmith123␞MTaylor456␞hi!␞None
-203␞JohnDoe␞Jimmy␞Hey! How are you?␞None
-204␞JohnDoe␞Jimmy␞Hey! How are you?␞None
-205␞JohnDoe␞Jimmy␞Hey! How are you?␞None
-206␞JohnDoe␞Jimmy␞Hey! How are you?␞None
-207␞JSmith123␞JDoe456␞"test"test␞None
-208␞JSmith123␞JDoe456␞asdf,asdf␞None
-209␞JSmith123␞JDoe456␞test]abc[␞None
-210␞JSmith123␞JDoe456␞test[test]␞None
-211␞JSmith123␞JDoe456␞abc;cde␞None
-212␞JSmith123␞JDoe456␞abc,cd␞None
+2␞AJohnson456␞CWhite99␞I can give you a hand with that! What do you need?␞None
+3␞BLee789␞DWhite456␞Just finishing up the task, should be done in 10␞None
+4␞CBrown234␞EBlack321␞Got the report done, but I need your feedback!␞None
+5␞DGreen456␞FJohnson234␞Do you have a minute? I need your thoughts on this.␞None
+6␞EWhite567␞DGreen456␞Sure, send it over and I’ll take a look!␞None
+7␞FBlack22␞HJohnson890␞Can you send me the details on that project?␞None
+8␞GWhite789␞JBlack987␞Got the meeting notes, thanks!␞None
+9␞HBlack123␞MWhite456␞I need a hand with the design. Can you help?␞None
+10␞IGreen321␞JSmith123␞I finished the draft. Want to take a look?␞None
+11␞JBlack987␞CWhite99␞Sure, I’ll check it out in a bit!␞None
+12␞KWhite234␞BLee789␞How’s the project going? Need anything from me?␞None
+13␞LBlack123␞DGreen456␞Almost done! Just need to fix a couple of bugs.␞None
+14␞MWhite456␞FBlack22␞I’ll send you the updated file shortly␞None
+15␞NGreen654␞HBlack123␞Let me know when you’re ready to meet.␞None
+16␞OBlack234␞GWhite789␞Got everything for the presentation. Should we go over it?␞None
+17␞PSmith234␞IGreen321␞Thanks for helping me out with that issue earlier!␞None
+18␞QGreen789␞KWhite234␞Sure! I’ll send the updated document now.␞None
+19␞RBlack321␞LBrown567␞I’m done with my part, are you ready to submit?␞None
+20␞SWhite654␞MLee890␞Can you send me that report again? I lost it.␞None
+21␞TBlack432␞SWhite654␞I’m on it, I’ll get that report to you in a minute.␞None
+22␞UWhite987␞RBlack321␞Finished the design changes. What do you think?␞None
+23␞VLee123␞TBlack432␞I’m almost done, just finishing the final touches!␞None
+24␞WGreen987␞SWhite654␞Let me know if you need any adjustments made.␞None
+25␞XBlack234␞UJohnson890␞Do you have the budget file for next month?␞None
+26␞YWhite234␞VLee123␞Can you check the draft I sent you?␞None
+27␞ZGreen321␞RBlack321␞I’ve completed the task. Would you like to review it?␞None
+28␞AAJohnson234␞MWhite456␞I’ll need help with the next section. Can you assist?␞None
+29␞BBrown567␞LGreen987␞I’ve sent the update. Let me know if there’s anything else.␞None
+30␞CCBlack987␞RBlack321␞I think we're ready to wrap this up. You good?␞None
+31␞DDoe234␞PSmith234␞I’m starting the next phase. I’ll keep you updated.␞None
+32␞EEblack321␞MLee890␞Can you check if everything’s good to go on your end?␞None
+33␞FFBlack22␞IGreen321␞I’ll send you the latest updates shortly.␞None
+34␞GGreen543␞SWhite654␞I just sent the revised document. Please review it.␞None
+35␞HHJohnson890␞TBlack432␞I need your opinion on the layout. What do you think?␞None
+36␞IIWhite890␞MWhite456␞I’m making some tweaks. I’ll send it soon.␞None
+37␞JJBlack234␞LBlack123␞Just finished the draft, sending it now!␞None
+38␞KKGreen987␞WGreen987␞I’ve made some changes to the design. Check them out.␞None
+39␞LLJohnson234␞QGreen789␞Can you finalize the report? I’m almost done with the edits.␞None
+40␞MMBlack321␞BBrown567␞I need feedback on the next steps. Let me know!␞None
+41␞NNGreen654␞UJohnson890␞Ready to start? Let’s go over the plan again.␞None
+42␞OJohnson890␞FFBlack22␞I’ll send you the file in a few minutes.␞None
+43␞PPink321␞AAJohnson456␞Thanks for the help earlier, much appreciated!␞None
+44␞QQGreen543␞DBlack234␞I’ve updated the document. Take a look when you get a chance.␞None
+45␞RRWhite234␞MWhite456␞Everything looks good on my end. Let’s move forward!␞None
+46␞SSmith321␞ZZBlack234␞Can you check the grammar in this section?␞None
+47␞TBlack432␞IWhite890␞I’ll be done soon, just need a few more tweaks.␞None
+48␞UWhite987␞JBlack987␞I’m about to finish the project. Let me know if you need anything.␞None
+49␞VLee890␞RBlack321␞Got the updates. You ready to go?␞None
+50␞WWhite654␞NGreen654␞I’ll send you the final version once I’m done.␞None
+51␞XXGreen321␞BBrown567␞Can you give me a quick review of this draft?␞None
+52␞YYLee123␞WGreen987␞We’re almost done, just need your final approval!␞None
+53␞ZZGreen654␞KKWhite234␞Can you help with formatting the last section?␞None
+54␞AAAJohnson234␞WGreen987␞Sure! I’ll go over the design now.␞None
+55␞BBWhite123␞WGreen987␞Got it. I'll send you my feedback soon.␞None
+56␞CCGreen987␞XBlack234␞Done! I’ll send the latest version over shortly.␞None
+57␞DDBlack123␞IWhite890␞Almost finished, just adding the final details.␞None
+58␞EEJohnson456␞YLee890␞I’ve sent the new version. Take a look when you can!␞None
+59␞FFBlack22␞QGreen789␞I’ll finish the final check now.␞None
+60␞GGWhite234␞ZZGreen321␞Can you send the updated report again?␞None
+61␞HHBlack456␞TBlack432␞I’m done. Let’s go over the final steps now.␞None
+62␞IIWhite321␞KGreen654␞Sure! I’ll send it right over.␞None
+63␞JJBlack234␞HBlack123␞Thanks! I’ll review it as soon as I can.␞None
+64␞KKGreen321␞LWhite987␞Let me know if you need anything else. I’m here!␞None
+65␞LLBlack234␞MMWhite890␞I’ll help with that! Just give me a minute.␞None
+66␞MMBlack321␞CCBrown234␞I’m almost finished. Want to review what I’ve done?␞None
+67␞NNGreen654␞JSmith123␞I’ll get back to you once I’m done.␞None
+68␞OBlack234␞HWhite234␞All done! Just need to finish up a few things.␞None
+69␞PPink321␞RBlack321␞Let me know if you need help with the final part.␞None
+70␞QQGreen987␞DJohnson234␞Sending the final version soon!␞None
+71␞RRBlack234␞FGreen987␞I’m sending the final report now!␞None
+72␞SSmith321␞WBlack654␞Let’s wrap this up. Are you ready?␞None
+73␞TBlack432␞MGreen321␞I’ll finalize it now.␞None
+74␞UWhite987␞HBlack123␞Finished the changes, I’ll send it over now!␞None
+75␞VLee123␞FBlack22␞I’ve just sent the updated document. Let me know if there are any more changes.␞None
+76␞WGreen987␞JJBlack234␞Thanks! I’ll look over it.␞None
+77␞XBlack234␞NNGreen654␞Got the updates, I’ll check it shortly.␞None
+78␞YWhite234␞FFBlack22␞Everything looks good now, ready for the next task?␞None
+79␞ZBlack234␞PBlack321␞Almost done with the final touches. I’ll send it in a bit.␞None
+80␞AWhite890␞LLBrown567␞Just sent the revised report. Please review it when you can.␞None
+81␞BGreen543␞JBlack987␞I’m starting on the new project now. Anything you need from me?␞None
+82␞CWhite567␞RBlack321␞I’m wrapping up my part now. Are you ready to merge?␞None
+83␞DGreen456␞SWhite654␞I’ve made the adjustments. Check it out.␞None
+84␞EWhite567␞BBrown567␞Let me know if the changes look good to you!␞None
+85␞FBlack22␞JGreen543␞I’ve sent you the final draft. Let me know if it’s okay.␞None
+86␞GGreen987␞MMBlack321␞I’ll send the new version once I’m done.␞None
+87␞HBlack123␞AWhite890␞Finished everything. Ready to submit?␞None
+88␞IWhite890␞BBrown567␞Can you check this before I send it out?␞None
+89␞JBlack987␞LGreen987␞I’ve just completed the task. Please review it.␞None
+90␞KWhite234␞NGreen654␞Almost done, just need your feedback on one thing.␞None
+91␞LBlack123␞GGWhite789␞I’ll send over the document shortly.␞None
+92␞MGreen321␞HBlack123␞Thanks for your help. I’ll make the final adjustments.␞None
+93␞NWhite987␞YBlack234␞Let me know if there’s anything else you need.␞None
+94␞OBlack234␞ZGreen321␞Got the file, I’ll send my feedback soon.␞None
+95␞PBlack321␞BBrown567␞I’ll take a look at the document now.␞None
+96␞QGreen543␞VLee890␞I’ve sent the final version. Let me know your thoughts.␞None
+97␞RGreen654␞SWhite654␞Just finished updating. Are you ready to finalize?␞None
+98␞SBlack987␞JBlack234␞I’ll finish reviewing it now.␞None
+99␞TBlack432␞UWhite987␞Thanks! I’ll send the revised file soon.␞None
+100␞UWhite987␞SWhite654␞I’ve completed the updates. Want to go over them?␞None
+101␞VGreen543␞SBlack987␞All done, just need your confirmation!␞None
+102␞WBlack654␞IWhite890␞I’ll get back to you with my review soon.␞None
+103␞XBlack234␞DBlack234␞I’m ready for the final review.␞None
+104␞YWhite234␞KGreen654␞I’ve sent the updated file, please check it out.␞None
+105␞ZGreen321␞WGreen987␞Let me know once you've reviewed the document.␞None
+106␞AAJohnson234␞FFBlack22␞I’m about to finish, just checking a couple of things first.␞None
+107␞BBBrown567␞LBlack123␞I’ll look over the changes and send my feedback soon.␞None
+108␞CCBlack234␞OBlack234␞I’ll finalize it and send it to you in a bit.␞None
+109␞DDoe234␞SBlack987␞I’m reviewing the final details now.␞None
+110␞EEGreen987␞MWhite456␞Thanks for the update. I’ll send the feedback soon.␞None
+111␞FFBlack22␞JSmith123␞I’ve just sent over my thoughts. Let me know your thoughts.␞None
+112␞GGWhite789␞BBrown567␞I’m almost finished. Will send it over soon!␞None
+113␞HHBlack123␞KKGreen654␞Almost there! Just a couple of tweaks left.␞None
+114␞IIWhite890␞JGreen543␞I’ll send the final draft soon.␞None
+115␞JJBlack234␞ZGreen321␞Got the document, I’ll review it now.␞None
+116␞KKGreen987␞BBrown567␞Let me know once you’ve finished reviewing.␞None
+117␞LLJohnson234␞NGreen654␞Finished! Want me to go over it one last time?␞None
+118␞MMBlack321␞UWhite987␞I’ve made the final changes. Please confirm if all is good.␞None
+119␞NNGreen654␞GGWhite789␞Done! I’ll send it over now.␞None
+120␞OBlack234␞SBlack987␞Just sent you the latest version. Let me know your thoughts!␞None
+121␞PPink321␞DGreen456␞Thanks! I’ll go over the changes now.␞None
+122␞QQGreen543␞VLee890␞I’ve made the updates, and I’ll send the file soon!␞None
+123␞RRBlack234␞LBlack123␞I’m done! Ready for the next task.␞None
+124␞SSmith321␞UWhite987␞Just sent over my updates, take a look.␞None
+125␞TBlack432␞ZBlack234␞I’m starting the final review. I’ll send my feedback soon.␞None
+126␞UWhite987␞VLee890␞I’ve finished my part, let me know if you need anything.␞None
+127␞VGreen987␞MMBlack321␞Almost done! Just need to tweak the final details.␞None
+128␞WBlack654␞FBlack22␞I’ve just sent the updated document. Check it out!␞None
+129␞XBlack234␞TBlack432␞I’ll finalize it and send it in a bit.␞None
+130␞YWhite234␞FFBlack22␞Done! I’ll send over my review now.␞None
+131␞ZGreen321␞JBlack234␞I’ve just updated the draft. Please review.␞None
+132␞AAJohnson234␞BBrown567␞I’ve finished everything. Ready for submission?␞None
+133␞BBBrown567␞JBlack987␞I’ve made the final changes. Want to take a look?␞None
+134␞CCBlack234␞OBlack234␞I’ve finished reviewing the document. I’ll send it back soon.␞None
+135␞DDoe234␞UWhite987␞I’m wrapping up my part, just a few more details to go.␞None
+136␞EEGreen987␞KKGreen654␞I’ll send over my feedback shortly.␞None
+137␞FFBlack22␞ZZGreen321␞Got the file. I’ll review it now.␞None
+138␞GGWhite789␞SBlack987␞Done with my part! Let me know if you need anything.␞None
+139␞HHBlack123␞TBlack432␞I’ve just sent the final version. Review and confirm.␞None
+140␞IIWhite890␞UWhite987␞Thanks for your help! I’ve made all the changes.␞None
+141␞JJBlack234␞ZBlack234␞All set, I’ll send the file over now.␞None
+142␞KKGreen987␞FFBlack22␞I’ve completed everything. Review the final version.␞None
+143␞LLJohnson234␞MMBlack321␞I’ll send the revised document now. Let me know your thoughts.␞None
+144␞MMBlack321␞GGWhite789␞I’m almost done! I’ll send my changes in a bit.␞None
+145␞NNGreen654␞SBlack987␞Finished the final adjustments. I’ll send it over.␞None
+146␞OBlack234␞WGreen987␞Ready to send!␞None
+147␞PPink321␞RBlack321␞Final updates done, ready for review!␞None
+148␞QQGreen987␞FBlack22␞I’ll send the final version shortly.␞None
+149␞RRBlack234␞JBlack234␞All done! I’ll send the final draft.␞None
+150␞SSmith321␞GGWhite789␞I’ve completed everything. Just give me your feedback.␞None
+151␞TBlack432␞UWhite987␞Ready for submission? I’m finishing up my part.␞None
+152␞UWhite987␞BBrown567␞I’ve sent the final draft. Let me know if you have any feedback.␞None
+153␞VGreen543␞ZZBlack234␞I’ll finalize everything now and send it soon.␞None
+154␞WBlack654␞FFBlack22␞Just a few tweaks left, I’ll send the final version soon.␞None
+155␞XBlack234␞NNGreen654␞I’ve almost completed the task. Just need your review.␞None
+156␞YWhite234␞GGWhite789␞I’m finishing up the document now.␞None
+157␞ZGreen321␞KKGreen654␞Thanks for the help! I’ll send the document shortly.␞None
+158␞AAJohnson234␞RBlack321␞Let me know if anything needs more adjustment.␞None
+159␞BBBrown567␞TBlack432␞I’m ready for the final submission. Check it out and let me know!␞None
+160␞CCBlack234␞BBrown567␞I’ll check it and send my feedback.␞None
+161␞DDoe234␞PPink321␞I’ve made all the changes, review the document now!␞None
+162␞EEGreen987␞KKGreen987␞I’ve finished my part. Ready for submission!␞None
+163␞FFBlack22␞MMBlack321␞I’ve updated everything, please review.␞None
+164␞GGWhite789␞ZZGreen321␞I’m reviewing now. Should be done shortly.␞None
+165␞HHBlack123␞RBlack321␞I’ve completed everything. Let me know if you need any further changes.␞None
+166␞IIWhite890␞GGWhite789␞Done with my part. Let me know when you’re ready to submit!␞None
+167␞JJBlack234␞BBrown567␞Final review done! All good to go.␞None
+168␞KKGreen987␞LLJohnson234␞I’ve sent over my changes. Please confirm if all is good.␞None
+169␞LLJohnson234␞VGreen543␞Thanks for your help! I’ll submit it soon.␞None
+170␞MMBlack321␞GGWhite789␞Just sent the final draft. Let me know your thoughts.␞None
+171␞NNGreen654␞RBlack321␞I’m about to finish up. I’ll send the final version soon.␞None
+172␞OBlack234␞KKGreen987␞I’ve made the final adjustments. Ready to submit?␞None
+173␞PPink321␞GGWhite789␞All done, check it out.␞None
+174␞QQGreen987␞TBlack432␞Just finished. I’ll send my final review soon.␞None
+175␞RRBlack234␞MMBlack321␞I’ve completed everything. Are you ready to send it?␞None
+176␞SSmith321␞UWhite987␞Just sent the file over. Let me know if it’s all good.␞None
+177␞TBlack432␞BBrown567␞I’ve reviewed everything. I’ll send the feedback shortly.␞None
+178␞UWhite987␞FFBlack22␞Ready to submit once you confirm the changes.␞None
+179␞VGreen987␞ZZBlack234␞Final version done! Let me know your thoughts.␞None
+180␞WBlack654␞NNGreen654␞All done! Just let me know when you’re ready.␞None
+181␞XBlack234␞ZZGreen321␞Thanks for the help! I’ll finalize it now.␞None
+182␞YWhite234␞BBrown567␞I’ve made the final tweaks. Ready to submit!␞None
+183␞ZGreen321␞GGWhite789␞Almost done, just reviewing the final draft.␞None
+184␞AAJohnson234␞RBlack321␞I’ve finished everything. Let me know if you need changes.␞None
+185␞BBBrown567␞LLBlack123␞I’ve completed my changes. I’ll send it soon.␞None
+186␞CCBlack234␞GGWhite789␞Final review done! Ready to go.␞None
+187␞DDoe234␞PPink321␞I’ll send over the final draft shortly.␞None
+188␞EEGreen987␞MMBlack321␞I’ve sent the updated file. Check it out!␞None
+189␞FFBlack22␞GGWhite789␞I’ve made all the final changes. Review now!␞None
+190␞GGWhite789␞TBlack432␞Thanks for the revisions! I’ll check it out now.␞None
+191␞HHBlack123␞BBrown567␞I’ve made the adjustments, review when you can.␞None
+192␞IIWhite890␞KKGreen654␞I’m wrapping it up now. Let me know if anything else is needed.␞None
+193␞JJBlack234␞NNGreen654␞I’ve reviewed everything. Let me know your feedback.␞None
+194␞KKGreen987␞RBlack321␞I’ll send the final draft now. Ready for submission?␞None
+195␞LLJohnson234␞FFBlack22␞Just finished. Let me know when you’re ready.␞None
+196␞MMBlack321␞TBlack432␞I’ve made the changes. Are you ready to submit it?␞None
+197␞NNGreen654␞UWhite987␞Let me know if anything needs further adjustments.␞None
+198␞OBlack234␞VGreen543␞I’m sending the final document now.␞None
+199␞PPink321␞BBrown567␞All done, I’ll send the final version shortly.␞None
+200␞QQGreen987␞LLBlack123␞I’ll finalize everything and send it soon.␞None
+201␞RRBlack234␞MMBlack321␞I’ve just sent the updated document. Check it out.␞None
+202␞SSmith321␞NNGreen654␞I’ll send the document once I’m done.␞None
+203␞TBlack432␞BBrown567␞Final checks complete. I’ll send the document over.␞None
+204␞UWhite987␞FFBlack22␞I’m just completing the final draft. Let me know if you have any thoughts.␞None
+205␞VGreen987␞GGWhite789␞I’m sending the final draft now.␞None
+206␞WBlack654␞GGWhite789␞Thanks for your help! I’ll send the final document soon.␞None
+207␞XBlack234␞NNGreen654␞All done, sending over the document soon.␞None
+208␞YWhite234␞BBrown567␞I’ll send the final version now. Let me know if everything looks good.␞None
+209␞ZGreen321␞RBlack321␞Let me know when you’ve reviewed the final version.␞None
+210␞AAJohnson234␞LLBlack123␞I’ve finished everything! Ready for submission.␞None
+211␞BBBrown567␞MMBlack321␞I’ll submit it now.␞None
+212␞CCBlack234␞TBlack432␞Let me know if you need any other changes.␞None
+213␞DDoe234␞BBrown567␞I’ve made the final adjustments. Ready to send.␞None
+214␞EEGreen987␞ZZGreen321␞Final touches done. Ready for submission.␞None
+215␞FFBlack22␞GGWhite789␞I’ll check it and send the feedback.␞None
+216␞GGWhite789␞LLBlack123␞Almost there! Let me know when you’re ready to submit.␞None
+217␞HHBlack123␞RBlack321␞I’ll finalize the document now. Let me know your thoughts.␞None
+218␞IIWhite890␞ZZBlack234␞Done with my part. Let me know when you’re ready to submit!␞None
+219␞JJBlack234␞GGWhite789␞I’ve reviewed everything. I’ll send it now.␞None
+220␞KKGreen987␞TBlack432␞Final review complete. Ready to submit.␞None
+221␞LLJohnson234␞PPink321␞I’ll send the final draft now. Let me know your feedback.␞None
+222␞MMBlack321␞GGWhite789␞Just made the final revisions. Please check.␞None
+223␞NNGreen654␞BBrown567␞Thanks for the help! All set on my end.␞None
+224␞OBlack234␞FFBlack22␞I’ve made the final adjustments. Ready for submission.␞None
+225␞PPink321␞KKGreen987␞I’ve just sent the updated document. Review when you can!␞None
+226␞QQGreen987␞RBlack321␞All done! Ready to submit.␞None
+227␞RRBlack234␞FFBlack22␞I’ll send it over now. Let me know if you need any more changes.␞None
+228␞SSmith321␞GGWhite789␞I’ve finished everything. Let me know when you’re ready.␞None
+229␞TBlack432␞NNGreen654␞I’ve made the final edits. Ready for submission.␞None
+230␞UWhite987␞BBrown567␞Final review done! I’ll send it shortly.␞None
+231␞VGreen987␞MMBlack321␞Thanks for the feedback! I’ll send the final version soon.␞None
+232␞WBlack654␞GGWhite789␞I’ll send the revised draft now. Check it out when you get a chance.␞None
+233␞XBlack234␞KKGreen654␞I’ve completed everything. I’ll send the final version now.␞None
+234␞YWhite234␞BBrown567␞I’m finalizing everything now. Let me know when you’re ready to submit.␞None
+235␞ZGreen321␞FFBlack22␞Almost done! Just reviewing the final document.␞None
+236␞AAJohnson234␞BBrown567␞I’ve reviewed everything. Sending it now.␞None
+237␞BBBrown567␞GGWhite789␞Final changes are done! Ready for submission.␞None
+238␞CCBlack234␞UWhite987␞Thanks for your help! I’ll finalize it now.␞None
+239␞DDoe234␞FFBlack22␞I’ve completed my edits. I’ll send it shortly.␞None
+240␞EEGreen987␞GGWhite789␞I’ve updated everything. Sending it over now.␞None
+241␞FFBlack22␞BBrown567␞Let me know if you need any more adjustments.␞None
+242␞GGWhite789␞TBlack432␞I’ve reviewed everything. Just need confirmation to submit.␞None
+243␞HHBlack123␞NNGreen654␞I’ve made the final edits. Ready to submit.␞None
+244␞IIWhite890␞GGWhite789␞I’ll finalize it now. Let me know if anything needs to be changed.␞None
+245␞JJBlack234␞ZZBlack234␞Almost done! Sending the final draft shortly.␞None
+246␞KKGreen987␞GGWhite789␞I’ve reviewed the final draft. Ready to submit now.␞None
+247␞LLJohnson234␞FFBlack22␞I’ve completed everything. Sending it over.␞None
+248␞MMBlack321␞GGWhite789␞I’ve sent the final document. Let me know your feedback.␞None
+249␞NNGreen654␞RBlack321␞I’ve made the changes you requested. Sending it now.␞None
+250␞OBlack234␞FFBlack22␞Final version is ready. I’ll send it shortly.␞None
+251␞PPink321␞BBrown567␞Thanks for your help! Everything is ready.␞None
+252␞QQGreen987␞TBlack432␞I’ve sent the final version. Let me know if you need anything else.␞None
+253␞RRBlack234␞NNGreen654␞Just made the final changes. I’ll send it over soon.␞None
+254␞SSmith321␞UWhite987␞Final draft done! I’ll send it now.␞None
+255␞TBlack432␞KKGreen987␞I’ve reviewed the document. Ready to submit.␞None
+256␞UWhite987␞ZZBlack234␞I’m reviewing the final draft now. Should be good to go.␞None
+257␞VGreen987␞FFBlack22␞I’ve sent over the final document. Review it when you can.␞None
+258␞WBlack654␞GGWhite789␞Thanks for your input! I’ll finalize everything now.␞None
+259␞XBlack234␞BBrown567␞All set on my end. Ready for submission.␞None
+260␞YWhite234␞FFBlack22␞I’ve reviewed everything. Let me know if you need anything else.␞None
+261␞ZGreen321␞GGWhite789␞Final version complete! Ready to submit.␞None
+262␞AAJohnson234␞UWhite987␞I’ll submit the document now. Thanks for your help!␞None
+263␞BBBrown567␞RBlack321␞Final revisions are complete. Ready to submit.␞None
+264␞CCBlack234␞GGWhite789␞Just finished the last check. I’ll send it shortly.␞None
+265␞DDoe234␞BBrown567␞Done with my part. Let me know when you’re ready to submit.␞None
+266␞EEGreen987␞ZZGreen321␞I’ve finished the final draft. Ready for submission.␞None
+267␞FFBlack22␞NNGreen654␞I’m about to finalize everything.␞None
+268␞GGWhite789␞BBrown567␞Final version done! Let me know if you need anything else.␞None
+269␞HHBlack123␞MMBlack321␞I’ve reviewed everything. Ready to send it.␞None
+270␞IIWhite890␞GGWhite789␞Thanks for reviewing! I’ll submit it now.␞None
+271␞JJBlack234␞FFBlack22␞I’ve completed everything. Ready to submit.␞None
+272␞KKGreen987␞NNGreen654␞All set, sending it over now.␞None
+273␞LLJohnson234␞TBlack432␞Just finished the final adjustments. Ready for review.␞None
+274␞MMBlack321␞BBrown567␞I’ve made the changes. Please review.␞None
+275␞NNGreen654␞FFBlack22␞Let me know if anything else is needed.␞None
+276␞OBlack234␞GGWhite789␞I’ve finalized the document. Sending it over now.␞None
+277␞PPink321␞ZZGreen321␞I’ll send the final document shortly.␞None
+278␞QQGreen987␞BBrown567␞Thanks for your help! I’ll finalize it now.␞None
+279␞RRBlack234␞FFBlack22␞Final edits made. I’m about to submit it.␞None
+280␞SSmith321␞RBlack321␞I’m submitting the document now. Let me know if anything’s wrong.␞None
+281␞TBlack432␞GGWhite789␞All done! Ready to submit.␞None
+282␞UWhite987␞BBrown567␞Just reviewing now. Should be good to go soon.␞None
+283␞VGreen987␞GGWhite789␞Final version is ready! Let me know when you’re ready to submit.␞None
+284␞WBlack654␞FFBlack22␞I’ll send the final draft now. Let me know your thoughts.␞None
+285␞XBlack234␞GGWhite789␞I’ve sent the updated document. Please review it.␞None
+286␞YWhite234␞KKGreen987␞Final draft is complete. I’m sending it now.␞None
+287␞ZGreen321␞FFBlack22␞Done! Ready to submit.␞None
+288␞AAJohnson234␞GGWhite789␞Final revisions are complete. Sending it now.␞None
+289␞BBBrown567␞NNGreen654␞Thanks for your help. I’ll finalize it now.␞None
+290␞CCBlack234␞TBlack432␞I’ve reviewed everything. Ready to submit.␞None
+291␞DDoe234␞MMBlack321␞I’ll send the document shortly.␞None
+292␞EEGreen987␞GGWhite789␞Final document sent. Let me know if anything else is needed.␞None
+293␞FFBlack22␞KKGreen987␞I’ve made the final changes. Sending it over now.␞None
+294␞GGWhite789␞BBrown567␞All changes complete. Ready for submission.␞None
+295␞HHBlack123␞FFBlack22␞Final adjustments made. Sending it shortly.␞None
+296␞IIWhite890␞NNGreen654␞I’ve finished my part. Sending it now.␞None
+297␞JJBlack234␞BBrown567␞Final document sent! Ready to submit.␞None
+298␞KKGreen987␞GGWhite789␞Final review done. Ready to submit.␞None
+299␞LLJohnson234␞FFBlack22␞All changes made. Ready to submit now.␞None
+300␞MMBlack321␞GGWhite789␞Final draft sent! Let me know if anything is missing.␞None
+301␞JSmith123␞IGreen321␞hello␞None
+301␞JSmith123␞PurduePete␞Hello, how are you?␞None
+302␞PurduePete␞JSmith123␞I'm doing well, thanks! How about you?␞None
+303␞JSmith123␞PurduePete␞Good, just been busy with school.␞None
+304␞PurduePete␞JSmith123␞I understand, it's that time of the semester!␞None
+305␞JSmith123␞PurduePete␞For sure! Are you free this weekend?␞None
+306␞PurduePete␞JSmith123␞I think so! We can catch up then.␞None
+307␞JBlack987␞PurduePete␞Hey, are you joining the party tonight?␞None
+308␞PurduePete␞JBlack987␞I’m planning to, sounds fun!␞None
+309␞JBlack987␞PurduePete␞Great! I’ll be there around 8.␞None
+310␞PurduePete␞JBlack987␞I'll meet you there!␞None
+311␞JBlack987␞PurduePete␞Awesome, see you then!␞None
+312␞PurduePete␞JBlack987␞Looking forward to it!␞None
+313␞AJohnson456␞PurduePete␞Hey, do you need help with the homework?␞None
+314␞PurduePete␞AJohnson456␞I could use some help with the last question.␞None
+315␞AJohnson456␞PurduePete␞Sure, I can explain it to you!␞None
+316␞PurduePete␞AJohnson456␞Thanks, you're a lifesaver!␞None
+317␞AJohnson456␞PurduePete␞No problem, happy to help!␞None
+318␞PurduePete␞AJohnson456␞Let me know if you need anything from my side.␞None
+319␞PurduePete␞JSmith123␞Hey, did you check out that new restaurant on campus?␞None
+320␞JSmith123␞PurduePete␞Not yet, is it good?␞None
+321␞PurduePete␞JSmith123␞Yeah, the food is amazing! We should go sometime.␞None
+322␞JSmith123␞PurduePete␞Sounds great! I’m down for it.␞None
+323␞PurduePete␞JSmith123␞Let’s plan for next week.␞None
+324␞JSmith123␞PurduePete␞Perfect! I'll check my schedule.␞None
+325␞PurduePete␞JBlack987␞Are you still up for that movie this weekend?␞None
+326␞JBlack987␞PurduePete␞Definitely! Let’s decide on the time.␞None
+327␞PurduePete␞JBlack987␞How about Saturday at 5 PM?␞None
+328␞JBlack987␞PurduePete␞Sounds good, see you then!␞None
+329␞PurduePete␞JBlack987␞Can’t wait!␞None
+330␞JBlack987␞PurduePete␞It’s going to be fun!␞None
+331␞AJohnson456␞PurduePete␞I sent over the notes for the lecture. Check your email.␞None
+332␞PurduePete␞AJohnson456␞Got them, thanks!␞None
+333␞AJohnson456␞PurduePete␞No worries, glad to help!␞None
+334␞PurduePete␞AJohnson456␞You’re the best!␞None
+335␞AJohnson456␞PurduePete␞Anytime!␞None
+336␞PurduePete␞AJohnson456␞Let me know if you need anything else.␞None
+337␞JSmith123␞PurduePete␞Hey, have you heard about the new event next week?␞None
+338␞PurduePete␞JSmith123␞Yeah, I heard about it. Are you going?␞None
+339␞JSmith123␞PurduePete␞I’m thinking about it. It should be fun!␞None
+340␞PurduePete␞JSmith123␞Same here! We should go together.␞None
+341␞JSmith123␞PurduePete␞Sounds good! Let me know when you're free.␞None
+342␞PurduePete␞JSmith123␞Will do! I'll check my schedule.␞None
+345␞JSmith123␞PurduePete␞You’ve been on fire lately! How do you do it?␞None
+346␞PurduePete␞JSmith123␞Just a lot of studying and some coffee.␞None
+347␞JSmith123␞PurduePete␞Haha, I need to start doing that. Maybe I’ll catch up!␞None
+348␞PurduePete␞JSmith123␞You’ll get there! We can study together sometime.␞None
+367␞JSmith123␞PurduePete␞Are you still up for that game night this Friday?␞None
+368␞PurduePete␞JSmith123␞Definitely! What games are we playing?␞None
+369␞JSmith123␞PurduePete␞I was thinking board games and maybe some card games.␞None
+371␞JSmith123␞PurduePete␞Great, I’ll bring the snacks!␞None
+372␞PurduePete␞JSmith123␞I’ll bring the drinks. Let’s make it epic!␞None
+373␞JSmith123␞PurduePete␞Hey, do you want to grab lunch later?␞None
+374␞PurduePete␞JSmith123␞Sure! What time works for you?␞None
+375␞JSmith123␞PurduePete␞How about 1 PM?␞None
+376␞PurduePete␞JSmith123␞Perfect, I’ll see you at the usual place.␞None
+377␞JSmith123␞PurduePete␞Sounds good! I’ll be there.␞None
+378␞PurduePete␞JSmith123␞Looking forward to it!␞None
+379␞PurduePete␞JSmith123␞Hey! How are you doing? ␞None
+380␞JSmith123␞PurduePete␞Nothing much! Just packing for my trip to seattle this weekend␞None
+381␞PurduePete␞JSmith123␞exciting! Seattles super pretty, I got this really nice pic of the skyline last time I visited!␞None
+382␞PurduePete␞JSmith123␞null␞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
+392␞NGreen654␞PurduePete␞Hi! Nice meeting you today!␞None

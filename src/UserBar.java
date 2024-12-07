@@ -1,7 +1,17 @@
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-// Bar for Friend and Blocked menus
+
+/**
+ * UserBar
+ * Displays user information for friend and block panels
+ *
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
+ */
 public class UserBar extends JPanel implements ActionListener {
     private final JLabel name;
     private final JButton removeUser = new JButton("-");

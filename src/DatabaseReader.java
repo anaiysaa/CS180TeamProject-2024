@@ -5,14 +5,18 @@ import java.util.Base64;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * The database for our project that holds methods for reading and writing files
- * as well as interface. We also included a to string method for organization purpose.
+ * DatabaseReader
+ * Sets up database that reads users and messages from inputted files,
+ * is used by server to edit user and message data, and rewrites information
+ * to files to store updated data logs
+ *
  * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 17 2024
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
  */
+
 public class DatabaseReader implements DatabaseReaderInterface {
     private final String usersDatabasePath;
     private final String messageDatabasePath;
@@ -24,13 +28,13 @@ public class DatabaseReader implements DatabaseReaderInterface {
     public DatabaseReader(String usersDatabasePath, String messageDatabasePath) {
         // If no path then defaults
         if (usersDatabasePath == null) {
-            this.usersDatabasePath = "Files/users.txt";
+            this.usersDatabasePath = Constant.USER_DB_FILEPATH;
         } else {
             this.usersDatabasePath = usersDatabasePath;
         }
 
         if (messageDatabasePath == null) {
-        this.messageDatabasePath = Constant.MESSAGE_DB_FILEPATH;
+            this.messageDatabasePath = Constant.MESSAGE_DB_FILEPATH;
         } else {
             this.messageDatabasePath = messageDatabasePath;
         }
@@ -73,7 +77,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         try (PrintWriter pw = new PrintWriter(new FileOutputStream(this.usersDatabasePath))) {
             for (User myUser : users) {
                 String friends = Arrays.toString(myUser.getFriends()).replace(", ", Constant.ARRAY_SPLITTER);
-                if (friends.charAt(0) == ',')
+                if (friends.charAt(0) == Constant.ARRAY_SPLITTER.toCharArray()[0])
                     friends = friends.substring(1);
                 String blocked = Arrays.toString(myUser.getBlocked()).replace(", ", Constant.ARRAY_SPLITTER);
                 String userString = myUser.getUsername() + Constant.SPLITTER + myUser.getPassword() + Constant.SPLITTER + myUser.getImage() +
@@ -290,7 +294,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return true;
     }
 
-    public ArrayList<Message> getMessages(){
+    public ArrayList<Message> getMessages() {
         return this.messages;
     }
 }

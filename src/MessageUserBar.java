@@ -3,7 +3,19 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class MessageUserBar extends JPanel implements ActionListener{
+/**
+ * MessageUserBar
+ * Sets up a bar panel that displays usernames
+ * and most recent message. Used in mainPanel to
+ * display all messaged users.
+ *
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
+ */
+public class MessageUserBar extends JPanel implements ActionListener {
     private final User user;
     private final User originalUser;
     private final String message;
@@ -20,7 +32,7 @@ public class MessageUserBar extends JPanel implements ActionListener{
     private final MainPanel panel;
 
 
-    public MessageUserBar(User originalUser, User user, String message, Client c, MainPanel panel,  boolean friend) {
+    public MessageUserBar(User originalUser, User user, String message, Client c, MainPanel panel, boolean friend) {
         this.originalUser = originalUser;
         this.friend = friend;
         this.message = message;
@@ -50,8 +62,7 @@ public class MessageUserBar extends JPanel implements ActionListener{
             removeFriendButton.setBackground(new Color(0xF5BDC6));
             removeFriendButton.setOpaque(true);
             removeFriendButton.setBorderPainted(false);
-        }
-        else {
+        } else {
             userButton.setBackground(new Color(0xF5BDC6));
             userButton.setOpaque(true);
             userButton.setBorderPainted(false);
@@ -106,9 +117,11 @@ public class MessageUserBar extends JPanel implements ActionListener{
         originalUser.addBlocked(user.getUsername());
         panel.removeBar(this);
     }
-    public void setUserButtonColor (Color color) {
+
+    public void setUserButtonColor(Color color) {
         userButton.setBackground(color);
     }
+
     private void addFriendHandler() {
         userButton.setBackground(new Color(0x99BDBD));
         userButton.setOpaque(true);
