@@ -195,13 +195,15 @@ public class MessagesPanel extends JPanel {
                 int imageHeight = image.getHeight(null);
 
                 // Scale image  if height or width greater than 100 pixels
-                if (imageHeight > 100 && imageWidth > 100) {
-                    imageHeight = (int) (imageHeight * 0.1);
-                    imageWidth = (int) (imageWidth * 0.1);
-                } else if (imageHeight > 100) {
-                    imageHeight = (int) (imageHeight * 0.1);
-                } else if (imageWidth > 100) {
-                    imageWidth = (int) (imageWidth * 0.1);
+                while (imageHeight > 100 || imageWidth > 100) {
+                    if (imageHeight > 100 && imageWidth > 100) {
+                        imageHeight = (int) (imageHeight * 0.9); // Decrease by 10%
+                        imageWidth = (int) (imageWidth * 0.9);
+                    } else if (imageHeight > 100) {
+                        imageHeight = (int) (imageHeight * 0.9);
+                    } else if (imageWidth > 100) {
+                        imageWidth = (int) (imageWidth * 0.9);
+                    }
                 }
 
                 Image resizedImage = image.getScaledInstance(imageWidth, imageHeight, Image.SCALE_DEFAULT);
