@@ -1,201 +1,212 @@
-0;JDoe456;JSmith123;Hey, did you finish the report?;None
-1;JSmith123;JDoe456;Not yet, almost done. Need help?;None
-2;JDoe456;JSmith123;No, just checking in. Let me know if you need anything.;None
-3;JSmith123;JDoe456;Thanks, I will!;None
-4;LWilson234;NGarcia789;Are we still on for the meeting tomorrow?;None
-5;NGarcia789;LWilson234;Yes, 10 AM as planned.;None
-6;LWilson234;NGarcia789;Perfect. See you then.;None
-7;MTaylor456;KMartinez321;Did you review the new project plan?;None
-8;KMartinez321;MTaylor456;Not yet, I’ll look at it tonight.;None
-9;MTaylor456;KMartinez321;Great, let me know your thoughts.;None
-10;RHernandez567;DFlores890;Can you send me the updated file?;None
-11;DFlores890;RHernandez567;I just emailed it to you.;None
-12;RHernandez567;DFlores890;Got it. Thanks!;None
-13;AGomez234;JJackson567;Did you get the presentation slides?;None
-14;JJackson567;AGomez234;Yes, they look good. Thanks!;None
-15;AGomez234;JJackson567;Glad to hear. Let me know if you need changes.;None
-16;BHarris123;MWalker890;Is the server maintenance done?;None
-17;MWalker890;BHarris123;Yes, it’s all set now.;None
-18;BHarris123;MWalker890;Awesome. Thanks for the update!;None
-19;MWalker890;BHarris123;No problem!;None
-20;JDoe456;JSmith123;What time is the team meeting?;None
-21;JSmith123;JDoe456;3 PM today. Don’t forget!;None
-22;JDoe456;JSmith123;Got it. Thanks for the reminder.;None
-23;LWilson234;MTaylor456;Have you talked to the client yet?;None
-24;MTaylor456;LWilson234;Not yet, planning to call this afternoon.;None
-25;LWilson234;MTaylor456;Okay, let me know how it goes.;None
-26;NGarcia789;RHernandez567;Are the reports finalized?;None
-27;RHernandez567;NGarcia789;Almost, I’m wrapping up the last section.;None
-28;NGarcia789;RHernandez567;Let me know when you’re done.;None
-29;DFlores890;AGomez234;Is the network issue fixed?;None
-30;AGomez234;DFlores890;Yes, it’s resolved now.;None
-31;DFlores890;AGomez234;Great, thanks for the update!;None
-32;JJackson567;BHarris123;Can you review my code changes?;None
-33;BHarris123;JJackson567;Sure, send them over.;None
-34;JJackson567;BHarris123;Just emailed it to you.;None
-35;MWalker890;JDoe456;Did you finish the documentation?;None
-36;JDoe456;MWalker890;Yes, sent it this morning.;None
-37;MWalker890;JDoe456;Thanks!;None
-38;KMartinez321;LWilson234;How’s the new hire settling in?;None
-39;LWilson234;KMartinez321;They’re doing well so far.;None
-40;KMartinez321;LWilson234;Good to hear!;None
-41;RHernandez567;JJackson567;Are you free to help with testing?;None
-42;JJackson567;RHernandez567;Yes, let’s start at 2 PM.;None
-43;RHernandez567;JJackson567;Sounds good, see you then.;None
-44;AGomez234;MWalker890;Did the shipment arrive?;None
-45;MWalker890;AGomez234;Not yet, still waiting.;None
-46;AGomez234;MWalker890;Okay, let me know when it does.;None
-47;BHarris123;NGarcia789;Have you updated the database?;None
-48;NGarcia789;BHarris123;I’m working on it now.;None
-49;BHarris123;NGarcia789;Let me know when you’re done.;None
-50;DFlores890;JDoe456;Any updates on the project timeline?;None
-51;JDoe456;DFlores890;We’re still on track.;None
-52;DFlores890;JDoe456;Good to know!;None
-53;JSmith123;MTaylor456;Are you attending the webinar today?;None
-54;MTaylor456;JSmith123;Yes, I’ll be there.;None
-55;JSmith123;MTaylor456;Great, see you then.;None
-56;LWilson234;RHernandez567;Did you get approval for the budget?;None
-57;RHernandez567;LWilson234;Yes, it’s approved.;None
-58;LWilson234;RHernandez567;Perfect, thanks!;None
-59;AGomez234;KMartinez321;Can you share the report link?;None
-60;KMartinez321;AGomez234;Just sent it to you.;None
-61;AGomez234;KMartinez321;Thanks!;None
-62;BHarris123;DFlores890;Are you joining the call?;None
-63;DFlores890;BHarris123;Yes, I’ll be on in 5 minutes.;None
-64;BHarris123;DFlores890;Okay, see you there.;None
-65;NGarcia789;MWalker890;Do we need more supplies?;None
-66;MWalker890;NGarcia789;Yes, I’ll order them today.;None
-67;NGarcia789;MWalker890;Thanks!;None
-68;JDoe456;LWilson234;Is the server update complete?;None
-69;LWilson234;JDoe456;Yes, everything’s back online.;None
-70;JDoe456;LWilson234;Great work, thanks!;None
-71;JJackson567;NGarcia789;Are you working on the new feature?;None
-72;NGarcia789;JJackson567;Yes, I’ll finish by tomorrow.;None
-73;JJackson567;NGarcia789;Awesome, let me know when it’s ready.;None
-74;MTaylor456;DFlores890;Did you check the logs?;None
-75;DFlores890;MTaylor456;Yes, no issues found.;None
-76;MTaylor456;DFlores890;Good to hear!;None
-77;RHernandez567;AGomez234;Can we reschedule our meeting?;None
-78;AGomez234;RHernandez567;Sure, what time works for you?;None
-79;RHernandez567;AGomez234;Tomorrow at 2 PM?;None
-80;AGomez234;RHernandez567;That works.;None
-81;KMartinez321;BHarris123;Did you test the new module?;None
-82;BHarris123;KMartinez321;Yes, it’s working fine.;None
-83;KMartinez321;BHarris123;Great!;None
-84;JDoe456;MWalker890;How’s the new software performing?;None
-85;MWalker890;JDoe456;No issues so far.;None
-86;JDoe456;MWalker890;Good to know, thanks!;None
-87;JSmith123;AGomez234;Are you joining the team lunch?;None
-88;AGomez234;JSmith123;Yes, looking forward to it!;None
-89;JSmith123;AGomez234;See you there.;None
-90;DFlores890;JJackson567;Is the document finalized?;None
-91;JJackson567;DFlores890;Almost done.;None
-92;DFlores890;JJackson567;Let me know when it’s ready.;None
-93;NGarcia789;MTaylor456;Did you send the email?;None
-94;MTaylor456;NGarcia789;Yes, just now.;None
-95;NGarcia789;MTaylor456;Thanks!;None
-96;BHarris123;JDoe456;Are the backups complete?;None
-97;JDoe456;BHarris123;Yes, all set.;None
-98;BHarris123;JDoe456;Good, thanks!;None
-99;MWalker890;RHernandez567;Is the team ready for the presentation?;None
-100;RHernandez567;MWalker890;Yes, we’ve prepared everything.;None
-101;JDoe456;JSmith123;Did you review the proposal?;None
-102;JSmith123;JDoe456;Yes, I sent my feedback.;None
-103;JDoe456;JSmith123;I’ll check it now.;None
-104;LWilson234;NGarcia789;Can you share the updated schedule?;None
-105;NGarcia789;LWilson234;Just emailed it to you.;None
-106;LWilson234;NGarcia789;Got it, thanks!;None
-107;DFlores890;MTaylor456;Is the training session tomorrow?;None
-108;MTaylor456;DFlores890;Yes, 10 AM sharp.;None
-109;DFlores890;MTaylor456;I’ll be there.;None
-110;AGomez234;RHernandez567;How’s the audit going?;None
-111;RHernandez567;AGomez234;Almost finished.;None
-112;AGomez234;RHernandez567;Let me know if you need help.;None
-113;JJackson567;KMartinez321;Can you resend the report?;None
-114;KMartinez321;JJackson567;Sure, sending it now.;None
-115;JJackson567;KMartinez321;Thanks!;None
-116;BHarris123;LWilson234;Do we have a meeting today?;None
-117;LWilson234;BHarris123;Yes, at 4 PM.;None
-118;BHarris123;LWilson234;Got it, see you then.;None
-119;MWalker890;DFlores890;Is the bug fix deployed?;None
-120;DFlores890;MWalker890;Yes, it’s live now.;None
-121;MWalker890;DFlores890;Great job!;None
-122;JSmith123;RHernandez567;Are the minutes ready?;None
-123;RHernandez567;JSmith123;Yes, I’ll share them shortly.;None
-124;JSmith123;RHernandez567;Thanks!;None
-125;NGarcia789;JDoe456;Did you see my email?;None
-126;JDoe456;NGarcia789;Just replied.;None
-127;NGarcia789;JDoe456;Perfect, thanks!;None
-128;MTaylor456;BHarris123;Do you need help with the presentation?;None
-129;BHarris123;MTaylor456;I think I’ve got it, but I’ll let you know.;None
-130;MTaylor456;BHarris123;Sounds good.;None
-131;AGomez234;MWalker890;Can we reschedule our call?;None
-132;MWalker890;AGomez234;Sure, what time?;None
-133;AGomez234;MWalker890;Tomorrow at 11 AM?;None
-134;MWalker890;AGomez234;Works for me.;None
-135;JDoe456;DFlores890;Is the report finished?;None
-136;DFlores890;JDoe456;Almost, I’ll send it soon.;None
-137;JDoe456;DFlores890;Okay, thanks.;None
-138;KMartinez321;NGarcia789;Do we have approval?;None
-139;NGarcia789;KMartinez321;Not yet, still waiting.;None
-140;KMartinez321;NGarcia789;Let me know when you hear back.;None
-141;RHernandez567;JJackson567;Are you ready for the demo?;None
-142;JJackson567;RHernandez567;Yes, all set.;None
-143;RHernandez567;JJackson567;Great!;None
-144;LWilson234;AGomez234;Do you need the files today?;None
-145;AGomez234;LWilson234;Yes, if possible.;None
-146;LWilson234;AGomez234;I’ll send them soon.;None
-147;BHarris123;JDoe456;Is the server backup running?;None
-148;JDoe456;BHarris123;Yes, it’s in progress.;None
-149;BHarris123;JDoe456;Good, thanks!;None
-150;MWalker890;NGarcia789;Can you check the logs?;None
-151;NGarcia789;MWalker890;On it.;None
-152;MWalker890;NGarcia789;Let me know what you find.;None
-153;JSmith123;DFlores890;Did you get my message?;None
-154;DFlores890;JSmith123;Yes, I’ll follow up today.;None
-155;JSmith123;DFlores890;Thanks!;None
-156;MTaylor456;JDoe456;Is the client meeting confirmed?;None
-157;JDoe456;MTaylor456;Yes, for tomorrow at 3 PM.;None
-158;MTaylor456;JDoe456;Got it.;None
-159;JJackson567;AGomez234;Did you review the document?;None
-160;AGomez234;JJackson567;Yes, looks good to me.;None
-161;JJackson567;AGomez234;Thanks for checking.;None
-162;KMartinez321;MWalker890;Can you help with testing?;None
-163;MWalker890;KMartinez321;Yes, I’ll start this afternoon.;None
-164;KMartinez321;MWalker890;Great, thanks!;None
-165;RHernandez567;LWilson234;Are the updates live?;None
-166;LWilson234;RHernandez567;Yes, deployed this morning.;None
-167;RHernandez567;LWilson234;Awesome!;None
-168;DFlores890;BHarris123;Is the database updated?;None
-169;BHarris123;DFlores890;Yes, all set.;None
-170;DFlores890;BHarris123;Thanks!;None
-171;NGarcia789;RHernandez567;Did you check the data?;None
-172;RHernandez567;NGarcia789;Yes, everything looks good.;None
-173;NGarcia789;RHernandez567;Perfect.;None
-174;JDoe456;KMartinez321;Can you join the meeting?;None
-175;KMartinez321;JDoe456;Yes, I’ll be there.;None
-176;JDoe456;KMartinez321;See you then.;None
-177;LWilson234;MTaylor456;Did you test the patch?;None
-178;MTaylor456;LWilson234;Yes, it’s working fine.;None
-179;LWilson234;MTaylor456;Great!;None
-180;AGomez234;JJackson567;Is the documentation complete?;None
-181;JJackson567;AGomez234;Almost, finishing it up.;None
-182;AGomez234;JJackson567;Let me know when it’s done.;None
-183;MWalker890;BHarris123;Are we ready for the launch?;None
-184;BHarris123;MWalker890;Yes, everything’s set.;None
-185;MWalker890;BHarris123;Exciting!;None
-186;JSmith123;LWilson234;Did you update the presentation?;None
-187;LWilson234;JSmith123;Yes, it’s ready.;None
-188;JSmith123;LWilson234;Thanks!;None
-189;NGarcia789;DFlores890;Can you confirm the schedule?;None
-190;DFlores890;NGarcia789;Just did, all good.;None
-191;NGarcia789;DFlores890;Thanks!;None
-192;KMartinez321;RHernandez567;Did you check the email?;None
-193;RHernandez567;KMartinez321;Yes, all good.;None
-194;KMartinez321;RHernandez567;Perfect.;None
-195;JDoe456;NGarcia789;Can we meet at 2 PM?;None
-196;NGarcia789;JDoe456;Sure, see you then.;None
-197;JDoe456;NGarcia789;Thanks!;None
-198;MTaylor456;JSmith123;Are the slides ready?;None
-199;JSmith123;MTaylor456;Yes, just sent them over.;None
-200;MTaylor456;JSmith123;Got it, thanks!;None
+1␞JSmith123␞JDoe456␞Not yet, almost done. Need help?␞None
+2␞JDoe456␞JSmith123␞No, just checking in. Let me know if you need anything.␞None
+3␞JSmith123␞JDoe456␞Thanks, I will!␞None
+4␞LWilson234␞NGarcia789␞Are we still on for the meeting tomorrow?␞None
+5␞NGarcia789␞LWilson234␞Yes, 10 AM as planned.␞None
+6␞LWilson234␞NGarcia789␞Perfect. See you then.␞None
+7␞MTaylor456␞KMartinez321␞Did you review the new project plan?␞None
+8␞KMartinez321␞MTaylor456␞Not yet, I’ll look at it tonight.␞None
+9␞MTaylor456␞KMartinez321␞Great, let me know your thoughts.␞None
+10␞RHernandez567␞DFlores890␞Can you send me the updated file?␞None
+11␞DFlores890␞RHernandez567␞I just emailed it to you.␞None
+12␞RHernandez567␞DFlores890␞Got it. Thanks!␞None
+13␞AGomez234␞JJackson567␞Did you get the presentation slides?␞None
+14␞JJackson567␞AGomez234␞Yes, they look good. Thanks!␞None
+15␞AGomez234␞JJackson567␞Glad to hear. Let me know if you need changes.␞None
+16␞BHarris123␞MWalker890␞Is the server maintenance done?␞None
+17␞MWalker890␞BHarris123␞Yes, it’s all set now.␞None
+18␞BHarris123␞MWalker890␞Awesome. Thanks for the update!␞None
+19␞MWalker890␞BHarris123␞No problem!␞None
+20␞JDoe456␞JSmith123␞What time is the team meeting?␞None
+21␞JSmith123␞JDoe456␞3 PM today. Don’t forget!␞None
+22␞JDoe456␞JSmith123␞Got it. Thanks for the reminder.␞None
+23␞LWilson234␞MTaylor456␞Have you talked to the client yet?␞None
+24␞MTaylor456␞LWilson234␞Not yet, planning to call this afternoon.␞None
+25␞LWilson234␞MTaylor456␞Okay, let me know how it goes.␞None
+26␞NGarcia789␞RHernandez567␞Are the reports finalized?␞None
+27␞RHernandez567␞NGarcia789␞Almost, I’m wrapping up the last section.␞None
+28␞NGarcia789␞RHernandez567␞Let me know when you’re done.␞None
+29␞DFlores890␞AGomez234␞Is the network issue fixed?␞None
+30␞AGomez234␞DFlores890␞Yes, it’s resolved now.␞None
+31␞DFlores890␞AGomez234␞Great, thanks for the update!␞None
+32␞JJackson567␞BHarris123␞Can you review my code changes?␞None
+33␞BHarris123␞JJackson567␞Sure, send them over.␞None
+34␞JJackson567␞BHarris123␞Just emailed it to you.␞None
+35␞MWalker890␞JDoe456␞Did you finish the documentation?␞None
+36␞JDoe456␞MWalker890␞Yes, sent it this morning.␞None
+37␞MWalker890␞JDoe456␞Thanks!␞None
+38␞KMartinez321␞LWilson234␞How’s the new hire settling in?␞None
+39␞LWilson234␞KMartinez321␞They’re doing well so far.␞None
+40␞KMartinez321␞LWilson234␞Good to hear!␞None
+41␞RHernandez567␞JJackson567␞Are you free to help with testing?␞None
+42␞JJackson567␞RHernandez567␞Yes, let’s start at 2 PM.␞None
+43␞RHernandez567␞JJackson567␞Sounds good, see you then.␞None
+44␞AGomez234␞MWalker890␞Did the shipment arrive?␞None
+45␞MWalker890␞AGomez234␞Not yet, still waiting.␞None
+46␞AGomez234␞MWalker890␞Okay, let me know when it does.␞None
+47␞BHarris123␞NGarcia789␞Have you updated the database?␞None
+48␞NGarcia789␞BHarris123␞I’m working on it now.␞None
+49␞BHarris123␞NGarcia789␞Let me know when you’re done.␞None
+50␞DFlores890␞JDoe456␞Any updates on the project timeline?␞None
+51␞JDoe456␞DFlores890␞We’re still on track.␞None
+52␞DFlores890␞JDoe456␞Good to know!␞None
+53␞JSmith123␞MTaylor456␞Are you attending the webinar today?␞None
+54␞MTaylor456␞JSmith123␞Yes, I’ll be there.␞None
+55␞JSmith123␞MTaylor456␞Great, see you then.␞None
+56␞LWilson234␞RHernandez567␞Did you get approval for the budget?␞None
+57␞RHernandez567␞LWilson234␞Yes, it’s approved.␞None
+58␞LWilson234␞RHernandez567␞Perfect, thanks!␞None
+59␞AGomez234␞KMartinez321␞Can you share the report link?␞None
+60␞KMartinez321␞AGomez234␞Just sent it to you.␞None
+61␞AGomez234␞KMartinez321␞Thanks!␞None
+62␞BHarris123␞DFlores890␞Are you joining the call?␞None
+63␞DFlores890␞BHarris123␞Yes, I’ll be on in 5 minutes.␞None
+64␞BHarris123␞DFlores890␞Okay, see you there.␞None
+65␞NGarcia789␞MWalker890␞Do we need more supplies?␞None
+66␞MWalker890␞NGarcia789␞Yes, I’ll order them today.␞None
+67␞NGarcia789␞MWalker890␞Thanks!␞None
+68␞JDoe456␞LWilson234␞Is the server update complete?␞None
+69␞LWilson234␞JDoe456␞Yes, everything’s back online.␞None
+70␞JDoe456␞LWilson234␞Great work, thanks!␞None
+71␞JJackson567␞NGarcia789␞Are you working on the new feature?␞None
+72␞NGarcia789␞JJackson567␞Yes, I’ll finish by tomorrow.␞None
+73␞JJackson567␞NGarcia789␞Awesome, let me know when it’s ready.␞None
+74␞MTaylor456␞DFlores890␞Did you check the logs?␞None
+75␞DFlores890␞MTaylor456␞Yes, no issues found.␞None
+76␞MTaylor456␞DFlores890␞Good to hear!␞None
+77␞RHernandez567␞AGomez234␞Can we reschedule our meeting?␞None
+78␞AGomez234␞RHernandez567␞Sure, what time works for you?␞None
+79␞RHernandez567␞AGomez234␞Tomorrow at 2 PM?␞None
+80␞AGomez234␞RHernandez567␞That works.␞None
+81␞KMartinez321␞BHarris123␞Did you test the new module?␞None
+82␞BHarris123␞KMartinez321␞Yes, it’s working fine.␞None
+83␞KMartinez321␞BHarris123␞Great!␞None
+84␞JDoe456␞MWalker890␞How’s the new software performing?␞None
+85␞MWalker890␞JDoe456␞No issues so far.␞None
+86␞JDoe456␞MWalker890␞Good to know, thanks!␞None
+87␞JSmith123␞AGomez234␞Are you joining the team lunch?␞None
+88␞AGomez234␞JSmith123␞Yes, looking forward to it!␞None
+89␞JSmith123␞AGomez234␞See you there.␞None
+90␞DFlores890␞JJackson567␞Is the document finalized?␞None
+91␞JJackson567␞DFlores890␞Almost done.␞None
+92␞DFlores890␞JJackson567␞Let me know when it’s ready.␞None
+93␞NGarcia789␞MTaylor456␞Did you send the email?␞None
+94␞MTaylor456␞NGarcia789␞Yes, just now.␞None
+95␞NGarcia789␞MTaylor456␞Thanks!␞None
+96␞BHarris123␞JDoe456␞Are the backups complete?␞None
+97␞JDoe456␞BHarris123␞Yes, all set.␞None
+98␞BHarris123␞JDoe456␞Good, thanks!␞None
+99␞MWalker890␞RHernandez567␞Is the team ready for the presentation?␞None
+100␞RHernandez567␞MWalker890␞Yes, we’ve prepared everything.␞None
+101␞JDoe456␞JSmith123␞Did you review the proposal?␞None
+102␞JSmith123␞JDoe456␞Yes, I sent my feedback.␞None
+103␞JDoe456␞JSmith123␞I’ll check it now.␞None
+104␞LWilson234␞NGarcia789␞Can you share the updated schedule?␞None
+105␞NGarcia789␞LWilson234␞Just emailed it to you.␞None
+106␞LWilson234␞NGarcia789␞Got it, thanks!␞None
+107␞DFlores890␞MTaylor456␞Is the training session tomorrow?␞None
+108␞MTaylor456␞DFlores890␞Yes, 10 AM sharp.␞None
+109␞DFlores890␞MTaylor456␞I’ll be there.␞None
+110␞AGomez234␞RHernandez567␞How’s the audit going?␞None
+111␞RHernandez567␞AGomez234␞Almost finished.␞None
+112␞AGomez234␞RHernandez567␞Let me know if you need help.␞None
+113␞JJackson567␞KMartinez321␞Can you resend the report?␞None
+114␞KMartinez321␞JJackson567␞Sure, sending it now.␞None
+115␞JJackson567␞KMartinez321␞Thanks!␞None
+116␞BHarris123␞LWilson234␞Do we have a meeting today?␞None
+117␞LWilson234␞BHarris123␞Yes, at 4 PM.␞None
+118␞BHarris123␞LWilson234␞Got it, see you then.␞None
+119␞MWalker890␞DFlores890␞Is the bug fix deployed?␞None
+120␞DFlores890␞MWalker890␞Yes, it’s live now.␞None
+121␞MWalker890␞DFlores890␞Great job!␞None
+122␞JSmith123␞RHernandez567␞Are the minutes ready?␞None
+123␞RHernandez567␞JSmith123␞Yes, I’ll share them shortly.␞None
+124␞JSmith123␞RHernandez567␞Thanks!␞None
+125␞NGarcia789␞JDoe456␞Did you see my email?␞None
+126␞JDoe456␞NGarcia789␞Just replied.␞None
+127␞NGarcia789␞JDoe456␞Perfect, thanks!␞None
+128␞MTaylor456␞BHarris123␞Do you need help with the presentation?␞None
+129␞BHarris123␞MTaylor456␞I think I’ve got it, but I’ll let you know.␞None
+130␞MTaylor456␞BHarris123␞Sounds good.␞None
+131␞AGomez234␞MWalker890␞Can we reschedule our call?␞None
+132␞MWalker890␞AGomez234␞Sure, what time?␞None
+133␞AGomez234␞MWalker890␞Tomorrow at 11 AM?␞None
+134␞MWalker890␞AGomez234␞Works for me.␞None
+135␞JDoe456␞DFlores890␞Is the report finished?␞None
+136␞DFlores890␞JDoe456␞Almost, I’ll send it soon.␞None
+137␞JDoe456␞DFlores890␞Okay, thanks.␞None
+138␞KMartinez321␞NGarcia789␞Do we have approval?␞None
+139␞NGarcia789␞KMartinez321␞Not yet, still waiting.␞None
+140␞KMartinez321␞NGarcia789␞Let me know when you hear back.␞None
+141␞RHernandez567␞JJackson567␞Are you ready for the demo?␞None
+142␞JJackson567␞RHernandez567␞Yes, all set.␞None
+143␞RHernandez567␞JJackson567␞Great!␞None
+144␞LWilson234␞AGomez234␞Do you need the files today?␞None
+145␞AGomez234␞LWilson234␞Yes, if possible.␞None
+146␞LWilson234␞AGomez234␞I’ll send them soon.␞None
+147␞BHarris123␞JDoe456␞Is the server backup running?␞None
+148␞JDoe456␞BHarris123␞Yes, it’s in progress.␞None
+149␞BHarris123␞JDoe456␞Good, thanks!␞None
+150␞MWalker890␞NGarcia789␞Can you check the logs?␞None
+151␞NGarcia789␞MWalker890␞On it.␞None
+152␞MWalker890␞NGarcia789␞Let me know what you find.␞None
+153␞JSmith123␞DFlores890␞Did you get my message?␞None
+154␞DFlores890␞JSmith123␞Yes, I’ll follow up today.␞None
+155␞JSmith123␞DFlores890␞Thanks!␞None
+156␞MTaylor456␞JDoe456␞Is the client meeting confirmed?␞None
+157␞JDoe456␞MTaylor456␞Yes, for tomorrow at 3 PM.␞None
+158␞MTaylor456␞JDoe456␞Got it.␞None
+159␞JJackson567␞AGomez234␞Did you review the document?␞None
+160␞AGomez234␞JJackson567␞Yes, looks good to me.␞None
+161␞JJackson567␞AGomez234␞Thanks for checking.␞None
+162␞KMartinez321␞MWalker890␞Can you help with testing?␞None
+163␞MWalker890␞KMartinez321␞Yes, I’ll start this afternoon.␞None
+164␞KMartinez321␞MWalker890␞Great, thanks!␞None
+165␞RHernandez567␞LWilson234␞Are the updates live?␞None
+166␞LWilson234␞RHernandez567␞Yes, deployed this morning.␞None
+167␞RHernandez567␞LWilson234␞Awesome!␞None
+168␞DFlores890␞BHarris123␞Is the database updated?␞None
+169␞BHarris123␞DFlores890␞Yes, all set.␞None
+170␞DFlores890␞BHarris123␞Thanks!␞None
+171␞NGarcia789␞RHernandez567␞Did you check the data?␞None
+172␞RHernandez567␞NGarcia789␞Yes, everything looks good.␞None
+173␞NGarcia789␞RHernandez567␞Perfect.␞None
+174␞JDoe456␞KMartinez321␞Can you join the meeting?␞None
+175␞KMartinez321␞JDoe456␞Yes, I’ll be there.␞None
+176␞JDoe456␞KMartinez321␞See you then.␞None
+177␞LWilson234␞MTaylor456␞Did you test the patch?␞None
+178␞MTaylor456␞LWilson234␞Yes, it’s working fine.␞None
+179␞LWilson234␞MTaylor456␞Great!␞None
+180␞AGomez234␞JJackson567␞Is the documentation complete?␞None
+181␞JJackson567␞AGomez234␞Almost, finishing it up.␞None
+182␞AGomez234␞JJackson567␞Let me know when it’s done.␞None
+183␞MWalker890␞BHarris123␞Are we ready for the launch?␞None
+184␞BHarris123␞MWalker890␞Yes, everything’s set.␞None
+185␞MWalker890␞BHarris123␞Exciting!␞None
+186␞JSmith123␞LWilson234␞Did you update the presentation?␞None
+187␞LWilson234␞JSmith123␞Yes, it’s ready.␞None
+188␞JSmith123␞LWilson234␞Thanks!␞None
+189␞NGarcia789␞DFlores890␞Can you confirm the schedule?␞None
+190␞DFlores890␞NGarcia789␞Just did, all good.␞None
+191␞NGarcia789␞DFlores890␞Thanks!␞None
+192␞KMartinez321␞RHernandez567␞Did you check the email?␞None
+193␞RHernandez567␞KMartinez321␞Yes, all good.␞None
+194␞KMartinez321␞RHernandez567␞Perfect.␞None
+195␞JDoe456␞NGarcia789␞Can we meet at 2 PM?␞None
+196␞NGarcia789␞JDoe456␞Sure, see you then.␞None
+197␞JDoe456␞NGarcia789␞Thanks!␞None
+198␞MTaylor456␞JSmith123␞Are the slides ready?␞None
+199␞JSmith123␞MTaylor456␞Yes, just sent them over.␞None
+200␞MTaylor456␞JSmith123␞Got it, thanks!␞None
+201␞JSmith123␞MTaylor456␞hi␞None
+202␞JSmith123␞MTaylor456␞hi!␞None
+203␞JohnDoe␞Jimmy␞Hey! How are you?␞None
+204␞JohnDoe␞Jimmy␞Hey! How are you?␞None
+205␞JohnDoe␞Jimmy␞Hey! How are you?␞None
+206␞JohnDoe␞Jimmy␞Hey! How are you?␞None
+207␞JSmith123␞JDoe456␞"test"test␞None
+208␞JSmith123␞JDoe456␞asdf,asdf␞None
+209␞JSmith123␞JDoe456␞test]abc[␞None
+210␞JSmith123␞JDoe456␞test[test]␞None
+211␞JSmith123␞JDoe456␞abc;cde␞None
+212␞JSmith123␞JDoe456␞abc,cd␞None
