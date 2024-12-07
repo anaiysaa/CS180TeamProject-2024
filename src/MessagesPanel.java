@@ -285,7 +285,7 @@ public class MessagesPanel extends JPanel{
         chatPanel.setBackground(new Color(0xFAF2DF));
         if (chatMessages != null) {
             for (Message message : chatMessages) {
-                String[] splitMessage = message.toString().split(";");
+                String[] splitMessage = message.toString().split(Constant.SPLITTER);
                 JLabel messageLabel;
                 if (splitMessage[4].equals("None")) { // if no photo
                     messageLabel = new JLabel(message.getMessage());

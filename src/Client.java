@@ -139,7 +139,7 @@ public class Client implements ClientInterface {
     public boolean sendMessage(String sender, String receiver, String message, byte[] photo) {
         try {
             dos.writeUTF("sendMessage");
-            String s = "%s;%s;%s";
+            String s = "%s;%s;%s".replace(";", Constant.SPLITTER);
             dos.writeUTF(String.format(s, sender, receiver, message));
 
             if (photo == null){
@@ -200,7 +200,7 @@ public class Client implements ClientInterface {
     }
 
     public User stringToUserHelper(String rawUserData) {
-        String[] data = rawUserData.split(";");
+        String[] data = rawUserData.split(Constant.SPLITTER);
         String username = data[0];
         String password = data[1];
 
@@ -264,11 +264,11 @@ public class Client implements ClientInterface {
 
         for (String m : splitData) {
             if (m.isEmpty()) continue;
-            int id = Integer.parseInt(m.split(";")[0]);
-            String sender = m.split(";")[1];
-            String receiver = m.split(";")[2];
-            String content = m.split(";")[3];
-            String photo = m.split(";")[4];
+            int id = Integer.parseInt(m.split(Constant.SPLITTER)[0]);
+            String sender = m.split(Constant.SPLITTER)[1];
+            String receiver = m.split(Constant.SPLITTER)[2];
+            String content = m.split(Constant.SPLITTER)[3];
+            String photo = m.split(Constant.SPLITTER)[4];
             messages.add(new Message(id, sender, receiver, content, photo));
         }
         return messages;

@@ -17,8 +17,8 @@ import java.util.ArrayList;
  * @version November 17 2024
  */
 public class Server implements Runnable {
-    private static final String USERS_DATABASE_PATH = "Files/users.txt";
-    private static final String MESSAGES_DATABASE_PATH = "Files/messages.txt";
+    private static final String USERS_DATABASE_PATH = Constant.USER_DB_FILEPATH;
+    private static final String MESSAGES_DATABASE_PATH = Constant.MESSAGE_DB_FILEPATH;
     private static final DatabaseReader DB_READER = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
     private DataInputStream dis;
     private DataOutputStream dos;
@@ -118,10 +118,10 @@ public class Server implements Runnable {
                         ArrayList<String> usernames = new ArrayList<>();
 
                         for (User user : users) {
-                            usernames.add(user.getUsername());
+                            usernames.add(user.getUsername().trim());
                         }
 
-                        if (usernames.contains(username)) {
+                        if (usernames.contains(username.trim())) {
                             dos.writeBoolean(false);
                             dos.flush();
                         } else {
@@ -159,7 +159,7 @@ public class Server implements Runnable {
                     case "sendMessage" -> {
                         String message = dis.readUTF();
                         //String sender, String receiver, String message
-                        String[] dataSplit = message.split(";");
+                        String[] dataSplit = message.split(Constant.SPLITTER);
                         String sender = dataSplit[0];
                         String receiver = dataSplit[1];
                         String messageText = dataSplit[2];

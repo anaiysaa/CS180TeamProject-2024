@@ -77,7 +77,7 @@ public class User implements UserInterface {
 
     @Override
     public String toString() {
-        String s = "%s;%s;%s;%s;%s";
+        String s = "%s;%s;%s;%s;%s".replace(";", Constant.SPLITTER);
         String imageOut;
         if (image == null) {
             imageOut = "None";

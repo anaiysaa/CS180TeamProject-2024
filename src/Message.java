@@ -83,7 +83,7 @@ public class Message implements MessageInterface {
 
     @Override
     public String toString() {
-        String s = "%d;%s;%s;%s;%s";
+        String s = "%d;%s;%s;%s;%s".replace(";", Constant.SPLITTER);
         if (photo == null) {
             this.photo = "None";
         }
