@@ -147,7 +147,7 @@ public class Client implements ClientInterface {
             String s = "%s;%s;%s".replace(";", Constant.SPLITTER);
             dos.writeUTF(String.format(s, sender, receiver, message));
 
-            if (photo == null){
+            if (photo == null) {
                 dos.writeInt(-1);
             } else {
                 dos.writeInt(photo.length);
@@ -194,7 +194,7 @@ public class Client implements ClientInterface {
     }
 
     public ArrayList<User> convertUsers(String rawData) {
-        rawData = rawData.substring(1, rawData.length()-1);
+        rawData = rawData.substring(1, rawData.length() - 1);
         String[] splitData = rawData.split("~~~");
         ArrayList<User> users = new ArrayList<>();
 

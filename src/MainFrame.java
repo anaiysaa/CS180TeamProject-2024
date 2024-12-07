@@ -3,6 +3,7 @@ import java.awt.*;
 import java.util.ArrayList;
 
 import static java.lang.Thread.sleep;
+
 /**
  * MainFrame
  * Main frame that starts the GUI, handles panel

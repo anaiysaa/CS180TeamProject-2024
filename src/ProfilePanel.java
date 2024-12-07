@@ -10,6 +10,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.Arrays;
+
 /**
  * ProfilePanel
  * sets up GUI panel to display user profile information
@@ -22,27 +23,27 @@ import java.util.Arrays;
  */
 public class ProfilePanel extends JPanel {
     private User current;
-    private JButton showPassword = new JButton("Show Password");
+    private final JButton showPassword = new JButton("Show Password");
     private JLabel password = new JLabel();
     private JPanel leftLabelPanel = new JPanel();
     private JPanel rightButtonPanel = new JPanel();
-    private JPanel buttonsPanel = new JPanel();
-    private JPanel finalPanel = new JPanel();
-    private JPanel imagePanel = new JPanel();
+    private final JPanel buttonsPanel = new JPanel();
+    private final JPanel finalPanel = new JPanel();
+    private final JPanel imagePanel = new JPanel();
     private ImageIcon icon = new ImageIcon();
     private JLabel iconLabel;
-    private JButton friendButton = new JButton("+");
-    private StringBuilder abstractPass = new StringBuilder();
-    private JButton blockButton = new JButton("+");
-    private JButton uploadPhoto = new JButton("Upload Photo");
+    private final JButton friendButton = new JButton("+");
+    private final StringBuilder abstractPass = new StringBuilder();
+    private final JButton blockButton = new JButton("+");
+    private final JButton uploadPhoto = new JButton("Upload Photo");
     private JPanel topMenu;
-    private JButton back = new JButton("<-");
-    private JButton close = new JButton("X");
-    private JButton logoutButton = new JButton("logout");
+    private final JButton back = new JButton("<-");
+    private final JButton close = new JButton("X");
+    private final JButton logoutButton = new JButton("logout");
     private JLabel username;
     private JLabel blocked;
     private JLabel friends;
-    private MainFrame frame;
+    private final MainFrame frame;
 
 
     public ProfilePanel(User user, MainFrame frame) {
@@ -201,7 +202,7 @@ public class ProfilePanel extends JPanel {
                     showPassword.setText("Hide Password");
 
                 } else {
-                    password.setText(String.valueOf("Password: " + abstractPass));
+                    password.setText("Password: " + abstractPass);
                     showPassword.setText("Show Password");
                     showPassword.setFont(new Font("Arial", Font.PLAIN, 18));
 

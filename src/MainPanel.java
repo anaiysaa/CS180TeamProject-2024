@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
+
 /**
  * MainPanel
  * Sets up main menu panel that includes connections to
@@ -82,7 +83,7 @@ public class MainPanel extends JPanel implements ActionListener {
 
 
         mainContentShell.setLayout(new BorderLayout());
-        mainContent.setLayout(new GridLayout(10,2));
+        mainContent.setLayout(new GridLayout(10, 2));
         mainContent.setBackground(new Color(0xFAF2DF));
 
         mainContentShell.add(mainContent, BorderLayout.CENTER);
@@ -97,7 +98,7 @@ public class MainPanel extends JPanel implements ActionListener {
     public void makeBars(String query) { // makes list of messages
         this.currentUser = client.getUser();
         receivedMessages = client.getMessages()[1];
-        for(MessageUserBar bar : bars) {
+        for (MessageUserBar bar : bars) {
             mainContent.remove(bar);
         }
         bars = new ArrayList<>();
