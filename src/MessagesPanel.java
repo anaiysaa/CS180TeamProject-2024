@@ -4,14 +4,12 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
-import java.awt.image.RenderedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 
 /**
@@ -58,13 +56,21 @@ public class MessagesPanel extends JPanel {
         userLabel.setFont(new Font("Arial", Font.BOLD, 35));
 
         JButton backButton = new JButton("←");
+        JButton xButton = new JButton("X");
         backButton.setFont(new Font("Arial", Font.BOLD, 40));
+        xButton.setFont(new Font("Arial", Font.BOLD, 40));
         backButton.setMargin(new Insets(0, 0, 0, 0));
+        xButton.setMargin(new Insets(0, 0, 0, 0));
         backButton.setForeground(Color.WHITE);
+        xButton.setForeground(Color.WHITE);
         backButton.setBackground(Color.WHITE);
+        xButton.setBackground(Color.WHITE);
         backButton.setOpaque(false);
+        xButton.setOpaque(false);
         backButton.setBorder(BorderFactory.createEmptyBorder());
+        xButton.setBorder(BorderFactory.createEmptyBorder());
         backButton.setPreferredSize(new Dimension(70, 30));
+        xButton.setPreferredSize(new Dimension(70, 30));
 
         byte[] image = user2.decodeImage();
         if (image == null) { //set pfp to default pic
@@ -88,6 +94,7 @@ public class MessagesPanel extends JPanel {
         centerPanel.add(userLabel);
 
         headerPanel.add(backButton, BorderLayout.WEST);
+        headerPanel.add(xButton, BorderLayout.EAST);
         headerPanel.add(centerPanel, BorderLayout.CENTER);
 
         // Text input panel
@@ -143,6 +150,13 @@ public class MessagesPanel extends JPanel {
             }
         });
 
+        xButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                exit();
+            }
+        });
+
         uploadButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -160,6 +174,10 @@ public class MessagesPanel extends JPanel {
 
     public void goBack() {
         frame.switchMenus(Menu.MAIN, this, null);
+    }
+
+    public void exit() {
+        frame.exit();
     }
 
     public void sendPhotoMessage() {
