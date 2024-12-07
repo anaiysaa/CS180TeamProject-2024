@@ -22,7 +22,7 @@ public class FriendPanel extends JPanel {
     private String[] friends;
     private final UserBar[] bars;
     private final JPanel menu = new JPanel();
-    private final JButton back = new JButton("<-");
+    private final JButton back = new JButton("←");
     private final JButton close = new JButton("X");
 
 
@@ -44,12 +44,35 @@ public class FriendPanel extends JPanel {
         createFriends();
         menu.add(close, BorderLayout.EAST);
         menu.add(back, BorderLayout.WEST);
-        this.add(menu, BorderLayout.NORTH);
-        this.add(panel);
 
         JPanel lowerPanel = new JPanel();
         lowerPanel.setLayout(new BoxLayout(lowerPanel, BoxLayout.X_AXIS));
         this.add(lowerPanel, BorderLayout.SOUTH);
+        //Colors
+        menu.setBackground(new Color(0x040F1B));
+        this.setBackground(new Color(0xFAF2DF));
+        lowerPanel.setBackground(new Color(0xFAF2DF));
+        panel.setBackground(new Color(0xFAF2DF));
+        close.setBackground(new Color(0x040F1B));
+        close.setForeground(Color.white);
+        close.setOpaque(true);
+        close.setBorderPainted(false);
+
+
+
+        // Back Button
+        back.setFont(new Font("Arial", Font.BOLD, 40));
+        back.setMargin(new Insets(0, 0, 0, 0));
+        back.setForeground(Color.WHITE);
+        back.setBackground(Color.WHITE);
+        back.setOpaque(false);
+        back.setBorder(BorderFactory.createEmptyBorder());
+        back.setPreferredSize(new Dimension(70, 30));
+
+        this.add(menu, BorderLayout.NORTH);
+        this.add(panel);
+
+
     }
 
     private void createFriends() {

@@ -21,7 +21,7 @@ public class BlockPanel extends JPanel {
     private final String[] blocked;
     private final UserBar[] bars;
     private final JPanel menu = new JPanel();
-    private final JButton back = new JButton("<-");
+    private final JButton back = new JButton("←");
     private final JButton close = new JButton("X");
 
 
@@ -47,6 +47,23 @@ public class BlockPanel extends JPanel {
         JPanel lowerPanel = new JPanel();
         lowerPanel.setLayout(new BoxLayout(lowerPanel, BoxLayout.X_AXIS));
         this.add(lowerPanel, BorderLayout.SOUTH);
+
+        //Color Stuff
+        back.setFont(new Font("Arial", Font.BOLD, 40));
+        back.setMargin(new Insets(0, 0, 0, 0));
+        back.setForeground(Color.WHITE);
+        back.setBackground(Color.WHITE);
+        back.setOpaque(false);
+        back.setBorder(BorderFactory.createEmptyBorder());
+        back.setPreferredSize(new Dimension(70, 30));
+
+        close.setBackground(new Color(0x040F1B));
+        close.setForeground(Color.white);
+        close.setOpaque(true);
+        close.setBorderPainted(false);
+
+        menu.setBackground(new Color(0x040F1B));
+        panel.setBackground(new Color(0xFAF2DF));
     }
 
     private void createBlocked() {

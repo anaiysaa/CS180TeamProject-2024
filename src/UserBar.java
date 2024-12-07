@@ -1,4 +1,5 @@
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -24,6 +25,12 @@ public class UserBar extends JPanel implements ActionListener {
         this.friend = friend;
 
         this.removeUser.addActionListener(this);
+        removeUser.setBackground(new Color(0x040F1B));
+        removeUser.setOpaque(true);
+        removeUser.setBorderPainted(false);
+        removeUser.setForeground(Color.white);
+        this.setBackground(new Color(0xFAF2DF));
+
 
         this.add(this.name);
         this.add(this.removeUser);
