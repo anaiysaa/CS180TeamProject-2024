@@ -61,7 +61,6 @@ public class MainPanel extends JPanel implements ActionListener {
         profileButton.setOpaque(true);
         profileButton.setBorderPainted(false);
 
-
         JPanel rightPanel = new JPanel();
         rightPanel.setLayout(new FlowLayout());
         xButton.setForeground(Color.WHITE);
@@ -82,66 +81,102 @@ public class MainPanel extends JPanel implements ActionListener {
         centerPanel.setBackground(new Color(0x040F1B));
         menuBar.add(centerPanel, BorderLayout.CENTER);
 
-
-        mainContentShell.setLayout(new BorderLayout());
-        mainContent.setLayout(new GridLayout(10, 2));
+        // Set up the main content area
+        mainContent.setLayout(new GridLayout(10,2));
         mainContent.setBackground(new Color(0xFAF2DF));
 
-        mainContentShell.add(mainContent, BorderLayout.CENTER);
+        // Wrap mainContent in JScrollPane
+        JScrollPane scrollPane = new JScrollPane(mainContent);
+        scrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
+        scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+
+        mainContentShell.setLayout(new BorderLayout());
+        mainContentShell.add(scrollPane, BorderLayout.CENTER);
         mainContentShell.add(searchBar, BorderLayout.NORTH);
 
         profileButton.addActionListener(this);
         searchBar.addActionListener(this);
         xButton.addActionListener(this);
+
         makeBars("");
+
+        // focusListener to the search bar to handle placeholder text
+        searchBar.addFocusListener(new java.awt.event.FocusListener() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (searchBar.getText().equals("Search Here:")) {
+                    searchBar.setText("");
+                    searchBar.setForeground(Color.BLACK);
+                }
+            }
+
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e) {
+                if (searchBar.getText().isEmpty()) {
+                    searchBar.setText("Search Here:"); // Set placeholder text back
+                    searchBar.setForeground(Color.GRAY);
+                }
+            }
+        });
     }
 
-    public void makeBars(String query) { // makes list of messages
+    public void makeBars(String query) {
         this.currentUser = client.getUser();
         receivedMessages = client.getMessages()[1];
+
         for (MessageUserBar bar : bars) {
             mainContent.remove(bar);
         }
+
         bars = new ArrayList<>();
         ArrayList<MessageUserBar> friendMessageBar = new ArrayList<>();
         ArrayList<MessageUserBar> friendEmptyBar = new ArrayList<>();
         ArrayList<MessageUserBar> unknownMessageBar = new ArrayList<>();
         ArrayList<MessageUserBar> unknownEmptyBar = new ArrayList<>();
-//        HashMap<String, User> users = new HashMap<>();
+
         ArrayList<User> users = client.searchUser(query);
         if (users == null) {
             return;
         }
+
         for (User u : users) {
             String message = getMostRecentMessage(receivedMessages, u);
             if (u.getUsername().equals(currentUser.getUsername()))
                 continue;
             if (contains(currentUser.getBlocked(), u.getUsername().trim()) != null) {
-                    continue;
+                continue;
             }
             boolean friend = contains(currentUser.getFriends(), u.getUsername().trim()) != null;
+            MessageUserBar bar = new MessageUserBar(currentUser, u, message, client, this, friend);
+            bar.setPreferredSize(new Dimension(BoxLayout.X_AXIS, 100));
             if (friend) {
-                MessageUserBar bar = new MessageUserBar(currentUser, u, message, client, this, friend);
                 if (message.equals(Constant.EMPTY_MESSAGE))
                     friendEmptyBar.add(bar);
                 else
                     friendMessageBar.add(bar);
             } else {
-                MessageUserBar bar = new MessageUserBar(currentUser, u, message, client, this, friend);
                 if (message.equals(Constant.EMPTY_MESSAGE))
                     unknownEmptyBar.add(bar);
                 else
                     unknownMessageBar.add(bar);
             }
-            friendMessageBar.addAll(friendEmptyBar);
-            friendMessageBar.addAll(unknownMessageBar);
-            friendMessageBar.addAll(unknownEmptyBar);
-            bars = friendMessageBar;
         }
+
+        bars.addAll(friendMessageBar);
+        bars.addAll(friendEmptyBar);
+        bars.addAll(unknownMessageBar);
+        if (!query.isEmpty()) {
+            bars.addAll(unknownEmptyBar);
+        }
+
         for (MessageUserBar bar : bars) {
             mainContent.add(bar);
         }
+
+        mainContent.revalidate();
+        mainContent.repaint();
     }
+
 
     private String getMostRecentMessage(ArrayList<Message> messages, User user) {
         for (Message message : messages) {

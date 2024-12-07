@@ -272,7 +272,7 @@ public class Client implements ClientInterface {
         ArrayList<Message> messages = new ArrayList<>();
         for (String m : splitData) {
             if (m.isEmpty()) continue;
-            String[] moreSplitData = m.split(";");
+            String[] moreSplitData = m.split("␞");
             int id = Integer.parseInt(moreSplitData[0]);
             String sender = moreSplitData[1];
             String receiver = moreSplitData[2];
