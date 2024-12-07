@@ -5,14 +5,18 @@ import java.util.Base64;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * The database for our project that holds methods for reading and writing files
- * as well as interface. We also included a to string method for organization purpose.
+ * DatabaseReader
+ * Sets up database that reads users and messages from inputted files,
+ * is used by server to edit user and message data, and rewrites information
+ * to files to store updated data logs
+ *
  * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 17 2024
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
  */
+
 public class DatabaseReader implements DatabaseReaderInterface {
     private final String usersDatabasePath;
     private final String messageDatabasePath;

@@ -2,7 +2,18 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
+/**
+ * MessageUserBar
+ * Sets up a bar panel that displays usernames
+ * and most recent message. Used in mainPanel to
+ * display all messaged users.
+ *
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
+ */
 public class MessageUserBar extends JPanel implements ActionListener{
     private final User user;
     private final User originalUser;

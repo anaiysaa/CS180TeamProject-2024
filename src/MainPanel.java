@@ -6,7 +6,19 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
-
+/**
+ * MainPanel
+ * Sets up main menu panel that includes connections to
+ * the profile information page, displays user message bars
+ * that connect to message chat panels, and allows users
+ * to search all users, add/remove friends, and block other users
+ *
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
+ */
 public class MainPanel extends JPanel implements ActionListener {
     private final JPanel menuBar = new JPanel(); // Top menu bar
     private final JPanel mainContentShell = new JPanel(); // Contains Search and mainContent

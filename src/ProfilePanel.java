@@ -10,8 +10,16 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.Arrays;
-
-
+/**
+ * ProfilePanel
+ * sets up GUI panel to display user profile information
+ *
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
+ */
 public class ProfilePanel extends JPanel {
     private User current;
     private JButton showPassword = new JButton("Show Password");

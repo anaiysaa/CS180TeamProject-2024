@@ -2,6 +2,17 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.PrintWriter;
 import java.util.ArrayList;
+/**
+ * Constant
+ * stores constants and changed ; and , use
+ * to better handle all message cases
+ *
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
+ *
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
+ */
 
 public class Constant {
     public static final String SPLITTER = "␞";

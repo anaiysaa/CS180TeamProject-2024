@@ -9,12 +9,18 @@ import java.util.Arrays;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * User class test cases
+ * UserTests
+ * Tests User methods and ensure all information, including usernames, passwords
+ * friends lists, blocked lists, and profile pictures are stored properly
+ * and converted to a string properly. Also tests profile photo encoding
+ *
+ * <p>
  * Purdue University -- CS18000 -- Fall 2024 -- CS Team Project-- DatabaseReader
  *
- * @author Anaiysaa Deswal, Chase Koester, Paras Punater, Rylan Ostrognai, Shay Manor
- * @version November 17 2024
+ * @author Anaiysaa Deswal, Paras Punater, Rylan Ostrognai, Shay Manor
+ * @version December 6 2024
  */
+
 public class UserTests {
 
     private User user;
