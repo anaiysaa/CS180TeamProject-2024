@@ -43,7 +43,7 @@ public class AuthPanel extends JPanel {
                 }
                 if (!loggedIn) {
                     JOptionPane.showMessageDialog(AuthPanel.this,
-                            "Invalid username or password - please try again \nDon't have an account? Register! ", "Error", JOptionPane.ERROR_MESSAGE);
+                            "Invalid username or password - please try again \n      Don't have an account? Register! ", "Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
         }

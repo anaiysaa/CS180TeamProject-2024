@@ -9,6 +9,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.Arrays;
 
 /**
@@ -69,7 +71,6 @@ public class ProfilePanel extends JPanel {
         leftLabelPanel = new JPanel();
         rightButtonPanel = new JPanel();
         topMenu = new JPanel();
-        topMenu.setBackground(Color.lightGray);
 
         rightButtonPanel.setLayout(new BoxLayout(rightButtonPanel, BoxLayout.Y_AXIS));
         buttonsPanel.setLayout(new BoxLayout(buttonsPanel, BoxLayout.X_AXIS));
@@ -104,6 +105,7 @@ public class ProfilePanel extends JPanel {
         finalPanel.add(Box.createRigidArea(new Dimension(50, 50)));
         finalPanel.add(imagePanel);
         finalPanel.add(contentPanel);
+
         // Coloring
         topMenu.setBackground(new Color(0x040F1B));
         leftLabelPanel.setBackground(new Color(0xFAF2DF));
@@ -136,20 +138,25 @@ public class ProfilePanel extends JPanel {
 
         topMenu.add(back, BorderLayout.WEST);
         topMenu.add(close, BorderLayout.EAST);
+        topMenu.setForeground(Color.lightGray);
         int dimension = 25;
         rightButtonPanel.add(logoutButton);
         rightButtonPanel.add(Box.createVerticalGlue());
         rightButtonPanel.add(Box.createRigidArea(new Dimension(dimension, dimension)));
         rightButtonPanel.add(Box.createVerticalGlue());
+        logoutButton.setForeground(Color.lightGray);
         rightButtonPanel.add(showPassword);
+        showPassword.setForeground(Color.lightGray);
         rightButtonPanel.add(Box.createVerticalGlue());
         rightButtonPanel.add(Box.createRigidArea(new Dimension(dimension, dimension)));
         rightButtonPanel.add(Box.createVerticalGlue());
         rightButtonPanel.add(friendButton);
+        friendButton.setForeground(Color.lightGray);
         rightButtonPanel.add(Box.createVerticalGlue());
         rightButtonPanel.add(Box.createRigidArea(new Dimension(dimension, dimension)));
         rightButtonPanel.add(Box.createVerticalGlue());
         rightButtonPanel.add(blockButton);
+        blockButton.setForeground(Color.lightGray);
     }
 
     private void formatComponents() {
@@ -200,7 +207,8 @@ public class ProfilePanel extends JPanel {
                     icon = new ImageIcon(scaledImage);
                     System.out.println(Arrays.toString(current.decodeImage()));
                 } else {
-                    BufferedImage image = ImageIO.read(new URL("https://i0.wp.com/picjumbo.com/wp-content/uploads/beautiful-nature-mountain-scenery-with-flowers-free-photo.jpg?w=600&quality=80"));
+                    byte[] imageBytes = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg"));
+                    BufferedImage image = ImageIO.read(new ByteArrayInputStream(imageBytes));
                     icon = new ImageIcon(image.getScaledInstance(250, 250, Image.SCALE_SMOOTH));
                 }
             } catch (IOException e) {
@@ -208,7 +216,8 @@ public class ProfilePanel extends JPanel {
             }
         } else {
             try {
-                BufferedImage image = ImageIO.read(new URL("https://i0.wp.com/picjumbo.com/wp-content/uploads/beautiful-nature-mountain-scenery-with-flowers-free-photo.jpg?w=600&quality=80"));
+                byte[] imageBytes = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg"));
+                BufferedImage image = ImageIO.read(new ByteArrayInputStream(imageBytes));
                 icon = new ImageIcon(image.getScaledInstance(250, 250, Image.SCALE_SMOOTH));
             } catch (RuntimeException | IOException e) {
                 throw new RuntimeException(e);
