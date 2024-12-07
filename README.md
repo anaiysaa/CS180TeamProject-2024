@@ -2,14 +2,15 @@
 
 ## How to compile and run
 
-_javac_ all existing files and then run Main.java to start the server if you want to run any txt files, otherwise
-our tests run as is.
+_javac_ all existing files. Run Server.java and then MainFrame.java to run program GUI and connect to server. All tests
+run in test files.
 
 ## Submission
 
 Shay Manor - Submitted Vocareum workspace
 
 ## Project Description
+
 
 Server:
 The server implements runnable so everytime a new client connects they are sent on their own thread to access the
@@ -18,19 +19,9 @@ Based on commands sent from client, it searches, updates, and sends information 
 
 Client: 
 The client allows a user to connect and send information to the server. All commands have been coded as methods
-and will be implemented in the GUI phase, where a method will be called based on the button pressed. Currently
-only an exit method using scanner has been implemented as an example of how methods will be called but with the GUI, 
-but methods are tested in client tests.
-Possible commands include:
-- registration (only unique usernames are allowed)
-- login
-- getMessages (to be used when client opens a chat log to display messages)
-- sendMessage
-- deleteMessage
-- SearchUser (to be used to pull up chat log)
-- getUser
-- setProfilePicture
-- and other helper methods
+and are used called by different GUI pannels to get/send/display information. Client is initalized and connected
+when a user starts the MainFrame.
+
 
 DatabaseReader:
 The databaseReader has many methods in order to store and output txt files and arraylists using the Message and User
@@ -62,28 +53,31 @@ databaseReader. It has been updated with previously mentioned photo encoding/dec
 pictures or "None"/null if a user has no selected profile picture. If there is no selected profile picture, in the GUI phase
 it will display a default picture.
 
-DatabaseReaderTests:
-Tests the constructor to ensure that the DatabaseReader is made correctly and then runs tests on every method to ensure
-the correct
-output is being returned. If not messages are made for corresponding issues in the output. The file relates to the
-DatabaseReader file as it is the test for it.
 
-MessageTests:
-Tests the constructor, the getter and setter methods and the output to ensure every part of this class is being handled
-as expected.
-If any part of these tests fail a respected message is displayed.
+Tests: 
+All phase 1 and 2 (non GUI classes) have implemented test files
+- DatabaseReaderTests:
+    Tests the constructor to ensure that the DatabaseReader is made correctly and then runs tests on every method to ensure
+    the correct
+    output is being returned. If not messages are made for corresponding issues in the output. The file relates to the
+    DatabaseReader file as it is the test for it.
 
-UserTests:
-Tests the constructor, the getter and setter methods, add blocked user method, add friend method, and each output to
-ensure every part of this class is being handled as expected.
-If any part of these tests fail a respected message is displayed.
+- MessageTests:
+    Tests the constructor, the getter and setter methods and the output to ensure every part of this class is being handled
+    as expected.
+    If any part of these tests fail a respected message is displayed.
 
-ClientTests:
-Tests Client connection to server as well as basic commands and how they would work when
-information is sent to server.
+- UserTests:
+     Tests the constructor, the getter and setter methods, add blocked user method, add friend method, and each output to
+     ensure every part of this class is being handled as expected. 
+     If any part of these tests fail a respected message is displayed.
+
+- ClientTests:
+    Tests Client connection to server as well as basic commands and how they would work when
+    information is sent to server.
 
 Interfaces:
-All classes have a connected interface that established expected fields and methods
+All (non GUI) classes have a connected interface that established expected fields and methods
 
 - DatabaseReaderInterface
 - MessageInterface

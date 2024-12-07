@@ -2,6 +2,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
 /**
  * AuthPanel
  * Has user either login or register
@@ -121,7 +122,7 @@ public class AuthPanel extends JPanel {
         buttonPanel.add(loginButton);
         buttonPanel.add(registerButton);
 
-        buttonPanel.setBackground(new Color(0xFAF2DF));;
+        buttonPanel.setBackground(new Color(0xFAF2DF));
 
         this.add(titlePanel, BorderLayout.NORTH);
         this.add(panel, BorderLayout.CENTER);

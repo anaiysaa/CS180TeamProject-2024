@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
+
 /**
  * MainPanel
  * Sets up main menu panel that includes connections to
@@ -35,12 +36,13 @@ public class MainPanel extends JPanel implements ActionListener {
     private ArrayList<Message> receivedMessages;
     private ArrayList<MessageUserBar> bars = new ArrayList<>();
 
+    private ArrayList<User> users = new ArrayList<>();
+
     public MainPanel(MainFrame window, Client client) {
         this.client = client;
         this.window = window;
         this.setLayout(new BorderLayout());
         this.currentUser = client.getUser();
-
         receivedMessages = client.getMessages()[1];
         initializeComponents();
     }
@@ -82,7 +84,7 @@ public class MainPanel extends JPanel implements ActionListener {
 
 
         mainContentShell.setLayout(new BorderLayout());
-        mainContent.setLayout(new GridLayout(10,2));
+        mainContent.setLayout(new GridLayout(10, 2));
         mainContent.setBackground(new Color(0xFAF2DF));
 
         mainContentShell.add(mainContent, BorderLayout.CENTER);
@@ -97,37 +99,57 @@ public class MainPanel extends JPanel implements ActionListener {
     public void makeBars(String query) { // makes list of messages
         this.currentUser = client.getUser();
         receivedMessages = client.getMessages()[1];
-        for(MessageUserBar bar : bars) {
+        for (MessageUserBar bar : bars) {
             mainContent.remove(bar);
         }
         bars = new ArrayList<>();
-        HashMap<String, User> users = new HashMap<>();
-        ArrayList<User> queriedUsers = client.searchUser(query);
-        if (queriedUsers == null) {
+        ArrayList<MessageUserBar> friendMessageBar = new ArrayList<>();
+        ArrayList<MessageUserBar> friendEmptyBar = new ArrayList<>();
+        ArrayList<MessageUserBar> unknownMessageBar = new ArrayList<>();
+        ArrayList<MessageUserBar> unknownEmptyBar = new ArrayList<>();
+//        HashMap<String, User> users = new HashMap<>();
+        ArrayList<User> users = client.searchUser(query);
+        if (users == null) {
             return;
         }
-
-        for (Message m : receivedMessages) {
-            User u = contains(queriedUsers, m.getSender());
-
-            if (!users.containsKey(m.getSender()) && u != null) {
-                if (contains(currentUser.getBlocked(), m.getSender().trim()) != null) {
+        for (User u : users) {
+            String message = getMostRecentMessage(receivedMessages, u);
+            if (u.getUsername().equals(currentUser.getUsername()))
+                continue;
+            if (contains(currentUser.getBlocked(), u.getUsername().trim()) != null) {
                     continue;
-                }
-                users.put(m.getSender(), u);
-                boolean friend = contains(currentUser.getFriends(), m.getSender().trim()) != null;
-                if (friend) {
-                    MessageUserBar bar = new MessageUserBar(currentUser, u, m.getMessage(), client, this, friend);
-                    bars.addFirst(bar);
-                } else {
-                    MessageUserBar bar = new MessageUserBar(currentUser, u, m.getMessage(), client, this, friend);
-                    bars.addLast(bar);
-                }
             }
+            boolean friend = contains(currentUser.getFriends(), u.getUsername().trim()) != null;
+            if (friend) {
+                MessageUserBar bar = new MessageUserBar(currentUser, u, message, client, this, friend);
+                if (message.equals(Constant.EMPTY_MESSAGE))
+                    friendEmptyBar.add(bar);
+                else
+                    friendMessageBar.add(bar);
+            } else {
+                MessageUserBar bar = new MessageUserBar(currentUser, u, message, client, this, friend);
+                if (message.equals(Constant.EMPTY_MESSAGE))
+                    unknownEmptyBar.add(bar);
+                else
+                    unknownMessageBar.add(bar);
+            }
+            friendMessageBar.addAll(friendEmptyBar);
+            friendMessageBar.addAll(unknownMessageBar);
+            friendMessageBar.addAll(unknownEmptyBar);
+            bars = friendMessageBar;
         }
         for (MessageUserBar bar : bars) {
             mainContent.add(bar);
         }
+    }
+
+    private String getMostRecentMessage(ArrayList<Message> messages, User user) {
+        for (Message message : messages) {
+            if (message.getSender().strip().equals(user.getUsername().strip())) {
+                return message.getMessage();
+            }
+        }
+        return Constant.EMPTY_MESSAGE;
     }
 
     private User contains(ArrayList<User> users, String user) {

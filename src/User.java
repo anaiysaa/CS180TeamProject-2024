@@ -149,10 +149,8 @@ public class User implements UserInterface {
         int n = this.getBlocked().length + 1;
         String[] newBlocked = new String[n];
         String[] blocked = getBlocked();
-        for (int i = 0; i < blocked.length; i++) {
-            newBlocked[i] = blocked[i];
-        }
-        newBlocked[n - 1] =  newUsername;
+        System.arraycopy(blocked, 0, newBlocked, 0, blocked.length);
+        newBlocked[n - 1] = newUsername;
         this.blocked = newBlocked;
     }
 
@@ -164,9 +162,7 @@ public class User implements UserInterface {
             return;
         }
         String[] newFriends = new String[this.friends.length + 1];
-        for (int i = 0; i < this.friends.length; i++) {
-            newFriends[i] = this.friends[i];
-        }
+        System.arraycopy(this.friends, 0, newFriends, 0, this.friends.length);
         newFriends[this.friends.length] = friendName;
         this.friends = newFriends;
     }
@@ -211,10 +207,9 @@ public class User implements UserInterface {
 
 
     public boolean equals(Object o) {
-        if (!(o instanceof User)) {
+        if (!(o instanceof User user)) {
             return false;
         }
-        User user = (User) o;
 
         return user.getUsername().equals(this.getUsername()) && user.getPassword().equals(this.getPassword());
     }

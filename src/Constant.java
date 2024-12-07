@@ -2,6 +2,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.PrintWriter;
 import java.util.ArrayList;
+
 /**
  * Constant
  * stores constants and changed ; and , use
@@ -19,6 +20,7 @@ public class Constant {
     public static final String ARRAY_SPLITTER = "~";
     public static final String USER_DB_FILEPATH = "Files/users.txt";
     public static final String MESSAGE_DB_FILEPATH = "Files/messages.txt";
+    public static final String EMPTY_MESSAGE = "No Message History";
 
     // To replace delimiter in DB
     public static void replaceUserCharacter(String path, char oldCharacter, char newCharacter) {

@@ -294,7 +294,7 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return true;
     }
 
-    public ArrayList<Message> getMessages(){
+    public ArrayList<Message> getMessages() {
         return this.messages;
     }
 }

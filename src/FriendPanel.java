@@ -3,6 +3,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+
 /**
  * FriendPanel
  * Displays friend list and allows users to
@@ -19,7 +20,7 @@ public class FriendPanel extends JPanel {
     private final JPanel panel = new JPanel();
     private final User current;
     private String[] friends;
-    private UserBar[] bars;
+    private final UserBar[] bars;
     private final JPanel menu = new JPanel();
     private final JPanel optionPanel = new JPanel();
     private final JButton back = new JButton("<-");
@@ -83,7 +84,7 @@ public class FriendPanel extends JPanel {
 
     private void searchHandler(String query) {
         User user = frame.getClient().getUser();
-        new UserSearchFrame(frame.getClient(), frame.getClient().searchUser(query),  user.getUsername(), user.getFriends(), true);
+        new UserSearchFrame(frame.getClient(), frame.getClient().searchUser(query), user.getUsername(), user.getFriends(), true);
     }
 
     private void handler() {
