@@ -205,14 +205,14 @@ public class Server implements Runnable {
                         //changes query and username to lowercase to display all matching letters regardless of lower/uppercase
                         for (User user : users) {
                             if (user.getUsername().toLowerCase().contains(query.toLowerCase())) {
-                                finalString += (user + "␝");
                                 matches.add(user);
                             }
                         }
-                        try {
-                            dos.writeUTF(finalString.substring(0, finalString.length() - 1) + "]");
-                        } catch (StringIndexOutOfBoundsException e) {
-                            dos.writeUTF("[]");
+
+                        dos.writeInt(matches.size());
+
+                        for (User user : matches) {
+                            dos.writeUTF(user + "␝");
                         }
                         dos.flush();
                     }
