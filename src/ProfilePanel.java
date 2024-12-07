@@ -115,7 +115,7 @@ public class ProfilePanel extends JPanel {
         uploadPhoto.setForeground(Color.white);
         uploadPhoto.setOpaque(true);
         uploadPhoto.setBorderPainted(false);
-        close.setBackground(Color.red);
+        close.setBackground(new Color(0x040F1B));
         close.setForeground(Color.white);
         close.setOpaque(true);
         close.setBorderPainted(false);
