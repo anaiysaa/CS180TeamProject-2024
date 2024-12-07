@@ -42,8 +42,8 @@ public class Client implements ClientInterface {
         System.out.println("Connected to server");
         while (running) {
             Scanner scanner = new Scanner(System.in);
-            System.out.println("Select Command");
-            System.out.println("1. Exit");
+            //System.out.println("Select Command");
+            //System.out.println("1. Exit");
             int command = scanner.nextInt();
 
             if (command == 1) {
@@ -176,8 +176,19 @@ public class Client implements ClientInterface {
             dos.writeUTF("searchUser");
             dos.writeUTF(query);
             dos.flush();
-            String data = dis.readUTF();
-            return convertUsers(data);
+            int len = dis.readInt();
+            String finalString = "[";
+
+            if (len == 0) {
+                return convertUsers("[]");
+            } else {
+                for (int i = 0; i < len; i++) {
+                    finalString += dis.readUTF();
+                }
+            }
+
+            finalString = finalString.substring(0, finalString.length() - 1) + "]";
+            return convertUsers(finalString);
         } catch (Exception e) {
             return null;
         }

@@ -270,17 +270,22 @@ public class ProfilePanel extends JPanel {
                 int imageWidth = image.getWidth(null);
                 int imageHeight = image.getHeight(null);
 
-                // Scale image  if height or width greater than 500 pixels
-                /*if (imageHeight > 100 && imageWidth > 100) {
-                    imageHeight = (int) (imageHeight * 0.5);
-                    imageWidth = (int) (imageWidth * 0.5);
-                } else if (imageHeight > 100) {
-                    imageHeight = (int) (imageHeight * 0.5);
-                } else if (imageWidth > 100) {
-                    imageWidth = (int) (imageWidth * 0.5);
-                }*/
+                // Scale image  if bytes are too many
 
-                Image resizedImage = image.getScaledInstance(imageWidth, imageHeight, Image.SCALE_DEFAULT);
+                // If the image is too large, scale it down
+                while (imageHeight > 300 || imageWidth > 300) {
+                    if (imageHeight > 300 && imageWidth > 300) {
+                        imageHeight = (int) (imageHeight * 0.9); // Decrease by 10%
+                        imageWidth = (int) (imageWidth * 0.9);
+                    } else if (imageHeight > 300) {
+                        imageHeight = (int) (imageHeight * 0.9);
+                    } else if (imageWidth > 300) {
+                        imageWidth = (int) (imageWidth * 0.9);
+                    }
+                }
+
+
+                    Image resizedImage = image.getScaledInstance(imageWidth, imageHeight, Image.SCALE_DEFAULT);
 
                 JPanel imagePanel = new JPanel() {
                     @Override

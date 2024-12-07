@@ -96,6 +96,7 @@ public class AuthPanel extends JPanel {
         xButton.setFont(new Font("Arial", Font.BOLD, 20));
         xButton.setMargin(new Insets(0, 0, 0, 20));
         xButton.setBorder(BorderFactory.createEmptyBorder());
+        xButton.setBackground(new Color(0x040F1B));
         titleLabel.setForeground(Color.WHITE);
         xButton.setForeground(Color.WHITE);
         xButton.setOpaque(false);
