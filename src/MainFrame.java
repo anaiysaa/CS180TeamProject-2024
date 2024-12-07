@@ -47,13 +47,17 @@ public class MainFrame extends JFrame {
         this.setVisible(true);
     }
 
+    public static void main(String[] args) {
+        new MainFrame();
+    }
+
     public void switchMenus(Menu menu, JPanel oldPanel) {
         if (menu.equals(Menu.MESSAGE))
             throw new RuntimeException("No User to Message");
         switchMenus(menu, oldPanel, null);
     }
-
-    public void switchMenus(Menu menu, JPanel oldPanel, String userToMessage) { // Call this with an enum when switching to next menu
+    // Call this with an enum when switching to next menu
+    public void switchMenus(Menu menu, JPanel oldPanel, String userToMessage) {
         switch (menu) {
             case AUTH -> {
                 this.setSize(350, 250);
@@ -70,7 +74,8 @@ public class MainFrame extends JFrame {
             case MESSAGE -> {
                 this.setSize(800, 800);
                 System.out.println("Switched to Message | User is: " + userToMessage);
-                ArrayList<User> containsUsername = client.searchUser(userToMessage); //gets all users with username that contains userToMessage string
+                ArrayList<User> containsUsername = client.searchUser(userToMessage);
+                //gets all users with username that contains userToMessage string
                 User recipient = null;
                 for (User user : containsUsername) { //find exact match
                     if (user.getUsername().equals(userToMessage)) {
@@ -78,7 +83,7 @@ public class MainFrame extends JFrame {
                         break;
                     }
                 }
-                switchHelper(oldPanel, new MessagesPanel(client.getUser(), recipient, client, this)); //TODO: Replace with new MessagePanel()
+                switchHelper(oldPanel, new MessagesPanel(client.getUser(), recipient, client, this));
             }
             case PROFILE -> {
                 this.setSize(800, 800);
@@ -121,9 +126,5 @@ public class MainFrame extends JFrame {
 
     public Client getClient() {
         return client;
-    }
-
-    public static void main(String[] args) {
-        new MainFrame();
     }
 }
