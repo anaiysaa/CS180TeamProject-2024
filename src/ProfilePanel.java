@@ -144,19 +144,19 @@ public class ProfilePanel extends JPanel {
         rightButtonPanel.add(Box.createVerticalGlue());
         rightButtonPanel.add(Box.createRigidArea(new Dimension(dimension, dimension)));
         rightButtonPanel.add(Box.createVerticalGlue());
-        logoutButton.setForeground(Color.lightGray);
+
         rightButtonPanel.add(showPassword);
-        showPassword.setForeground(Color.lightGray);
+
         rightButtonPanel.add(Box.createVerticalGlue());
         rightButtonPanel.add(Box.createRigidArea(new Dimension(dimension, dimension)));
         rightButtonPanel.add(Box.createVerticalGlue());
         rightButtonPanel.add(friendButton);
-        friendButton.setForeground(Color.lightGray);
+
         rightButtonPanel.add(Box.createVerticalGlue());
         rightButtonPanel.add(Box.createRigidArea(new Dimension(dimension, dimension)));
         rightButtonPanel.add(Box.createVerticalGlue());
         rightButtonPanel.add(blockButton);
-        blockButton.setForeground(Color.lightGray);
+
     }
 
     private void formatComponents() {
