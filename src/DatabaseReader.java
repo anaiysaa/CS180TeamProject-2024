@@ -256,8 +256,9 @@ public class DatabaseReader implements DatabaseReaderInterface {
         return true;
     }
 
-    public String[] toStringArray(String data) {
-        String[] parts = data.replace("[", "").replace("]", "").strip().split(",");
+    public String[] toStringArray(String data) { // Works
+        data = data.replace(",", Constant.ARRAY_SPLITTER);
+        String[] parts = data.replace("[", "").replace("]", "").split(Constant.ARRAY_SPLITTER);
         if (parts.length == 1 && parts[0].isEmpty()) // Because of String.split() functionality
             return new String[0];
         for (int i = 0; i < parts.length; i++) {
