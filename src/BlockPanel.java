@@ -12,6 +12,8 @@ public class BlockPanel extends JPanel {
     private final JPanel menu = new JPanel();
     private final JButton back = new JButton("<-");
     private final JButton close = new JButton("X");
+    private final JTextField searchBar = new JTextField("Add Friend");
+    private final JButton searchButton = new JButton("Search");
 
 
     public BlockPanel(User user, MainFrame frame) {
@@ -28,12 +30,18 @@ public class BlockPanel extends JPanel {
         // ActionListening
         close.addActionListener(action);
         back.addActionListener(action);
+        searchButton.addActionListener(action);
+        searchBar.addActionListener(action);
         createBlocked();
         menu.add(close, BorderLayout.EAST);
         menu.add(back, BorderLayout.WEST);
         this.add(menu, BorderLayout.NORTH);
         this.add(panel);
-        this.add(searchBar, BorderLayout.SOUTH);
+        JPanel lowerPanel = new JPanel();
+        lowerPanel.setLayout(new BoxLayout(lowerPanel, BoxLayout.X_AXIS));
+        lowerPanel.add(searchBar);
+        lowerPanel.add(searchButton);
+        this.add(lowerPanel, BorderLayout.SOUTH);
     }
 
     private void createBlocked() {
@@ -51,15 +59,16 @@ public class BlockPanel extends JPanel {
                 frame.exit();
             } else if (e.getSource().equals(back)) {
                 backHandler();
-            } else if (e.getSource().equals(searchBar)) {
-
+            } else if (e.getSource().equals(searchButton)) {
+                searchHandler(searchBar.getText());
             }
             panel.revalidate();
         }
     };
 
     private void searchHandler(String query) {
-
+        User user = frame.getClient().getUser();
+        new UserSearchFrame(frame.getClient(), frame.getClient().searchUser(query), user.getUsername(), user.getBlocked(), false);
     }
 
     private void backHandler() {
