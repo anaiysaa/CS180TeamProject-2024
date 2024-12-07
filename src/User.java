@@ -184,7 +184,7 @@ public class User implements UserInterface {
     }
 
     public void removeBlocked(String blockedName) {
-        removeFriend(blockedName.strip());
+//        removeFriend(blockedName.strip());
         if (!Arrays.asList(blocked).contains(blockedName))
             return;
         String[] newBlocked = new String[this.blocked.length - 1];

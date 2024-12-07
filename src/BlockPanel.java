@@ -70,17 +70,10 @@ public class BlockPanel extends JPanel {
                 frame.exit();
             } else if (e.getSource().equals(back)) {
                 backHandler();
-            } else if (e.getSource().equals(searchButton)) {
-                searchHandler(searchBar.getText());
             }
             panel.revalidate();
         }
     };
-
-    private void searchHandler(String query) {
-        User user = frame.getClient().getUser();
-        new UserSearchFrame(frame.getClient(), frame.getClient().searchUser(query), user.getUsername(), user.getBlocked(), false);
-    }
 
     private void backHandler() {
         frame.switchMenus(Menu.PROFILE, this, null);
