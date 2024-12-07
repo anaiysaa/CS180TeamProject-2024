@@ -443,26 +443,32 @@ public class MessagesPanel extends JPanel {
     }
 
 
-    //Used for testing
-    /*public static void main(String[] args) {
+    // Used for testing
+    // Tested with database as constructor variable
+    // (tabbed view changed now to instead connect with main frame)
+    /*
+    public static void main(String[] args) {
+        Thread  serverThread = new Thread(() -> {
+            Server.main(new String[]{"Files/users.txt", "Files/messages.txt"});
+        });
+        serverThread.start();
+
         User user = new User("JSmith123", "123456", new String[]{"TESTUSER", "CWhite99", "DGreen456"},
                 new String[]{"BBrown321", "FBlack22"});
         User user2 = new User("JDoe456", "123457", new String[]{"JSmith123", "CWhite99", "DGreen456"},
                 new String[]{"BBrown321", "FBlack22"});
 
         Client client = new Client();
-
+        MainFrame frame = new MainFrame();
         // test frame
         JFrame testFrame = new JFrame("MessagesPanel Test");
         testFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         testFrame.setSize(600, 800);
 
-        //Test one sides messaging view
-        //MessagesPanel messagesPanel = new MessagesPanel(user, user2, dbReader);
-        //testFrame.add(messagesPanel);
-
         //Two tabs to test message sending from both sides
         JTabbedPane tabbedPane = new JTabbedPane();
+
+
         MessagesPanel messagesPanelForUser1 = new MessagesPanel(user, user2, client);
         MessagesPanel messagesPanelForUser2 = new MessagesPanel(user2, user, client);
 
@@ -471,6 +477,10 @@ public class MessagesPanel extends JPanel {
 
         testFrame.add(tabbedPane);
         testFrame.setVisible(true);
-    }*/
 
+        //Test one sides messaging view
+        //MessagesPanel messagesPanel = new MessagesPanel(user, user2, dbReader);
+        //testFrame.add(messagesPanel);
+    }
+    */
 }

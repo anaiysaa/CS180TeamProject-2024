@@ -36,7 +36,6 @@ public class AuthPanel extends JPanel {
             } else {
                 userName = usernameField.getText();
                 password = String.valueOf(passwordField.getPassword());
-                System.out.println(password);
 
                 boolean loggedIn = client.login(userName, password);
                 if (loggedIn) {
