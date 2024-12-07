@@ -24,6 +24,7 @@ public class FriendPanel extends JPanel {
     private final JPanel menu = new JPanel();
     private final JButton back = new JButton("←");
     private final JButton close = new JButton("X");
+    private final JLabel title = new JLabel("Friends");
 
 
     public FriendPanel(User user, MainFrame frame) {
@@ -42,8 +43,10 @@ public class FriendPanel extends JPanel {
         close.addActionListener(action);
         back.addActionListener(action);
         createFriends();
+        menu.add(title, BorderLayout.CENTER);
         menu.add(close, BorderLayout.EAST);
         menu.add(back, BorderLayout.WEST);
+
 
         JPanel lowerPanel = new JPanel();
         lowerPanel.setLayout(new BoxLayout(lowerPanel, BoxLayout.X_AXIS));
@@ -57,6 +60,8 @@ public class FriendPanel extends JPanel {
         close.setForeground(Color.white);
         close.setOpaque(true);
         close.setBorderPainted(false);
+
+        title.setForeground(Color.white);
 
 
 

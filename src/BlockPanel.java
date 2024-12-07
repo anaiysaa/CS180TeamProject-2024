@@ -23,6 +23,8 @@ public class BlockPanel extends JPanel {
     private final JPanel menu = new JPanel();
     private final JButton back = new JButton("←");
     private final JButton close = new JButton("X");
+    private final JLabel title = new JLabel("Blocked");
+
 
 
     public BlockPanel(User user, MainFrame frame) {
@@ -42,6 +44,8 @@ public class BlockPanel extends JPanel {
         createBlocked();
         menu.add(close, BorderLayout.EAST);
         menu.add(back, BorderLayout.WEST);
+        menu.add(title, BorderLayout.CENTER);
+
         this.add(menu, BorderLayout.NORTH);
         this.add(panel);
         JPanel lowerPanel = new JPanel();
@@ -56,6 +60,8 @@ public class BlockPanel extends JPanel {
         back.setOpaque(false);
         back.setBorder(BorderFactory.createEmptyBorder());
         back.setPreferredSize(new Dimension(70, 30));
+
+        title.setForeground(Color.WHITE);
 
         close.setBackground(new Color(0x040F1B));
         close.setForeground(Color.white);
