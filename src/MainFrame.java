@@ -1,5 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
+import java.io.IOException;
 import java.util.ArrayList;
 
 import static java.lang.Thread.sleep;
@@ -116,6 +117,11 @@ public class MainFrame extends JFrame {
     }
 
     public static void main(String[] args) {
-        new MainFrame();
+        try {
+            new MainFrame();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Lost connection to server", "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }
 }
