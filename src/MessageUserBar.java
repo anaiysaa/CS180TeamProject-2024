@@ -43,25 +43,37 @@ public class MessageUserBar extends JPanel implements ActionListener{
 
         if (friend) {
             userButton.setBackground(new Color(0x99BDBD));
-
+            userButton.setOpaque(true);
+            userButton.setBorderPainted(false);
             friendBlockMenu.add(removeFriendButton, 0);
             removeFriendButton.addActionListener(this);
             removeFriendButton.setBackground(new Color(0xF5BDC6));
+            removeFriendButton.setOpaque(true);
+            removeFriendButton.setBorderPainted(false);
         }
         else {
             userButton.setBackground(new Color(0xF5BDC6));
+            userButton.setOpaque(true);
+            userButton.setBorderPainted(false);
             friendBlockMenu.add(addFriendButton, 0);
             addFriendButton.addActionListener(this);
             addFriendButton.setBackground(new Color(0x99BDBD));
+            addFriendButton.setOpaque(true);
+            addFriendButton.setBorderPainted(false);
+
         }
         friendBlockMenu.add(blockButton, 1);
 
         userButton.addActionListener(this);
         messageButton.addActionListener(this);
         messageButton.setBackground(new Color(0xFAF2DF));
+        messageButton.setOpaque(true);
+        messageButton.setBorderPainted(false);
         blockButton.addActionListener(this);
         blockButton.setBackground(new Color(0x040F1B));
         blockButton.setForeground(Color.WHITE);
+        blockButton.setOpaque(true);
+        blockButton.setBorderPainted(false);
     }
 
     public String getMessage() {
@@ -99,9 +111,11 @@ public class MessageUserBar extends JPanel implements ActionListener{
     }
     private void addFriendHandler() {
         userButton.setBackground(new Color(0x99BDBD));
+        userButton.setOpaque(true);
+        userButton.setBorderPainted(false);
 
         c.updateFriend(user.getUsername(), true);
-        originalUser.addFriend(user.getUsername().trim());
+        originalUser.addFriend(user.getUsername().strip());
         friendBlockMenu.remove(addFriendButton);
         friendBlockMenu.add(removeFriendButton, 0);
         removeFriendButton.addActionListener(this);
@@ -109,8 +123,11 @@ public class MessageUserBar extends JPanel implements ActionListener{
 
     private void removeFriendHandler() {
         userButton.setBackground(new Color(0xF5BDC6));
+        userButton.setOpaque(true);
+        userButton.setBorderPainted(false);
+
         c.updateFriend(user.getUsername(), false);
-        originalUser.removeFriend(user.getUsername().trim());
+        originalUser.removeFriend(user.getUsername().strip());
         friendBlockMenu.remove(removeFriendButton);
         friendBlockMenu.add(addFriendButton, 0);
         addFriendButton.addActionListener(this);

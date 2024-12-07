@@ -56,7 +56,7 @@ public class MessagesPanel extends JPanel{
         byte[] image = user2.decodeImage();
         if (image == null) { //set pfp to default pic
             try {
-                image = Files.readAllBytes(Paths.get("Files/sample_message_pic.jpg")); //right now is a pic of a dog but to be replaced
+                image = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg")); //right now is a pic of a dog but to be replaced
             } catch (IOException e) {
                 System.out.println("Error loading default image");
             }
@@ -143,11 +143,6 @@ public class MessagesPanel extends JPanel{
             JScrollBar verticalScrollBar = messagePane.getVerticalScrollBar();
             verticalScrollBar.setValue(verticalScrollBar.getMaximum());
         });
-
-        System.out.println("Messages Found:" + chatMessages.size());
-        for (int i = 0; i < chatMessages.size(); i++) {
-            System.out.println(chatMessages.get(i));
-        }
     }
 
     public void goBack (){
@@ -168,7 +163,7 @@ public class MessagesPanel extends JPanel{
                 int imageWidth = image.getWidth(null);
                 int imageHeight = image.getHeight(null);
 
-                // Scale image  if height or width greater than 500 pixels
+                // Scale image  if height or width greater than 100 pixels
                 if (imageHeight > 100 && imageWidth > 100) {
                     imageHeight = (int) (imageHeight * 0.1);
                     imageWidth = (int) (imageWidth * 0.1);

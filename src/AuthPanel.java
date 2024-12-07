@@ -103,6 +103,12 @@ public class AuthPanel extends JPanel {
         registerButton.setBackground(new Color(0xF5BDC6));
         registerButton.setFont(new Font("Arial", Font.BOLD, 15));
 
+        loginButton.setOpaque(true);
+        loginButton.setBorderPainted(false);
+        registerButton.setOpaque(true);
+        registerButton.setBorderPainted(false);
+
+
         buttonPanel.add(loginButton);
         buttonPanel.add(registerButton);
 
