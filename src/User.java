@@ -128,7 +128,7 @@ public class User implements UserInterface {
     }
 
     public String getUsername() {
-        return username.trim();
+        return username.strip();
     }
 
     public void setUsername(String newUsername) {
@@ -169,7 +169,7 @@ public class User implements UserInterface {
     }
 
     public void removeFriend(String friendName) {
-        if (!Arrays.asList(friends).contains(friendName.trim())) {
+        if (!Arrays.asList(friends).contains(friendName.strip())) {
             System.err.println("Could not find friend to remove");
             return;
         }
