@@ -253,11 +253,11 @@ public class DatabaseReader implements DatabaseReaderInterface {
     }
 
     public String[] toStringArray(String data) {
-        String[] parts = data.replace("[", "").replace("]", "").trim().split(",");
+        String[] parts = data.replace("[", "").replace("]", "").strip().split(",");
         if (parts.length == 1 && parts[0].isEmpty()) // Because of String.split() functionality
             return new String[0];
         for (int i = 0; i < parts.length; i++) {
-            parts[i] = parts[i].trim();
+            parts[i] = parts[i].strip();
         }
         return parts;
     }
