@@ -19,13 +19,24 @@ public class FriendPanel extends JPanel {
     private final MainFrame frame;
     private final JPanel panel = new JPanel();
     private final User current;
-    private final String[] friends;
     private final UserBar[] bars;
     private final JPanel menu = new JPanel();
     private final JButton back = new JButton("←");
     private final JButton close = new JButton("X");
     private final JLabel title = new JLabel("Friends");
-
+    ActionListener action = new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            //Closes GUI
+            if (e.getSource().equals(close)) {
+                frame.exit();
+            } else if (e.getSource().equals(back)) {
+                backHandler();
+            }
+            panel.revalidate();
+        }
+    };
+    private String[] friends;
 
     public FriendPanel(User user, MainFrame frame) {
         this.frame = frame;
@@ -86,20 +97,6 @@ public class FriendPanel extends JPanel {
             panel.add(bars[i]);
         }
     }
-
-    ActionListener action = new ActionListener() {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            //Closes GUI
-            if (e.getSource().equals(close)) {
-                frame.exit();
-            } else if (e.getSource().equals(back)) {
-                backHandler();
-            }
-            panel.revalidate();
-        }
-    };
-
 
     private void backHandler() {
         frame.switchMenus(Menu.PROFILE, this, null);

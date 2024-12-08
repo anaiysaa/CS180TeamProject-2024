@@ -22,9 +22,22 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 
 public class DatabaseReaderTests {
-    private DatabaseReader dbReader;
     private final String usersTestFile = "Files/test_users.txt";
     private final String messagesTestFile = "Files/test_messages.txt";
+    private DatabaseReader dbReader;
+
+    public static void main(String[] args) throws IOException {
+        DatabaseReaderTests test = new DatabaseReaderTests();
+        test.setUp();
+        test.testConstructorDefaults();
+        test.testReadUsers();
+        test.testReadMessages();
+        test.testWriteMessages();
+        test.testWriteUsers();
+        test.testAddMessage();
+        test.testAddUser();
+        test.testDeleteMessages();
+    }
 
     @BeforeEach
     void setUp() throws IOException {
@@ -221,20 +234,6 @@ public class DatabaseReaderTests {
 
             assertTrue(deleted, "Message with id 1 should not exist after deletion");
         }
-    }
-
-
-    public static void main(String[] args) throws IOException {
-        DatabaseReaderTests test = new DatabaseReaderTests();
-        test.setUp();
-        test.testConstructorDefaults();
-        test.testReadUsers();
-        test.testReadMessages();
-        test.testWriteMessages();
-        test.testWriteUsers();
-        test.testAddMessage();
-        test.testAddUser();
-        test.testDeleteMessages();
     }
 
     void testEncodeDecodePhoto() {

@@ -80,7 +80,8 @@ public class DatabaseReader implements DatabaseReaderInterface {
                 if (friends.charAt(0) == Constant.ARRAY_SPLITTER.toCharArray()[0])
                     friends = friends.substring(1);
                 String blocked = Arrays.toString(myUser.getBlocked()).replace(", ", Constant.ARRAY_SPLITTER);
-                String userString = myUser.getUsername() + Constant.SPLITTER + myUser.getPassword() + Constant.SPLITTER + myUser.getImage() +
+                String userString = myUser.getUsername() + Constant.SPLITTER + myUser.getPassword() +
+                        Constant.SPLITTER + myUser.getImage() +
                         Constant.SPLITTER + friends + Constant.SPLITTER + blocked;
                 pw.println(userString);
                 pw.flush();
@@ -160,7 +161,8 @@ public class DatabaseReader implements DatabaseReaderInterface {
         try (PrintWriter pw = new PrintWriter(new FileOutputStream(this.messageDatabasePath))) {
             for (Message message : messages) {
                 String messageString = message.getId() + Constant.SPLITTER + message.getSender() + Constant.SPLITTER
-                        + message.getReceiver() + Constant.SPLITTER + message.getMessage() + Constant.SPLITTER + message.getPhoto();
+                        + message.getReceiver() + Constant.SPLITTER + message.getMessage() + Constant.SPLITTER +
+                        message.getPhoto();
                 pw.println(messageString);
                 pw.flush();
             }

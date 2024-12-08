@@ -24,20 +24,30 @@ import java.util.Arrays;
  * @version December 6 2024
  */
 public class ViewUser extends JPanel {
-    private final User user;
-    private JPanel leftLabelPanel = new JPanel();
-    private JPanel rightButtonPanel = new JPanel();
     private final JPanel buttonsPanel = new JPanel();
     private final JPanel finalPanel = new JPanel();
     private final JPanel imagePanel = new JPanel();
+    private final JButton back = new JButton("←");
+    private final JButton close = new JButton("X");
+    private final MainFrame frame;
+    // Action Listener
+    ActionListener action = new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            if (e.getSource().equals(back)) {
+                handleBack();
+            } else if (e.getSource().equals(close)) {
+                frame.exit();
+            }
+        }
+    };
+    private User user;
+    private JPanel leftLabelPanel = new JPanel();
+    private JPanel rightButtonPanel = new JPanel();
     private ImageIcon icon = new ImageIcon();
     private JLabel iconLabel;
     private JPanel topMenu;
-    private final JButton back = new JButton("←");
-    private final JButton close = new JButton("X");
     private JLabel username;
-    private final MainFrame frame;
-
 
     public ViewUser(User user, MainFrame frame) {
         this.frame = frame;
@@ -167,20 +177,8 @@ public class ViewUser extends JPanel {
         imagePanel.add(iconLabel);
     }
 
-
-    // Action Listener
-    ActionListener action = new ActionListener() {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            if (e.getSource().equals(back)) {
-                handleBack();
-            } else if (e.getSource().equals(close)) {
-                frame.exit();
-            }
-        }
-    };
-
     private void handleBack() {
-        SwingUtilities.invokeLater(() -> frame.switchMenus(Menu.MAIN, this, null));
+        SwingUtilities.invokeLater(() -> frame.switchMenus(Menu.MAIN,
+                this, null));
     }
 }

@@ -27,11 +27,10 @@ public class MainPanel extends JPanel implements ActionListener {
 
     private final MainFrame window;
     private final Client client;
-    private User currentUser;
-
     private final JButton profileButton = new JButton("Profile");
     private final JButton xButton = new JButton("X");
     private final JTextField searchBar = new JTextField("Search Here:");
+    private User currentUser;
     private JButton friendsOnly;
     private boolean friendsOnlyDisplay;
 
