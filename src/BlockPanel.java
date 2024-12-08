@@ -26,7 +26,6 @@ public class BlockPanel extends JPanel {
     private final JLabel title = new JLabel("Blocked");
 
 
-
     public BlockPanel(User user, MainFrame frame) {
         this.frame = frame;
         current = user;

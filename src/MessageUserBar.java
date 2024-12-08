@@ -52,6 +52,8 @@ public class MessageUserBar extends JPanel implements ActionListener {
     private void initializeButtons() {
         this.add(userButton, BorderLayout.WEST);
         this.add(messageButton, BorderLayout.CENTER);
+        addFriendButton.setBackground(new Color(0x99BDBD));
+        removeFriendButton.setBackground(new Color(0xF5BDC6));
 
         if (friend) {
             userButton.setBackground(new Color(0x99BDBD));

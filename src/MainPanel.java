@@ -38,7 +38,7 @@ public class MainPanel extends JPanel implements ActionListener {
     private ArrayList<Message> receivedMessages;
     private ArrayList<MessageUserBar> bars = new ArrayList<>();
 
-    private ArrayList<User> users = new ArrayList<>();
+    private final ArrayList<User> users = new ArrayList<>();
 
     public MainPanel(MainFrame window, Client client) {
         this.client = client;
@@ -101,7 +101,7 @@ public class MainPanel extends JPanel implements ActionListener {
         menuBar.add(centerPanel, BorderLayout.CENTER);
 
         // Set up the main content area
-        mainContent.setLayout(new GridLayout(10,2));
+        mainContent.setLayout(new GridLayout(10, 2));
         mainContent.setBackground(new Color(0xFAF2DF));
 
         // Wrap mainContent in JScrollPane
@@ -259,7 +259,7 @@ public class MainPanel extends JPanel implements ActionListener {
         } else if (e.getSource().equals(xButton)) {
             client.exit();
             window.dispose();
-        }  else if (e.getSource().equals(friendsOnly)) {
+        } else if (e.getSource().equals(friendsOnly)) {
             toggleFriendsOnly();
         }
         this.revalidate();

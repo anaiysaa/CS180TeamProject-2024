@@ -8,7 +8,7 @@ run in test files.
 ## Submission
 
 Shay Manor - Submitted Code Vocareum workspace
-Anaisyaa Deswal - Presentation and Report
+Anaiysaa Deswal - Submitted Presentation and Report
 
 ## Project Description
 
@@ -30,12 +30,13 @@ classes. The read methods take in a txt files and add
 each user or message to an arrayList. This array list can be written out with the write methods to different txt files.
 Add user and add message methods have been implemented to allow new user registration and update the message list when
 new messages are sent.
+
 A delete message method has also been implemented to take in a message ID and find a matching message to delete it.
 Message Ids are tracked using a static atomic integer allowing a new ID for each message ever sent. Several overloaded
 add methods have been implemented to account for different possible inputs. It also has a connected test file. New support
 for photo messaging has been implemented into this method using encode and decode photo methods.
-The readMessages method has also been updated based on phase 1 grading to not read messages if the reciver
-has blocked the sender. The method does not check if the reciever and sender are friends, instead that will be checked in the GUI 
+The readMessages method has also been updated based on phase 1 grading to not read messages if the receiver
+has blocked the sender. The method does not check if the receiver and sender are friends, instead that will be checked in the GUI 
 and display messages differently, but still read the message even if they are not friends (similar to instagram).
 
 Message:
@@ -44,7 +45,7 @@ a photo. The unique ID is based on the database reader's static atomic integer t
 in order to correctly print information contained in the message. Class relation includes the databaseReader (previously
 explained) and its test file. This method has been updated to include getter and setter methods for photo data and encode and
 decode methods. When a message encodes data, it can be passed in as either an encoded string
-of a byte[] array that is then encoded. If a messege doesn't have a photo it stores a string "None", that will
+of a byte[] array that is then encoded. If a message doesn't have a photo it stores a string "None", that will
 be used to ignore photo display in the GUI.
 
 User:
@@ -87,11 +88,38 @@ All (non GUI) classes have a connected interface that established expected field
 - ClientInterface
 - GUI Info:
 
-  Our GUI operates in on the Main Frame starts on the AuthPanel which then allows a login or a register.
-  Login finds the user in the database while register adds a new user to the database. One that field is completed
-  the Main Panel is displayed. From the main panel, made up of UserBars,  you can add and block which updates the arrays of the
-  corresponding value  and removes the user or changes them to green. You can click on the message and that leads to the
-  MessagePanel. This uses  message bars display each message in the users message database with that other user. All
-  these GUIs have back arrows and x button that behave as expected. Going back to the mainframe you can go to the profile
-  panel which displays profile information. From this the friend and block panels are accessibility listing out users in those
-  arrays and allowing for unblocking and unfriending.
+GUI Design:
+- MainFrame:
+    The main frame runs all of our panels and allows for a smooth switch between panels to connect each aspect 
+    of the GUI. The Main frame also creates the client object that then connects to server and is sent on its own thread. 
+    The main frame starts the program on the AuthPanel
+
+- AuthPanel:
+    The AuthPanel is the first panel of the GUI, prompting users to enter a username/password, then click either the login
+    button or register button to create an account or log in to an existing on. The panel will also return an error message
+    if the user's password is incorrect, and prompt them to try again or register if the account does not exist.
+
+- MainPanel/ViewUser/MessageUserbar:
+  When successfully logged in, the MainFrame switches to the main panel, which displays other user profiles (ViewUser panel),
+    their messages and their friend status. We chose to implement a main menu bar at the top, where users can alter their display by selecting
+    whether they want to only see messages from friends, or if they want to see messages from everyone. The top menu bar also
+    has a button that switches to the profile display page as well as an exit button. The top menu also has a search bar, allowing
+    users to search and message new users. 
+    The main display of the panel shows user profile bars (made as MessageUserBars), placing friends at the top and non-friended profile messages at the bottom.
+    Blocked users are not displayed and do not popup regardless of the 'friend only / show everyone' toggle or search. These bars also have buttons to add, remove, block, or view the user profile, allowing for a streamlined easy way to 
+    change who you want displayed on your main page. Pressing the middle button that displays the last sent message from 
+    a profile opens up the message panel
+
+- MessagesPanel:
+  The message panel displays the username and profile picture of the person you are chatting with. We also implemented a 
+    scrollable chat log display, where users can scroll back to see past messages, press the x button next to messages to delete
+    them, and send messages with the bottom bar. The bottom bar has a text box and send button to send messages. The GUI checks
+    for updates every 2 seconds, so it immediately displays any new sent and received messages. It does the same for photo messages
+    sent with the upload photo button. We also implemented confirmation panels along with the upload photo button and delete buttons.
+    Users can also use the back button to return to the mainPanel, or exit with the x button
+
+- ProfilePanel/FriendPanel/BlockPanel: 
+     Going back to the mainframe you can go to the profile panel which displays profile information, including profile pictures, 
+       username, and password. This panel also has friend and block buttons, that open their respective panels and display
+       lists of users in those arrays and allowing for unblocking and unfriending. There is also an upload photo button, 
+        which allows users to upload their own personal profile photo, replacing the default picture displayed.

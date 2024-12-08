@@ -19,7 +19,7 @@ public class FriendPanel extends JPanel {
     private final MainFrame frame;
     private final JPanel panel = new JPanel();
     private final User current;
-    private String[] friends;
+    private final String[] friends;
     private final UserBar[] bars;
     private final JPanel menu = new JPanel();
     private final JButton back = new JButton("←");
@@ -62,7 +62,6 @@ public class FriendPanel extends JPanel {
         close.setBorderPainted(false);
 
         title.setForeground(Color.white);
-
 
 
         // Back Button

@@ -24,7 +24,7 @@ import java.util.Arrays;
  * @version December 6 2024
  */
 public class ViewUser extends JPanel {
-    private User user;
+    private final User user;
     private JPanel leftLabelPanel = new JPanel();
     private JPanel rightButtonPanel = new JPanel();
     private final JPanel buttonsPanel = new JPanel();
@@ -104,7 +104,6 @@ public class ViewUser extends JPanel {
         close.setBorderPainted(false);
 
 
-
         // Back Button
         back.setFont(new Font("Arial", Font.BOLD, 40));
         back.setMargin(new Insets(0, 0, 0, 0));
@@ -113,8 +112,6 @@ public class ViewUser extends JPanel {
         back.setOpaque(false);
         back.setBorder(BorderFactory.createEmptyBorder());
         back.setPreferredSize(new Dimension(70, 30));
-
-
 
 
         topMenu.add(back, BorderLayout.WEST);

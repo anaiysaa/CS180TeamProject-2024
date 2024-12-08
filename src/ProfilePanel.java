@@ -123,8 +123,7 @@ public class ProfilePanel extends JPanel {
         close.setOpaque(true);
         close.setBorderPainted(false);
 
-        
-        
+
         // Back Button
         back.setFont(new Font("Arial", Font.BOLD, 40));
         back.setMargin(new Insets(0, 0, 0, 0));
@@ -133,8 +132,6 @@ public class ProfilePanel extends JPanel {
         back.setOpaque(false);
         back.setBorder(BorderFactory.createEmptyBorder());
         back.setPreferredSize(new Dimension(70, 30));
-
-
 
 
         topMenu.add(back, BorderLayout.WEST);
@@ -290,7 +287,7 @@ public class ProfilePanel extends JPanel {
                 }
 
 
-                    Image resizedImage = image.getScaledInstance(imageWidth, imageHeight, Image.SCALE_DEFAULT);
+                Image resizedImage = image.getScaledInstance(imageWidth, imageHeight, Image.SCALE_DEFAULT);
 
                 JPanel imagePanel = new JPanel() {
                     @Override
