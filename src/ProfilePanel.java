@@ -24,29 +24,65 @@ import java.util.Arrays;
  * @version December 6 2024
  */
 public class ProfilePanel extends JPanel {
-    private User current;
     private final JButton showPassword = new JButton("Show Password");
-    private JLabel password = new JLabel();
-    private JPanel leftLabelPanel = new JPanel();
-    private JPanel rightButtonPanel = new JPanel();
     private final JPanel buttonsPanel = new JPanel();
     private final JPanel finalPanel = new JPanel();
     private final JPanel imagePanel = new JPanel();
-    private ImageIcon icon = new ImageIcon();
-    private JLabel iconLabel;
     private final JButton friendButton = new JButton("+");
     private final StringBuilder abstractPass = new StringBuilder();
     private final JButton blockButton = new JButton("+");
     private final JButton uploadPhoto = new JButton("Upload Photo");
-    private JPanel topMenu;
     private final JButton back = new JButton("←");
     private final JButton close = new JButton("X");
     private final JButton logoutButton = new JButton("Logout");
+    private final MainFrame frame;
+    private User current;
+    private JLabel password = new JLabel();
+    private JPanel leftLabelPanel = new JPanel();
+    private JPanel rightButtonPanel = new JPanel();
+    private ImageIcon icon = new ImageIcon();
+    private JLabel iconLabel;
+    // Action Listener
+    ActionListener action = new ActionListener() {
+        int count = 0;
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            //Show and Hide Password
+            if (e.getSource() == showPassword) {
+
+                if (count % 2 == 0) {
+                    password.setText("Password: " + current.getPassword());
+                    showPassword.setText("Hide Password");
+
+                } else {
+                    password.setText("Password: " + abstractPass);
+                    showPassword.setText("Show Password");
+                    showPassword.setFont(new Font("Arial", Font.PLAIN, 18));
+
+                }
+                count++;
+            }
+            // Goes to Friend Page
+            if (e.getSource().equals(friendButton)) {
+                handleFriends();
+            } else if (e.getSource().equals(blockButton)) {
+                handleBlocked();
+            } else if (e.getSource().equals(back)) {
+                handleBack();
+            } else if (e.getSource().equals(close)) {
+                frame.exit();
+            } else if (e.getSource().equals(logoutButton)) {
+                logoutHandler();
+            } else if (e.getSource().equals(uploadPhoto)) {
+                uploadPhotoHandler();
+            }
+        }
+    };
+    private JPanel topMenu;
     private JLabel username;
     private JLabel blocked;
     private JLabel friends;
-    private final MainFrame frame;
-
 
     public ProfilePanel(User user, MainFrame frame) {
         this.frame = frame;
@@ -123,8 +159,7 @@ public class ProfilePanel extends JPanel {
         close.setOpaque(true);
         close.setBorderPainted(false);
 
-        
-        
+
         // Back Button
         back.setFont(new Font("Arial", Font.BOLD, 40));
         back.setMargin(new Insets(0, 0, 0, 0));
@@ -133,8 +168,6 @@ public class ProfilePanel extends JPanel {
         back.setOpaque(false);
         back.setBorder(BorderFactory.createEmptyBorder());
         back.setPreferredSize(new Dimension(70, 30));
-
-
 
 
         topMenu.add(back, BorderLayout.WEST);
@@ -225,49 +258,11 @@ public class ProfilePanel extends JPanel {
         imagePanel.repaint();
     }
 
-
-    // Action Listener
-    ActionListener action = new ActionListener() {
-        int count = 0;
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            //Show and Hide Password
-            if (e.getSource() == showPassword) {
-
-                if (count % 2 == 0) {
-                    password.setText("Password: " + current.getPassword());
-                    showPassword.setText("Hide Password");
-
-                } else {
-                    password.setText("Password: " + abstractPass);
-                    showPassword.setText("Show Password");
-                    showPassword.setFont(new Font("Arial", Font.PLAIN, 18));
-
-                }
-                count++;
-            }
-            // Goes to Friend Page
-            if (e.getSource().equals(friendButton)) {
-                handleFriends();
-            } else if (e.getSource().equals(blockButton)) {
-                handleBlocked();
-            } else if (e.getSource().equals(back)) {
-                handleBack();
-            } else if (e.getSource().equals(close)) {
-                frame.exit();
-            } else if (e.getSource().equals(logoutButton)) {
-                logoutHandler();
-            } else if (e.getSource().equals(uploadPhoto)) {
-                uploadPhotoHandler();
-            }
-        }
-    };
-
     private void uploadPhotoHandler() {
         JFileChooser fileChooser = new JFileChooser();
         fileChooser.setDialogTitle("Select a photo");
-        fileChooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Image files", "jpg", "png", "gif", "bmp"));
+        fileChooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Image files",
+                "jpg", "png", "gif", "bmp"));
 
         int result = fileChooser.showOpenDialog(null);
 
@@ -293,7 +288,7 @@ public class ProfilePanel extends JPanel {
                 }
 
 
-                    Image resizedImage = image.getScaledInstance(imageWidth, imageHeight, Image.SCALE_DEFAULT);
+                Image resizedImage = image.getScaledInstance(imageWidth, imageHeight, Image.SCALE_DEFAULT);
 
                 JPanel imagePanel = new JPanel() {
                     @Override
@@ -348,7 +343,8 @@ public class ProfilePanel extends JPanel {
 
             } catch (IOException e) {
                 e.printStackTrace();
-                JOptionPane.showMessageDialog(null, "Failed to load image.", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(null, "Failed to load image.", "Error",
+                        JOptionPane.ERROR_MESSAGE);
             }
         }
     }
@@ -359,11 +355,13 @@ public class ProfilePanel extends JPanel {
     }
 
     private void handleBack() {
-        SwingUtilities.invokeLater(() -> frame.switchMenus(Menu.MAIN, this, null));
+        SwingUtilities.invokeLater(() -> frame.switchMenus(Menu.MAIN, this,
+                null));
     }
 
     private void handleBlocked() {
-        SwingUtilities.invokeLater(() -> frame.switchMenus(Menu.BLOCKED, this, null));
+        SwingUtilities.invokeLater(() -> frame.switchMenus(Menu.BLOCKED, this,
+                null));
     }
 
     public void handleFriends() {

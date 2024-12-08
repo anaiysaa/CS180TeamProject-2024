@@ -65,7 +65,7 @@ public class UserTests {
 
     @Test
     void testToString() {
-        String expected = "JSmith123␞123456␞None␞[AliceJ, CWhite99, DGreen456]␞[BBrown321, FBlack22]";
+        String expected = "JSmith123␞123456␞None␞[AliceJ␟CWhite99␟DGreen456]␞[BBrown321␟FBlack22]";
         assertEquals(expected, user.toString(), "toString should match the expected format");
     }
 

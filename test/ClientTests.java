@@ -27,12 +27,12 @@ import static org.junit.jupiter.api.Assertions.*;
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class ClientTests {
 
-    private static Thread serverThread;
     private static final int SERVER_PORT = 9999;
-    private final Client c = new Client();
     private static final DatabaseReader DB_READER = new DatabaseReader("Files/test_users.txt", "Files/test_messages.txt");
     private static final String userPath = "Files/test_users.txt";
     private static final String messagePath = "Files/test_messages.txt";
+    private static Thread serverThread;
+    private final Client c = new Client();
 
     @BeforeAll
     static void startServer() {

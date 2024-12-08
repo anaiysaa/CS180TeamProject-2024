@@ -30,8 +30,8 @@ public class MessagesPanel extends JPanel {
     private final Client client;
     private final User user;
     private final User user2;
-    private DatabaseReader DB_READER;
     private final JTextField textMessageField;
+    private DatabaseReader DB_READER;
     private JScrollPane messagePane;
     private ArrayList<Message> chatMessages;
 
@@ -74,8 +74,9 @@ public class MessagesPanel extends JPanel {
 
         byte[] image = user2.decodeImage();
         if (image == null) { //set pfp to default pic
+            //right now is a pic of a dog but to be replaced
             try {
-                image = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg")); //right now is a pic of a dog but to be replaced
+                image = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg"));
             } catch (IOException e) {
                 System.out.println("Error loading default image");
             }
@@ -89,7 +90,8 @@ public class MessagesPanel extends JPanel {
 
         JPanel centerPanel = new JPanel();
         centerPanel.setBackground(new Color(0x040F1B));
-        centerPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 20, 10));  // Center userLabel and imageLabel
+        // Center userLabel and imageLabel
+        centerPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 20, 10));
         centerPanel.add(imageLabel);
         centerPanel.add(userLabel);
 
@@ -183,7 +185,8 @@ public class MessagesPanel extends JPanel {
     public void sendPhotoMessage() {
         JFileChooser fileChooser = new JFileChooser();
         fileChooser.setDialogTitle("Select a photo");
-        fileChooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Image files", "jpg", "png", "gif", "bmp"));
+        fileChooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Image files",
+                "jpg", "png", "gif", "bmp"));
 
         int result = fileChooser.showOpenDialog(null);
 
@@ -216,7 +219,8 @@ public class MessagesPanel extends JPanel {
                     }
                 };
 
-                imagePanel.setPreferredSize(new Dimension(resizedImage.getWidth(null), resizedImage.getHeight(null)));
+                imagePanel.setPreferredSize(new Dimension(resizedImage.getWidth(null),
+                        resizedImage.getHeight(null)));
 
                 // Create the confirmation dialog
                 int option = JOptionPane.showConfirmDialog(
@@ -231,7 +235,8 @@ public class MessagesPanel extends JPanel {
                     // User confirmed to send the photo
 
                     // Convert Image to BufferedImage
-                    BufferedImage bufferedImage = new BufferedImage(imageWidth, imageHeight, BufferedImage.TYPE_INT_RGB);
+                    BufferedImage bufferedImage = new BufferedImage(imageWidth, imageHeight,
+                            BufferedImage.TYPE_INT_RGB);
                     Graphics2D g = bufferedImage.createGraphics();
                     g.drawImage(resizedImage, 0, 0, null);
                     g.dispose();
@@ -260,7 +265,8 @@ public class MessagesPanel extends JPanel {
 
             } catch (IOException e) {
                 e.printStackTrace();
-                JOptionPane.showMessageDialog(null, "Failed to load image.", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(null, "Failed to load image.", "Error",
+                        JOptionPane.ERROR_MESSAGE);
             }
 
         }

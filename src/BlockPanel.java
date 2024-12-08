@@ -24,8 +24,18 @@ public class BlockPanel extends JPanel {
     private final JButton back = new JButton("←");
     private final JButton close = new JButton("X");
     private final JLabel title = new JLabel("Blocked");
-
-
+    ActionListener action = new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            //Closes GUI
+            if (e.getSource().equals(close)) {
+                frame.exit();
+            } else if (e.getSource().equals(back)) {
+                backHandler();
+            }
+            panel.revalidate();
+        }
+    };
 
     public BlockPanel(User user, MainFrame frame) {
         this.frame = frame;
@@ -78,19 +88,6 @@ public class BlockPanel extends JPanel {
             panel.add(bars[i]);
         }
     }
-
-    ActionListener action = new ActionListener() {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            //Closes GUI
-            if (e.getSource().equals(close)) {
-                frame.exit();
-            } else if (e.getSource().equals(back)) {
-                backHandler();
-            }
-            panel.revalidate();
-        }
-    };
 
     private void backHandler() {
         frame.switchMenus(Menu.PROFILE, this, null);
