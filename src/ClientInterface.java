@@ -28,6 +28,16 @@ interface ClientInterface {
 
     User getUser();
 
+    String encodeData(byte[] photoBytes);
+
+    byte[] decodePhoto(String photo);
+
+    boolean updateBlocked(String blocked, boolean add);
+
+    boolean updateFriend(String friend, boolean add);
+
+    boolean logout();
+
     User stringToUserHelper(String rawUserData);
 
     ArrayList<User> convertUsers(String rawData);

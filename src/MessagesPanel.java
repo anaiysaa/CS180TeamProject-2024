@@ -204,7 +204,7 @@ public class MessagesPanel extends JPanel {
                         imageWidth = (int) (imageWidth * 0.9);
                     } else if (imageHeight > 100) {
                         imageHeight = (int) (imageHeight * 0.9);
-                    } else if (imageWidth > 100) {
+                    } else {
                         imageWidth = (int) (imageWidth * 0.9);
                     }
                 }
@@ -285,12 +285,11 @@ public class MessagesPanel extends JPanel {
         } else {  //if size is same, check message IDs for new/deleted messages
             boolean messageMatched = false;
 
-            for (int i = 0; i < updatedChatHistory.size(); i++) {
+            for (Message message : updatedChatHistory) {
                 messageMatched = false;
-                Message newMessage = updatedChatHistory.get(i);
-                int updatedMessageID = newMessage.getId();
-                for (int j = 0; j < chatMessages.size(); j++) {
-                    int messageID = chatMessages.get(j).getId();
+                int updatedMessageID = message.getId();
+                for (Message chatMessage : chatMessages) {
+                    int messageID = chatMessage.getId();
                     if (messageID == updatedMessageID) {
                         messageMatched = true;
                         break;
@@ -396,9 +395,6 @@ public class MessagesPanel extends JPanel {
         ArrayList<Message> allMessages = new ArrayList<>();
         allMessages.addAll(messages[0]);
         allMessages.addAll(messages[1]);
-        if (allMessages == null) {
-            return null;
-        }
 
         // filter Messages for only this sender and receiver
         ArrayList<Message> Messages = new ArrayList<>();

@@ -1,4 +1,5 @@
 import java.util.Base64;
+import java.util.Objects;
 
 /**
  * Message
@@ -41,11 +42,7 @@ public class Message implements MessageInterface {
         this.sender = sender;
         this.receiver = receiver;
         this.message = message;
-        if (photo == null) {
-            this.photo = "None";
-        } else {
-            this.photo = photo;
-        }
+        this.photo = Objects.requireNonNullElse(photo, "None");
 
     }
 
@@ -67,12 +64,7 @@ public class Message implements MessageInterface {
         this.sender = sender;
         this.receiver = receiver;
         this.message = message;
-        if (photo == null) {
-            this.photo = "None";
-        } else {
-            this.photo = photo;
-        }
-
+        this.photo = Objects.requireNonNullElse(photo, "None");
     }
 
 

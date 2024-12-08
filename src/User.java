@@ -1,5 +1,6 @@
 import java.util.Arrays;
 import java.util.Base64;
+import java.util.Objects;
 
 /**
  * User
@@ -82,12 +83,12 @@ public class User implements UserInterface {
     public String toString() {
         String s = "%s;%s;%s;%s;%s".replace(";", Constant.SPLITTER);
         String imageOut;
-        if (image == null) {
-            imageOut = "None";
-        } else {
-            imageOut = image;
-        }
-        return String.format(s, username, password, imageOut, Arrays.toString(friends).replace(", ", Constant.ARRAY_SPLITTER), Arrays.toString(blocked).replace(", ", Constant.ARRAY_SPLITTER));
+        imageOut = Objects.requireNonNullElse(image, "None");
+
+        String friend = Arrays.toString(friends).replace(", ", Constant.ARRAY_SPLITTER);
+        String block = Arrays.toString(blocked).replace(", ", Constant.ARRAY_SPLITTER);
+
+        return String.format(s, username, password, imageOut, friend, block);
     }
 
     public String[] getBlocked() {

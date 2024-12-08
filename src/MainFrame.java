@@ -58,24 +58,22 @@ public class MainFrame extends JFrame {
             throw new RuntimeException("No User to Message");
         switchMenus(menu, oldPanel, null);
     }
+
     // Call this with an enum when switching to next menu
     public void switchMenus(Menu menu, JPanel oldPanel, String userToMessage) {
         switch (menu) {
             case AUTH -> {
                 this.setSize(350, 250);
-                System.out.println("Switched to Auth");
                 authPanel = new AuthPanel(this, client);
                 switchHelper(oldPanel, authPanel);
             }
             case MAIN -> {
                 this.setSize(800, 800);
-                System.out.println("Switched to Main");
                 mainPanel = new MainPanel(this, client);
                 switchHelper(oldPanel, mainPanel);
             }
             case MESSAGE -> {
                 this.setSize(800, 800);
-                System.out.println("Switched to Message | User is: " + userToMessage);
                 ArrayList<User> containsUsername = client.searchUser(userToMessage);
                 //gets all users with username that contains userToMessage string
                 User recipient = null;
@@ -105,7 +103,6 @@ public class MainFrame extends JFrame {
             }
             case VIEWPROFILE -> {
                 this.setSize(800, 800);
-                System.out.println("Switched to ViewProfile");
                 viewUser = new ViewUser(client.searchUser(userToMessage).getFirst(), this);
                 switchHelper(oldPanel, viewUser);
             }
@@ -115,7 +112,7 @@ public class MainFrame extends JFrame {
 
     public void exit() {
         client.exit();
-        System.exit(0);
+        this.dispose();
     }
 
     private void switchHelper(JPanel oldPanel, JPanel newPanel) {

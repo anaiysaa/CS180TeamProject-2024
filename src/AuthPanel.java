@@ -30,7 +30,7 @@ public class AuthPanel extends JPanel {
             String userName;
             String password;
 
-            if (usernameField.getText().equals("") || String.valueOf(passwordField.getPassword()).equals("")) {
+            if (usernameField.getText().isEmpty() || String.valueOf(passwordField.getPassword()).isEmpty()) {
                 JOptionPane.showMessageDialog(AuthPanel.this, "Please fill all the fields",
                         "Error", JOptionPane.ERROR_MESSAGE);
             } else {
@@ -55,7 +55,7 @@ public class AuthPanel extends JPanel {
             String userName;
             String password;
 
-            if (usernameField.getText().equals("") || String.valueOf(passwordField.getPassword()).equals("")) {
+            if (usernameField.getText().isEmpty() || String.valueOf(passwordField.getPassword()).isEmpty()) {
                 JOptionPane.showMessageDialog(AuthPanel.this, "Please fill all the fields",
                         "Error", JOptionPane.ERROR_MESSAGE);
             } else {

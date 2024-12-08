@@ -40,7 +40,6 @@ public class UserBar extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource().equals(removeUser)) {
-            System.out.println(name.getText());
             if (this.friend)
                 client.updateFriend(name.getText().trim(), false);
             else

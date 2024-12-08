@@ -43,16 +43,15 @@ public class Server implements Runnable {
             USERS_DATABASE_PATH = args[0];
             MESSAGES_DATABASE_PATH = args[1];
         } catch (Exception e) {
-            USERS_DATABASE_PATH = "Files/users.txt";
-            MESSAGES_DATABASE_PATH = "Files/messages.txt";
+            USERS_DATABASE_PATH = Constant.USER_DB_FILEPATH;
+            MESSAGES_DATABASE_PATH = Constant.MESSAGE_DB_FILEPATH;
         }
 
         DB_READER = new DatabaseReader(USERS_DATABASE_PATH, MESSAGES_DATABASE_PATH);
 
-        boolean running = true;
         try (ServerSocket server = new ServerSocket(9999)) {
             System.out.println("Server running on " + server.getLocalPort());
-            while (running) {
+            while (true) {
                 try {
                     Socket socket = server.accept();
                     System.out.println("New connection");
@@ -66,7 +65,6 @@ public class Server implements Runnable {
             }
         } catch (IOException e) {
             System.out.println("Could not listen on port: 9999");
-            running = false;
         }
     }
 
@@ -139,7 +137,7 @@ public class Server implements Runnable {
                             dos.flush();
                         } else {
 
-                            if (users == null || !users.contains(user))
+                            if (!users.contains(user))
                                 userRegistered = DB_READER.addUser(user);
                             else
                                 userRegistered = false;
@@ -289,7 +287,7 @@ public class Server implements Runnable {
         }
     }
 
-    private User getUser(ArrayList<User> users, String username) {
+    public User getUser(ArrayList<User> users, String username) {
         for (User u : users) {
             if (u.getUsername().equals(username))
                 return u;

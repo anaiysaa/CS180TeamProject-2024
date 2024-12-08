@@ -31,7 +31,6 @@ public class Client implements ClientInterface {
             dos = new DataOutputStream(socket.getOutputStream());
 
         } catch (IOException e) {
-            e.printStackTrace();
             System.out.println("Error connecting to server");
         }
     }
@@ -106,8 +105,7 @@ public class Client implements ClientInterface {
             dos.writeUTF(password);
             dos.writeBoolean(false);
             dos.flush();
-            boolean result = dis.readBoolean();
-            return result;
+            return dis.readBoolean();
         } catch (IOException e) {
             return false;
         }

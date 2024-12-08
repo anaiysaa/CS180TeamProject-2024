@@ -8,10 +8,8 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
-import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.Arrays;
 
 /**
  * ProfilePanel
@@ -282,7 +280,7 @@ public class ProfilePanel extends JPanel {
                         imageWidth = (int) (imageWidth * 0.9);
                     } else if (imageHeight > 300) {
                         imageHeight = (int) (imageHeight * 0.9);
-                    } else if (imageWidth > 300) {
+                    } else {
                         imageWidth = (int) (imageWidth * 0.9);
                     }
                 }

@@ -45,7 +45,7 @@ public class Constant {
 
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) { // Run to replace all characters in the DB with another character
         Constant.replaceUserCharacter(USER_DB_FILEPATH, ',', '␟');
         Constant.replaceUserCharacter(MESSAGE_DB_FILEPATH, ';', '␞');
     }

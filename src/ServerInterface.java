@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 /**
  * ServerInterface
  * It's an interface for the server
@@ -11,4 +13,6 @@
  */
 public interface ServerInterface {
     void run();
+
+    User getUser(ArrayList<User> users, String username);
 }

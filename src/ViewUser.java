@@ -5,11 +5,9 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
 import java.io.IOException;
-import java.net.URL;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Arrays;
 
@@ -30,18 +28,7 @@ public class ViewUser extends JPanel {
     private final JButton back = new JButton("←");
     private final JButton close = new JButton("X");
     private final MainFrame frame;
-    // Action Listener
-    ActionListener action = new ActionListener() {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            if (e.getSource().equals(back)) {
-                handleBack();
-            } else if (e.getSource().equals(close)) {
-                frame.exit();
-            }
-        }
-    };
-    private User user;
+    private final User user;
     private JPanel leftLabelPanel = new JPanel();
     private JPanel rightButtonPanel = new JPanel();
     private ImageIcon icon = new ImageIcon();
@@ -141,6 +128,17 @@ public class ViewUser extends JPanel {
 
     }
 
+    ActionListener action = new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            if (e.getSource().equals(back)) {
+                handleBack();
+            } else if (e.getSource().equals(close)) {
+                frame.exit();
+            }
+        }
+    };
+
     private void setActionListeners() {
         back.addActionListener(action);
         close.addActionListener(action);
@@ -148,6 +146,7 @@ public class ViewUser extends JPanel {
 
     private void loadImage() {
         imagePanel.remove(iconLabel);
+        Path filePath = Paths.get("Files/defaultProfilePicture.jpg");
         if (user.decodeImage() != null) {
 //          icon = new ImageIcon("noPic.png");
             try { // Not sure why image wasn't working for me, replaced with this for testing
@@ -157,7 +156,7 @@ public class ViewUser extends JPanel {
                     icon = new ImageIcon(scaledImage);
                     System.out.println(Arrays.toString(user.decodeImage()));
                 } else {
-                    byte[] imageBytes = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg"));
+                    byte[] imageBytes = Files.readAllBytes(filePath);
                     BufferedImage image = ImageIO.read(new ByteArrayInputStream(imageBytes));
                     icon = new ImageIcon(image.getScaledInstance(250, 250, Image.SCALE_SMOOTH));
                 }
@@ -166,7 +165,7 @@ public class ViewUser extends JPanel {
             }
         } else {
             try {
-                byte[] imageBytes = Files.readAllBytes(Paths.get("Files/defaultProfilePicture.jpg"));
+                byte[] imageBytes = Files.readAllBytes(filePath);
                 BufferedImage image = ImageIO.read(new ByteArrayInputStream(imageBytes));
                 icon = new ImageIcon(image.getScaledInstance(250, 250, Image.SCALE_SMOOTH));
             } catch (RuntimeException | IOException e) {

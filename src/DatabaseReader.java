@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.io.*;
 import java.util.Arrays;
 import java.util.Base64;
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -22,26 +23,16 @@ public class DatabaseReader implements DatabaseReaderInterface {
     private final String messageDatabasePath;
     private ArrayList<Message> messages;
     private ArrayList<User> users;
-    private AtomicInteger messageId;
+    private final AtomicInteger messageId;
 
 
     public DatabaseReader(String usersDatabasePath, String messageDatabasePath) {
         // If no path then defaults
-        if (usersDatabasePath == null) {
-            this.usersDatabasePath = Constant.USER_DB_FILEPATH;
-        } else {
-            this.usersDatabasePath = usersDatabasePath;
-        }
+        this.usersDatabasePath = Objects.requireNonNullElse(usersDatabasePath, Constant.USER_DB_FILEPATH);
 
-        if (messageDatabasePath == null) {
-            this.messageDatabasePath = Constant.MESSAGE_DB_FILEPATH;
-        } else {
-            this.messageDatabasePath = messageDatabasePath;
-        }
+        this.messageDatabasePath = Objects.requireNonNullElse(messageDatabasePath, Constant.MESSAGE_DB_FILEPATH);
 
-        if (messageId == null) {
-            this.messageId = new AtomicInteger(0);
-        }
+        this.messageId = new AtomicInteger(0);
     }
 
     public synchronized ArrayList<User> readUsers() {
