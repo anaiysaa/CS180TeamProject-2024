@@ -220,6 +220,9 @@ public class ProfilePanel extends JPanel {
         }
         iconLabel = new JLabel(icon);
         imagePanel.add(iconLabel);
+        this.repaint();
+        this.revalidate();
+        imagePanel.repaint();
     }
 
 

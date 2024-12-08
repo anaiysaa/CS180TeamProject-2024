@@ -50,7 +50,6 @@ public class MainPanel extends JPanel implements ActionListener {
     }
 
     private void initializeComponents() {
-        Collections.reverse(receivedMessages);
         friendsOnlyDisplay = true;
 
         this.add(menuBar, BorderLayout.NORTH);
@@ -204,6 +203,7 @@ public class MainPanel extends JPanel implements ActionListener {
 
 
     private String getMostRecentMessage(ArrayList<Message> messages, User user) {
+        Collections.reverse(messages);
         for (Message message : messages) {
             if (message.getSender().strip().equals(user.getUsername().strip())) {
                 return message.getMessage();
